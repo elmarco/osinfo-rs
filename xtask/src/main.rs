@@ -35,8 +35,8 @@ fn update_rng() {
         .read_to_string()
         .expect("Failed to read response body");
 
-    let dest = project_root().join("data/osinfo.rng.in");
-    fs::write(&dest, content).expect("Failed to write osinfo.rng.in");
+    let dest = project_root().join("data/osinfo.rng");
+    fs::write(&dest, content).expect("Failed to write osinfo.rng");
 
     println!("Saved to {}", dest.display());
 }
