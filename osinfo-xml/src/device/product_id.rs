@@ -1,4 +1,4 @@
-//!`product-id` module
+//!The product ID of the device
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 pub mod product_id_choice;
@@ -6,6 +6,7 @@ use product_id_choice::ProductIdChoice;
 ///`<product-id/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ProductId {
+    ///Product ID value (hexadecimal)
     pub product_id_choice: ProductIdChoice,
 }
 impl ToXml for ProductId {
@@ -76,9 +77,11 @@ impl core::fmt::Display for ProductId {
 ///`<product-id/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ProductIdBuilder {
+    ///Product ID value (hexadecimal)
     pub product_id_choice: Option<ProductIdChoice>,
 }
 impl ProductIdBuilder {
+    ///Product ID value (hexadecimal)
     pub fn product_id_choice<T>(&mut self, product_id_choice: T) -> Result<&mut Self>
     where
         T: TryInto<ProductIdChoice>,

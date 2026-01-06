@@ -1,8 +1,11 @@
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
+///Firmware type choice
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum FirmwareTypes {
+    ///Traditional BIOS firmware
     Bios,
+    ///UEFI firmware
     Efi,
 }
 impl ToXml for FirmwareTypes {
@@ -108,14 +111,18 @@ impl FromStr for FirmwareTypes {
 }
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct FirmwareTypesBuilder {
+    ///Traditional BIOS firmware
     bios: Option<()>,
+    ///UEFI firmware
     efi: Option<()>,
 }
 impl FirmwareTypesBuilder {
+    ///Traditional BIOS firmware
     pub fn bios(&mut self) -> Result<&mut Self> {
         self.bios = Some(());
         Ok(self)
     }
+    ///UEFI firmware
     pub fn efi(&mut self) -> Result<&mut Self> {
         self.efi = Some(());
         Ok(self)

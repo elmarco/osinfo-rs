@@ -1,9 +1,10 @@
-//!`release-date` module
+//!The release date of this product
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<release-date/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ReleaseDate {
+    ///Date in YYYY-MM-DD format
     pub value: crate::ConstrainedString<
         0usize,
         18446744073709551615usize,
@@ -92,11 +93,13 @@ impl core::fmt::Display for ReleaseDate {
 ///`<release-date/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ReleaseDateBuilder {
+    ///Date in YYYY-MM-DD format
     pub value: Option<
         crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern3>,
     >,
 }
 impl ReleaseDateBuilder {
+    ///Date in YYYY-MM-DD format
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<

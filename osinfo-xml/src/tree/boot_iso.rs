@@ -1,9 +1,10 @@
-//!`boot-iso` module
+//!Path to the boot ISO within the tree
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<boot-iso/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct BootIso {
+    ///Boot ISO path string
     pub value: String,
 }
 impl ToXml for BootIso {
@@ -68,9 +69,11 @@ impl core::fmt::Display for BootIso {
 ///`<boot-iso/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct BootIsoBuilder {
+    ///Boot ISO path string
     pub value: Option<String>,
 }
 impl BootIsoBuilder {
+    ///Boot ISO path string
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<String>,

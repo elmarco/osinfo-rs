@@ -1,9 +1,10 @@
-//!`kernel` module
+//!Path to the kernel within the media
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<kernel/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Kernel {
+    ///Kernel path string
     pub value: String,
 }
 impl ToXml for Kernel {
@@ -68,9 +69,11 @@ impl core::fmt::Display for Kernel {
 ///`<kernel/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct KernelBuilder {
+    ///Kernel path string
     pub value: Option<String>,
 }
 impl KernelBuilder {
+    ///Kernel path string
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<String>,

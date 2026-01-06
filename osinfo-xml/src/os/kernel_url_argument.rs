@@ -1,9 +1,10 @@
-//!`kernel-url-argument` module
+//!The argument to pass to kernel command line for tree-based installation
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<kernel-url-argument/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct KernelUrlArgument {
+    ///Kernel argument string
     pub value: String,
 }
 impl ToXml for KernelUrlArgument {
@@ -68,9 +69,11 @@ impl core::fmt::Display for KernelUrlArgument {
 ///`<kernel-url-argument/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct KernelUrlArgumentBuilder {
+    ///Kernel argument string
     pub value: Option<String>,
 }
 impl KernelUrlArgumentBuilder {
+    ///Kernel argument string
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<String>,

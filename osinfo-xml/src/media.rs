@@ -1,4 +1,4 @@
-//!`media` module
+//!An installation media (ISO) for a guest operating system
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 pub mod initrd;
@@ -16,19 +16,31 @@ use crate::iso::Iso;
 ///`<media/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Media {
+    ///The target hardware architecture of this media
     pub arch: Archnamesorall,
+    ///Whether this is a live media
     pub live: Option<Bool>,
+    ///Whether this media can be used for installation
     pub installer_attr: Option<Bool>,
+    ///Whether this media supports automated installation scripts
     pub installer_script: Option<Bool>,
+    ///Number of reboots during installation
     pub installer_reboots: Option<
         crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern6>,
     >,
+    ///Whether to eject the media after installation
     pub eject_after_install: Option<Bool>,
+    ///The OS variant for this media
     pub variant: Option<Variant>,
+    ///The URL to this media
     pub url: Option<Url>,
+    ///ISO image metadata for media identification
     pub iso: Option<Iso>,
+    ///Path to the initrd within the media
     pub initrd: Option<Initrd>,
+    ///Path to the kernel within the media
     pub kernel: Option<Kernel>,
+    ///Installer configuration
     pub installers: Vec<Installer>,
 }
 impl ToXml for Media {
@@ -253,22 +265,35 @@ impl core::fmt::Display for Media {
 ///`<media/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct MediaBuilder {
+    ///The target hardware architecture of this media
     pub arch: Option<Archnamesorall>,
+    ///Whether this is a live media
     pub live: Option<Bool>,
+    ///Whether this media can be used for installation
     pub installer_attr: Option<Bool>,
+    ///Whether this media supports automated installation scripts
     pub installer_script: Option<Bool>,
+    ///Number of reboots during installation
     pub installer_reboots: Option<
         crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern6>,
     >,
+    ///Whether to eject the media after installation
     pub eject_after_install: Option<Bool>,
+    ///The OS variant for this media
     pub variant: Option<Variant>,
+    ///The URL to this media
     pub url: Option<Url>,
+    ///ISO image metadata for media identification
     pub iso: Option<Iso>,
+    ///Path to the initrd within the media
     pub initrd: Option<Initrd>,
+    ///Path to the kernel within the media
     pub kernel: Option<Kernel>,
+    ///Installer configuration
     pub installers: Vec<Installer>,
 }
 impl MediaBuilder {
+    ///The target hardware architecture of this media
     pub fn arch<T>(&mut self, arch: T) -> Result<&mut Self>
     where
         T: TryInto<Archnamesorall>,
@@ -277,6 +302,7 @@ impl MediaBuilder {
         self.arch = Some(arch.try_into()?);
         Ok(self)
     }
+    ///Whether this is a live media
     pub fn live<T>(&mut self, live: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Bool>,
@@ -285,6 +311,7 @@ impl MediaBuilder {
         self.live = if let Some(live) = live { Some(live.try_into()?) } else { None };
         Ok(self)
     }
+    ///Whether this media can be used for installation
     pub fn installer_attr<T>(&mut self, installer_attr: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Bool>,
@@ -297,6 +324,7 @@ impl MediaBuilder {
         };
         Ok(self)
     }
+    ///Whether this media supports automated installation scripts
     pub fn installer_script<T>(
         &mut self,
         installer_script: Option<T>,
@@ -312,6 +340,7 @@ impl MediaBuilder {
         };
         Ok(self)
     }
+    ///Number of reboots during installation
     pub fn installer_reboots<T>(
         &mut self,
         installer_reboots: Option<T>,
@@ -341,6 +370,7 @@ impl MediaBuilder {
         };
         Ok(self)
     }
+    ///Whether to eject the media after installation
     pub fn eject_after_install<T>(
         &mut self,
         eject_after_install: Option<T>,
@@ -356,6 +386,7 @@ impl MediaBuilder {
         };
         Ok(self)
     }
+    ///The OS variant for this media
     pub fn variant<T>(&mut self, variant: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Variant>,
@@ -368,6 +399,7 @@ impl MediaBuilder {
         };
         Ok(self)
     }
+    ///The URL to this media
     pub fn url<T>(&mut self, url: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Url>,
@@ -376,6 +408,7 @@ impl MediaBuilder {
         self.url = if let Some(url) = url { Some(url.try_into()?) } else { None };
         Ok(self)
     }
+    ///ISO image metadata for media identification
     pub fn iso<T>(&mut self, iso: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Iso>,
@@ -384,6 +417,7 @@ impl MediaBuilder {
         self.iso = if let Some(iso) = iso { Some(iso.try_into()?) } else { None };
         Ok(self)
     }
+    ///Path to the initrd within the media
     pub fn initrd<T>(&mut self, initrd: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Initrd>,
@@ -396,6 +430,7 @@ impl MediaBuilder {
         };
         Ok(self)
     }
+    ///Path to the kernel within the media
     pub fn kernel<T>(&mut self, kernel: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Kernel>,
@@ -408,6 +443,7 @@ impl MediaBuilder {
         };
         Ok(self)
     }
+    ///Installer configuration
     pub fn installer<T>(&mut self, installer: T) -> Result<&mut Self>
     where
         T: TryInto<Installer>,

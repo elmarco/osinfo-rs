@@ -1,10 +1,12 @@
-//!`name` module
+//!The name of this variant
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<name/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Name {
+    ///Language code for localized name
     pub lang: Option<String>,
+    ///Variant name string
     pub value: String,
 }
 impl ToXml for Name {
@@ -82,10 +84,13 @@ impl core::fmt::Display for Name {
 ///`<name/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct NameBuilder {
+    ///Language code for localized name
     pub lang: Option<String>,
+    ///Variant name string
     pub value: Option<String>,
 }
 impl NameBuilder {
+    ///Language code for localized name
     pub fn lang<T>(&mut self, lang: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<String>,
@@ -94,6 +99,7 @@ impl NameBuilder {
         self.lang = if let Some(lang) = lang { Some(lang.try_into()?) } else { None };
         Ok(self)
     }
+    ///Variant name string
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<String>,

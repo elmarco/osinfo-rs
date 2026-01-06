@@ -1,9 +1,10 @@
-//!`codename` module
+//!The codename of this product
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<codename/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Codename {
+    ///Codename string
     pub value: String,
 }
 impl ToXml for Codename {
@@ -68,9 +69,11 @@ impl core::fmt::Display for Codename {
 ///`<codename/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CodenameBuilder {
+    ///Codename string
     pub value: Option<String>,
 }
 impl CodenameBuilder {
+    ///Codename string
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<String>,

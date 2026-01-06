@@ -1,7 +1,9 @@
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
+///Product ID value (hexadecimal)
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum ProductIdChoice {
+    ///Hexadecimal identifier
     Value(String),
 }
 impl ToXml for ProductIdChoice {
@@ -99,9 +101,11 @@ impl FromStr for ProductIdChoice {
 }
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ProductIdChoiceBuilder {
+    ///Hexadecimal identifier
     value: Option<String>,
 }
 impl ProductIdChoiceBuilder {
+    ///Hexadecimal identifier
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<String>,

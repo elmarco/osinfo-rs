@@ -1,41 +1,77 @@
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
+///CPU architecture name
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum Archnames {
+    ///ARM 64-bit architecture
     Aarch64,
+    ///DEC Alpha architecture
     Alpha,
+    ///ARM v6 little-endian architecture
     Armv6l,
+    ///ARM v7 little-endian architecture
     Armv7l,
+    ///Axis CRIS architecture
     Cris,
+    ///Intel 32-bit x86 architecture
     I686,
+    ///Intel Itanium 64-bit architecture
     Ia64,
+    ///LoongArch 64-bit architecture
     Loongarch64,
+    ///LatticeMico32 architecture
     Lm32,
+    ///Motorola 68000 architecture
     M68k,
+    ///Xilinx MicroBlaze big-endian architecture
     Microblaze,
+    ///Xilinx MicroBlaze little-endian architecture
     Microblazeel,
+    ///MIPS big-endian architecture
     Mips,
+    ///MIPS little-endian architecture
     Mipsel,
+    ///MIPS 64-bit big-endian architecture
     Mips64,
+    ///MIPS 64-bit little-endian architecture
     Mips64el,
+    ///OpenRISC architecture
     Openrisc,
+    ///HP PA-RISC architecture
     Parisc,
+    ///HP PA-RISC 64-bit architecture
     Parisc64,
+    ///PowerPC 32-bit architecture
     Ppc,
+    ///PowerPC 64-bit big-endian architecture
     Ppc64,
+    ///PowerPC 64-bit little-endian architecture
     Ppc64le,
+    ///PowerPC embedded architecture
     Ppcemb,
+    ///RISC-V 32-bit architecture
     Riscv32,
+    ///RISC-V 64-bit architecture
     Riscv64,
+    ///IBM S/390 architecture
     S390,
+    ///IBM S/390 64-bit architecture
     S390x,
+    ///SuperH SH-4 little-endian architecture
     Sh4,
+    ///SuperH SH-4 big-endian architecture
     Sh4eb,
+    ///SPARC 32-bit architecture
     Sparc,
+    ///SPARC 64-bit architecture
     Sparc64,
+    ///UniCore32 architecture
     Unicore32,
+    ///AMD/Intel 64-bit x86 architecture
     X8664,
+    ///Tensilica Xtensa little-endian architecture
     Xtensa,
+    ///Tensilica Xtensa big-endian architecture
     Xtensaeb,
 }
 impl ToXml for Archnames {
@@ -471,179 +507,249 @@ impl FromStr for Archnames {
 }
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ArchnamesBuilder {
+    ///ARM 64-bit architecture
     aarch64: Option<()>,
+    ///DEC Alpha architecture
     alpha: Option<()>,
+    ///ARM v6 little-endian architecture
     armv6l: Option<()>,
+    ///ARM v7 little-endian architecture
     armv7l: Option<()>,
+    ///Axis CRIS architecture
     cris: Option<()>,
+    ///Intel 32-bit x86 architecture
     i686: Option<()>,
+    ///Intel Itanium 64-bit architecture
     ia64: Option<()>,
+    ///LoongArch 64-bit architecture
     loongarch64: Option<()>,
+    ///LatticeMico32 architecture
     lm32: Option<()>,
+    ///Motorola 68000 architecture
     m68k: Option<()>,
+    ///Xilinx MicroBlaze big-endian architecture
     microblaze: Option<()>,
+    ///Xilinx MicroBlaze little-endian architecture
     microblazeel: Option<()>,
+    ///MIPS big-endian architecture
     mips: Option<()>,
+    ///MIPS little-endian architecture
     mipsel: Option<()>,
+    ///MIPS 64-bit big-endian architecture
     mips64: Option<()>,
+    ///MIPS 64-bit little-endian architecture
     mips64el: Option<()>,
+    ///OpenRISC architecture
     openrisc: Option<()>,
+    ///HP PA-RISC architecture
     parisc: Option<()>,
+    ///HP PA-RISC 64-bit architecture
     parisc64: Option<()>,
+    ///PowerPC 32-bit architecture
     ppc: Option<()>,
+    ///PowerPC 64-bit big-endian architecture
     ppc64: Option<()>,
+    ///PowerPC 64-bit little-endian architecture
     ppc64le: Option<()>,
+    ///PowerPC embedded architecture
     ppcemb: Option<()>,
+    ///RISC-V 32-bit architecture
     riscv32: Option<()>,
+    ///RISC-V 64-bit architecture
     riscv64: Option<()>,
+    ///IBM S/390 architecture
     s390: Option<()>,
+    ///IBM S/390 64-bit architecture
     s390x: Option<()>,
+    ///SuperH SH-4 little-endian architecture
     sh4: Option<()>,
+    ///SuperH SH-4 big-endian architecture
     sh4eb: Option<()>,
+    ///SPARC 32-bit architecture
     sparc: Option<()>,
+    ///SPARC 64-bit architecture
     sparc64: Option<()>,
+    ///UniCore32 architecture
     unicore32: Option<()>,
+    ///AMD/Intel 64-bit x86 architecture
     x86_64: Option<()>,
+    ///Tensilica Xtensa little-endian architecture
     xtensa: Option<()>,
+    ///Tensilica Xtensa big-endian architecture
     xtensaeb: Option<()>,
 }
 impl ArchnamesBuilder {
+    ///ARM 64-bit architecture
     pub fn aarch64(&mut self) -> Result<&mut Self> {
         self.aarch64 = Some(());
         Ok(self)
     }
+    ///DEC Alpha architecture
     pub fn alpha(&mut self) -> Result<&mut Self> {
         self.alpha = Some(());
         Ok(self)
     }
+    ///ARM v6 little-endian architecture
     pub fn armv6l(&mut self) -> Result<&mut Self> {
         self.armv6l = Some(());
         Ok(self)
     }
+    ///ARM v7 little-endian architecture
     pub fn armv7l(&mut self) -> Result<&mut Self> {
         self.armv7l = Some(());
         Ok(self)
     }
+    ///Axis CRIS architecture
     pub fn cris(&mut self) -> Result<&mut Self> {
         self.cris = Some(());
         Ok(self)
     }
+    ///Intel 32-bit x86 architecture
     pub fn i686(&mut self) -> Result<&mut Self> {
         self.i686 = Some(());
         Ok(self)
     }
+    ///Intel Itanium 64-bit architecture
     pub fn ia64(&mut self) -> Result<&mut Self> {
         self.ia64 = Some(());
         Ok(self)
     }
+    ///LoongArch 64-bit architecture
     pub fn loongarch64(&mut self) -> Result<&mut Self> {
         self.loongarch64 = Some(());
         Ok(self)
     }
+    ///LatticeMico32 architecture
     pub fn lm32(&mut self) -> Result<&mut Self> {
         self.lm32 = Some(());
         Ok(self)
     }
+    ///Motorola 68000 architecture
     pub fn m68k(&mut self) -> Result<&mut Self> {
         self.m68k = Some(());
         Ok(self)
     }
+    ///Xilinx MicroBlaze big-endian architecture
     pub fn microblaze(&mut self) -> Result<&mut Self> {
         self.microblaze = Some(());
         Ok(self)
     }
+    ///Xilinx MicroBlaze little-endian architecture
     pub fn microblazeel(&mut self) -> Result<&mut Self> {
         self.microblazeel = Some(());
         Ok(self)
     }
+    ///MIPS big-endian architecture
     pub fn mips(&mut self) -> Result<&mut Self> {
         self.mips = Some(());
         Ok(self)
     }
+    ///MIPS little-endian architecture
     pub fn mipsel(&mut self) -> Result<&mut Self> {
         self.mipsel = Some(());
         Ok(self)
     }
+    ///MIPS 64-bit big-endian architecture
     pub fn mips64(&mut self) -> Result<&mut Self> {
         self.mips64 = Some(());
         Ok(self)
     }
+    ///MIPS 64-bit little-endian architecture
     pub fn mips64el(&mut self) -> Result<&mut Self> {
         self.mips64el = Some(());
         Ok(self)
     }
+    ///OpenRISC architecture
     pub fn openrisc(&mut self) -> Result<&mut Self> {
         self.openrisc = Some(());
         Ok(self)
     }
+    ///HP PA-RISC architecture
     pub fn parisc(&mut self) -> Result<&mut Self> {
         self.parisc = Some(());
         Ok(self)
     }
+    ///HP PA-RISC 64-bit architecture
     pub fn parisc64(&mut self) -> Result<&mut Self> {
         self.parisc64 = Some(());
         Ok(self)
     }
+    ///PowerPC 32-bit architecture
     pub fn ppc(&mut self) -> Result<&mut Self> {
         self.ppc = Some(());
         Ok(self)
     }
+    ///PowerPC 64-bit big-endian architecture
     pub fn ppc64(&mut self) -> Result<&mut Self> {
         self.ppc64 = Some(());
         Ok(self)
     }
+    ///PowerPC 64-bit little-endian architecture
     pub fn ppc64le(&mut self) -> Result<&mut Self> {
         self.ppc64le = Some(());
         Ok(self)
     }
+    ///PowerPC embedded architecture
     pub fn ppcemb(&mut self) -> Result<&mut Self> {
         self.ppcemb = Some(());
         Ok(self)
     }
+    ///RISC-V 32-bit architecture
     pub fn riscv32(&mut self) -> Result<&mut Self> {
         self.riscv32 = Some(());
         Ok(self)
     }
+    ///RISC-V 64-bit architecture
     pub fn riscv64(&mut self) -> Result<&mut Self> {
         self.riscv64 = Some(());
         Ok(self)
     }
+    ///IBM S/390 architecture
     pub fn s390(&mut self) -> Result<&mut Self> {
         self.s390 = Some(());
         Ok(self)
     }
+    ///IBM S/390 64-bit architecture
     pub fn s390x(&mut self) -> Result<&mut Self> {
         self.s390x = Some(());
         Ok(self)
     }
+    ///SuperH SH-4 little-endian architecture
     pub fn sh4(&mut self) -> Result<&mut Self> {
         self.sh4 = Some(());
         Ok(self)
     }
+    ///SuperH SH-4 big-endian architecture
     pub fn sh4eb(&mut self) -> Result<&mut Self> {
         self.sh4eb = Some(());
         Ok(self)
     }
+    ///SPARC 32-bit architecture
     pub fn sparc(&mut self) -> Result<&mut Self> {
         self.sparc = Some(());
         Ok(self)
     }
+    ///SPARC 64-bit architecture
     pub fn sparc64(&mut self) -> Result<&mut Self> {
         self.sparc64 = Some(());
         Ok(self)
     }
+    ///UniCore32 architecture
     pub fn unicore32(&mut self) -> Result<&mut Self> {
         self.unicore32 = Some(());
         Ok(self)
     }
+    ///AMD/Intel 64-bit x86 architecture
     pub fn x86_64(&mut self) -> Result<&mut Self> {
         self.x86_64 = Some(());
         Ok(self)
     }
+    ///Tensilica Xtensa little-endian architecture
     pub fn xtensa(&mut self) -> Result<&mut Self> {
         self.xtensa = Some(());
         Ok(self)
     }
+    ///Tensilica Xtensa big-endian architecture
     pub fn xtensaeb(&mut self) -> Result<&mut Self> {
         self.xtensaeb = Some(());
         Ok(self)

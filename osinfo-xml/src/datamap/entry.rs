@@ -1,10 +1,12 @@
-//!`entry` module
+//!A mapping entry from input value to output value
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<entry/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Entry {
+    ///The input value to be mapped
     pub inval: String,
+    ///The output value after mapping
     pub outval: String,
 }
 impl ToXml for Entry {
@@ -79,10 +81,13 @@ impl core::fmt::Display for Entry {
 ///`<entry/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct EntryBuilder {
+    ///The input value to be mapped
     pub inval: Option<String>,
+    ///The output value after mapping
     pub outval: Option<String>,
 }
 impl EntryBuilder {
+    ///The input value to be mapped
     pub fn inval<T>(&mut self, inval: T) -> Result<&mut Self>
     where
         T: TryInto<String>,
@@ -91,6 +96,7 @@ impl EntryBuilder {
         self.inval = Some(inval.try_into()?);
         Ok(self)
     }
+    ///The output value after mapping
     pub fn outval<T>(&mut self, outval: T) -> Result<&mut Self>
     where
         T: TryInto<String>,

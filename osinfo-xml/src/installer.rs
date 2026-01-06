@@ -1,4 +1,4 @@
-//!`installer` module
+//!Installer configuration
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 pub mod script;
@@ -6,6 +6,7 @@ use script::Script;
 ///`<installer/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Installer {
+    ///Reference to an install script
     pub scripts: Vec<Script>,
 }
 impl ToXml for Installer {
@@ -73,9 +74,11 @@ impl core::fmt::Display for Installer {
 ///`<installer/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct InstallerBuilder {
+    ///Reference to an install script
     pub scripts: Vec<Script>,
 }
 impl InstallerBuilder {
+    ///Reference to an install script
     pub fn script<T>(&mut self, script: T) -> Result<&mut Self>
     where
         T: TryInto<Script>,

@@ -1,9 +1,10 @@
-//!`url` module
+//!The URL to this media
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<url/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Url {
+    ///URL (anyURI)
     pub value: crate::ConstrainedString<
         0usize,
         18446744073709551615usize,
@@ -92,11 +93,13 @@ impl core::fmt::Display for Url {
 ///`<url/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct UrlBuilder {
+    ///URL (anyURI)
     pub value: Option<
         crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
     >,
 }
 impl UrlBuilder {
+    ///URL (anyURI)
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<

@@ -1,4 +1,4 @@
-//!`install-script` module
+//!OS installation script for automated installation
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 pub mod can_post_install_drivers;
@@ -31,26 +31,43 @@ use crate::upgrades::Upgrades;
 ///`<install-script/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct InstallScript {
+    ///Install script profile name (e.g. jeos, desktop)
     pub profile: Profile,
+    ///Expected path format (unix or dos)
     pub path_format: Option<PathFormat>,
+    ///Expected filename for the generated script
     pub expected_filename: Option<ExpectedFilename>,
+    ///The required format of avatar for an install script
     pub avatar_format: Option<AvatarFormat>,
+    ///Configuration parameters for the install script
     pub config: Option<Config>,
+    ///Product key format mask
     pub product_key_format: Option<ProductKeyFormat>,
+    ///Whether the installation requires internet access
     pub needs_internet: Option<NeedsInternet>,
+    ///Whether drivers can be pre-installed during installation
     pub can_pre_install_drivers: Option<CanPreInstallDrivers>,
+    ///Signing requirement for pre-install drivers
     pub pre_install_drivers_signing_req: Option<PreInstallDriversSigningReq>,
+    ///Whether drivers can be installed after OS installation
     pub can_post_install_drivers: Option<CanPostInstallDrivers>,
+    ///Signing requirement for post-install drivers
     pub post_install_drivers_signing_req: Option<PostInstallDriversSigningReq>,
+    ///Method for injecting installation script
     pub injection_methods: Vec<InjectionMethod>,
+    ///The installation script template
     pub template: Template,
+    ///Unique identifier for the product
     pub id: crate::ConstrainedString<
         0usize,
         18446744073709551615usize,
         crate::RegexPattern0,
     >,
+    ///This product is an upgrade of another (e.g. RHEL 7 upgrades RHEL 6)
     pub upgrades: Vec<Upgrades>,
+    ///This product derives from another (e.g. RHEL derives from Fedora)
     pub derives_froms: Vec<DerivesFrom>,
+    ///This product is a perfect clone of another (e.g. CentOS clones RHEL)
     pub clones: Option<Clones>,
 }
 impl ToXml for InstallScript {
@@ -353,27 +370,45 @@ impl core::fmt::Display for InstallScript {
 ///`<install-script/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct InstallScriptBuilder {
+    ///Install script profile name (e.g. jeos, desktop)
     pub profile: Option<Profile>,
+    ///Expected path format (unix or dos)
     pub path_format: Option<PathFormat>,
+    ///Expected filename for the generated script
     pub expected_filename: Option<ExpectedFilename>,
+    ///The required format of avatar for an install script
     pub avatar_format: Option<AvatarFormat>,
+    ///Configuration parameters for the install script
     pub config: Option<Config>,
+    ///Product key format mask
     pub product_key_format: Option<ProductKeyFormat>,
+    ///Whether the installation requires internet access
     pub needs_internet: Option<NeedsInternet>,
+    ///Whether drivers can be pre-installed during installation
     pub can_pre_install_drivers: Option<CanPreInstallDrivers>,
+    ///Signing requirement for pre-install drivers
     pub pre_install_drivers_signing_req: Option<PreInstallDriversSigningReq>,
+    ///Whether drivers can be installed after OS installation
     pub can_post_install_drivers: Option<CanPostInstallDrivers>,
+    ///Signing requirement for post-install drivers
     pub post_install_drivers_signing_req: Option<PostInstallDriversSigningReq>,
+    ///Method for injecting installation script
     pub injection_methods: Vec<InjectionMethod>,
+    ///The installation script template
     pub template: Option<Template>,
+    ///Unique identifier for the product
     pub id: Option<
         crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
     >,
+    ///This product is an upgrade of another (e.g. RHEL 7 upgrades RHEL 6)
     pub upgrades: Vec<Upgrades>,
+    ///This product derives from another (e.g. RHEL derives from Fedora)
     pub derives_froms: Vec<DerivesFrom>,
+    ///This product is a perfect clone of another (e.g. CentOS clones RHEL)
     pub clones: Option<Clones>,
 }
 impl InstallScriptBuilder {
+    ///Install script profile name (e.g. jeos, desktop)
     pub fn profile<T>(&mut self, profile: T) -> Result<&mut Self>
     where
         T: TryInto<Profile>,
@@ -382,6 +417,7 @@ impl InstallScriptBuilder {
         self.profile = Some(profile.try_into()?);
         Ok(self)
     }
+    ///Expected path format (unix or dos)
     pub fn path_format<T>(&mut self, path_format: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<PathFormat>,
@@ -394,6 +430,7 @@ impl InstallScriptBuilder {
         };
         Ok(self)
     }
+    ///Expected filename for the generated script
     pub fn expected_filename<T>(
         &mut self,
         expected_filename: Option<T>,
@@ -409,6 +446,7 @@ impl InstallScriptBuilder {
         };
         Ok(self)
     }
+    ///The required format of avatar for an install script
     pub fn avatar_format<T>(&mut self, avatar_format: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<AvatarFormat>,
@@ -421,6 +459,7 @@ impl InstallScriptBuilder {
         };
         Ok(self)
     }
+    ///Configuration parameters for the install script
     pub fn config<T>(&mut self, config: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Config>,
@@ -433,6 +472,7 @@ impl InstallScriptBuilder {
         };
         Ok(self)
     }
+    ///Product key format mask
     pub fn product_key_format<T>(
         &mut self,
         product_key_format: Option<T>,
@@ -448,6 +488,7 @@ impl InstallScriptBuilder {
         };
         Ok(self)
     }
+    ///Whether the installation requires internet access
     pub fn needs_internet<T>(&mut self, needs_internet: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<NeedsInternet>,
@@ -460,6 +501,7 @@ impl InstallScriptBuilder {
         };
         Ok(self)
     }
+    ///Whether drivers can be pre-installed during installation
     pub fn can_pre_install_drivers<T>(
         &mut self,
         can_pre_install_drivers: Option<T>,
@@ -475,6 +517,7 @@ impl InstallScriptBuilder {
         };
         Ok(self)
     }
+    ///Signing requirement for pre-install drivers
     pub fn pre_install_drivers_signing_req<T>(
         &mut self,
         pre_install_drivers_signing_req: Option<T>,
@@ -492,6 +535,7 @@ impl InstallScriptBuilder {
         };
         Ok(self)
     }
+    ///Whether drivers can be installed after OS installation
     pub fn can_post_install_drivers<T>(
         &mut self,
         can_post_install_drivers: Option<T>,
@@ -507,6 +551,7 @@ impl InstallScriptBuilder {
         };
         Ok(self)
     }
+    ///Signing requirement for post-install drivers
     pub fn post_install_drivers_signing_req<T>(
         &mut self,
         post_install_drivers_signing_req: Option<T>,
@@ -524,6 +569,7 @@ impl InstallScriptBuilder {
         };
         Ok(self)
     }
+    ///Method for injecting installation script
     pub fn injection_method<T>(&mut self, injection_method: T) -> Result<&mut Self>
     where
         T: TryInto<InjectionMethod>,
@@ -532,6 +578,7 @@ impl InstallScriptBuilder {
         self.injection_methods.push(injection_method.try_into()?);
         Ok(self)
     }
+    ///The installation script template
     pub fn template<T>(&mut self, template: T) -> Result<&mut Self>
     where
         T: TryInto<Template>,
@@ -540,6 +587,7 @@ impl InstallScriptBuilder {
         self.template = Some(template.try_into()?);
         Ok(self)
     }
+    ///Unique identifier for the product
     pub fn id<T>(&mut self, id: T) -> Result<&mut Self>
     where
         T: TryInto<
@@ -562,6 +610,7 @@ impl InstallScriptBuilder {
         self.id = Some(id.try_into()?);
         Ok(self)
     }
+    ///This product is an upgrade of another (e.g. RHEL 7 upgrades RHEL 6)
     pub fn upgrades<T>(&mut self, upgrades: T) -> Result<&mut Self>
     where
         T: TryInto<Upgrades>,
@@ -570,6 +619,7 @@ impl InstallScriptBuilder {
         self.upgrades.push(upgrades.try_into()?);
         Ok(self)
     }
+    ///This product derives from another (e.g. RHEL derives from Fedora)
     pub fn derives_from<T>(&mut self, derives_from: T) -> Result<&mut Self>
     where
         T: TryInto<DerivesFrom>,
@@ -578,6 +628,7 @@ impl InstallScriptBuilder {
         self.derives_froms.push(derives_from.try_into()?);
         Ok(self)
     }
+    ///This product is a perfect clone of another (e.g. CentOS clones RHEL)
     pub fn clones<T>(&mut self, clones: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Clones>,

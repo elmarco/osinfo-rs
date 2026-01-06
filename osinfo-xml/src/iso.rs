@@ -1,4 +1,4 @@
-//!`iso` module
+//!ISO image metadata for media identification
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 pub mod application_id;
@@ -15,11 +15,17 @@ use crate::l10n_language::L10nLanguage;
 ///`<iso/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Iso {
+    ///Volume ID from the ISO primary volume descriptor
     pub volume_id: Option<VolumeId>,
+    ///Publisher ID from the ISO primary volume descriptor
     pub publisher_id: Option<PublisherId>,
+    ///Application ID from the ISO primary volume descriptor
     pub application_id: Option<ApplicationId>,
+    ///System ID from the ISO primary volume descriptor
     pub system_id: Option<SystemId>,
+    ///Expected volume size in bytes
     pub volume_size: Option<VolumeSize>,
+    ///Localization language for the media
     pub l10n_languages: Vec<L10nLanguage>,
 }
 impl ToXml for Iso {
@@ -152,14 +158,21 @@ impl core::fmt::Display for Iso {
 ///`<iso/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct IsoBuilder {
+    ///Volume ID from the ISO primary volume descriptor
     pub volume_id: Option<VolumeId>,
+    ///Publisher ID from the ISO primary volume descriptor
     pub publisher_id: Option<PublisherId>,
+    ///Application ID from the ISO primary volume descriptor
     pub application_id: Option<ApplicationId>,
+    ///System ID from the ISO primary volume descriptor
     pub system_id: Option<SystemId>,
+    ///Expected volume size in bytes
     pub volume_size: Option<VolumeSize>,
+    ///Localization language for the media
     pub l10n_languages: Vec<L10nLanguage>,
 }
 impl IsoBuilder {
+    ///Volume ID from the ISO primary volume descriptor
     pub fn volume_id<T>(&mut self, volume_id: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<VolumeId>,
@@ -172,6 +185,7 @@ impl IsoBuilder {
         };
         Ok(self)
     }
+    ///Publisher ID from the ISO primary volume descriptor
     pub fn publisher_id<T>(&mut self, publisher_id: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<PublisherId>,
@@ -184,6 +198,7 @@ impl IsoBuilder {
         };
         Ok(self)
     }
+    ///Application ID from the ISO primary volume descriptor
     pub fn application_id<T>(&mut self, application_id: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<ApplicationId>,
@@ -196,6 +211,7 @@ impl IsoBuilder {
         };
         Ok(self)
     }
+    ///System ID from the ISO primary volume descriptor
     pub fn system_id<T>(&mut self, system_id: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<SystemId>,
@@ -208,6 +224,7 @@ impl IsoBuilder {
         };
         Ok(self)
     }
+    ///Expected volume size in bytes
     pub fn volume_size<T>(&mut self, volume_size: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<VolumeSize>,
@@ -220,6 +237,7 @@ impl IsoBuilder {
         };
         Ok(self)
     }
+    ///Localization language for the media
     pub fn l10n_language<T>(&mut self, l10n_language: T) -> Result<&mut Self>
     where
         T: TryInto<L10nLanguage>,

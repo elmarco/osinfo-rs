@@ -1,4 +1,4 @@
-//!`device` module
+//!A hardware device that can be associated with operating systems and platforms
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 pub mod bus_type;
@@ -20,18 +20,27 @@ use vendor_id::VendorId;
 ///`<device/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Device {
+    ///Unique identifier for the device
     pub id: crate::ConstrainedString<
         0usize,
         18446744073709551615usize,
         crate::RegexPattern0,
     >,
+    ///Human-readable name of the device
     pub names: Vec<Name>,
+    ///The bus type of the device
     pub bus_type: Option<BusType>,
+    ///The device class
     pub class: Option<Class>,
+    ///The vendor name of the device
     pub vendors: Vec<Vendor>,
+    ///The vendor ID of the device
     pub vendor_id: Option<VendorId>,
+    ///The product name of the device
     pub product: Option<Product>,
+    ///The product ID of the device
     pub product_id: Option<ProductId>,
+    ///The subsystem of the device
     pub subsystem: Option<Subsystem>,
 }
 impl ToXml for Device {
@@ -212,19 +221,29 @@ impl core::fmt::Display for Device {
 ///`<device/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct DeviceBuilder {
+    ///Unique identifier for the device
     pub id: Option<
         crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
     >,
+    ///Human-readable name of the device
     pub names: Vec<Name>,
+    ///The bus type of the device
     pub bus_type: Option<BusType>,
+    ///The device class
     pub class: Option<Class>,
+    ///The vendor name of the device
     pub vendors: Vec<Vendor>,
+    ///The vendor ID of the device
     pub vendor_id: Option<VendorId>,
+    ///The product name of the device
     pub product: Option<Product>,
+    ///The product ID of the device
     pub product_id: Option<ProductId>,
+    ///The subsystem of the device
     pub subsystem: Option<Subsystem>,
 }
 impl DeviceBuilder {
+    ///Unique identifier for the device
     pub fn id<T>(&mut self, id: T) -> Result<&mut Self>
     where
         T: TryInto<
@@ -247,6 +266,7 @@ impl DeviceBuilder {
         self.id = Some(id.try_into()?);
         Ok(self)
     }
+    ///Human-readable name of the device
     pub fn name<T>(&mut self, name: T) -> Result<&mut Self>
     where
         T: TryInto<Name>,
@@ -255,6 +275,7 @@ impl DeviceBuilder {
         self.names.push(name.try_into()?);
         Ok(self)
     }
+    ///The bus type of the device
     pub fn bus_type<T>(&mut self, bus_type: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<BusType>,
@@ -267,6 +288,7 @@ impl DeviceBuilder {
         };
         Ok(self)
     }
+    ///The device class
     pub fn class<T>(&mut self, class: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Class>,
@@ -279,6 +301,7 @@ impl DeviceBuilder {
         };
         Ok(self)
     }
+    ///The vendor name of the device
     pub fn vendor<T>(&mut self, vendor: T) -> Result<&mut Self>
     where
         T: TryInto<Vendor>,
@@ -287,6 +310,7 @@ impl DeviceBuilder {
         self.vendors.push(vendor.try_into()?);
         Ok(self)
     }
+    ///The vendor ID of the device
     pub fn vendor_id<T>(&mut self, vendor_id: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<VendorId>,
@@ -299,6 +323,7 @@ impl DeviceBuilder {
         };
         Ok(self)
     }
+    ///The product name of the device
     pub fn product<T>(&mut self, product: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Product>,
@@ -311,6 +336,7 @@ impl DeviceBuilder {
         };
         Ok(self)
     }
+    ///The product ID of the device
     pub fn product_id<T>(&mut self, product_id: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<ProductId>,
@@ -323,6 +349,7 @@ impl DeviceBuilder {
         };
         Ok(self)
     }
+    ///The subsystem of the device
     pub fn subsystem<T>(&mut self, subsystem: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Subsystem>,

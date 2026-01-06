@@ -1,4 +1,4 @@
-//!`class` module
+//!The device class
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 pub mod class_choice;
@@ -6,6 +6,7 @@ use class_choice::ClassChoice;
 ///`<class/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Class {
+    ///Device class value
     pub class_choice: ClassChoice,
 }
 impl ToXml for Class {
@@ -76,9 +77,11 @@ impl core::fmt::Display for Class {
 ///`<class/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ClassBuilder {
+    ///Device class value
     pub class_choice: Option<ClassChoice>,
 }
 impl ClassBuilder {
+    ///Device class value
     pub fn class_choice<T>(&mut self, class_choice: T) -> Result<&mut Self>
     where
         T: TryInto<ClassChoice>,

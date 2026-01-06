@@ -1,9 +1,10 @@
-//!`eol-date` module
+//!The end-of-life date of this product
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<eol-date/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct EolDate {
+    ///Date in YYYY-MM-DD format
     pub value: crate::ConstrainedString<
         0usize,
         18446744073709551615usize,
@@ -92,11 +93,13 @@ impl core::fmt::Display for EolDate {
 ///`<eol-date/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct EolDateBuilder {
+    ///Date in YYYY-MM-DD format
     pub value: Option<
         crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern3>,
     >,
 }
 impl EolDateBuilder {
+    ///Date in YYYY-MM-DD format
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<

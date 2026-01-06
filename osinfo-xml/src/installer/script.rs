@@ -1,9 +1,10 @@
-//!`script` module
+//!Reference to an install script
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<script/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Script {
+    ///Reference to the install script identifier
     pub id: crate::ConstrainedString<
         0usize,
         18446744073709551615usize,
@@ -82,11 +83,13 @@ impl core::fmt::Display for Script {
 ///`<script/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ScriptBuilder {
+    ///Reference to the install script identifier
     pub id: Option<
         crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
     >,
 }
 impl ScriptBuilder {
+    ///Reference to the install script identifier
     pub fn id<T>(&mut self, id: T) -> Result<&mut Self>
     where
         T: TryInto<

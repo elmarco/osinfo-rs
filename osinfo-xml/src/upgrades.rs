@@ -1,9 +1,10 @@
-//!`upgrades` module
+//!This product is an upgrade of another (e.g. RHEL 7 upgrades RHEL 6)
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<upgrades/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Upgrades {
+    ///Reference to the upgraded product identifier
     pub id: crate::ConstrainedString<
         0usize,
         18446744073709551615usize,
@@ -82,11 +83,13 @@ impl core::fmt::Display for Upgrades {
 ///`<upgrades/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct UpgradesBuilder {
+    ///Reference to the upgraded product identifier
     pub id: Option<
         crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
     >,
 }
 impl UpgradesBuilder {
+    ///Reference to the upgraded product identifier
     pub fn id<T>(&mut self, id: T) -> Result<&mut Self>
     where
         T: TryInto<

@@ -1,4 +1,4 @@
-//!`device` module
+//!Reference to a device
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 pub mod driver;
@@ -7,12 +7,15 @@ use crate::bool::Bool;
 ///`<device/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Device {
+    ///Reference to the device identifier
     pub id: crate::ConstrainedString<
         0usize,
         18446744073709551615usize,
         crate::RegexPattern0,
     >,
+    ///Whether the device is supported
     pub supported: Option<Bool>,
+    ///Driver name for the device
     pub driver: Option<Driver>,
 }
 impl ToXml for Device {
@@ -115,13 +118,17 @@ impl core::fmt::Display for Device {
 ///`<device/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct DeviceBuilder {
+    ///Reference to the device identifier
     pub id: Option<
         crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
     >,
+    ///Whether the device is supported
     pub supported: Option<Bool>,
+    ///Driver name for the device
     pub driver: Option<Driver>,
 }
 impl DeviceBuilder {
+    ///Reference to the device identifier
     pub fn id<T>(&mut self, id: T) -> Result<&mut Self>
     where
         T: TryInto<
@@ -144,6 +151,7 @@ impl DeviceBuilder {
         self.id = Some(id.try_into()?);
         Ok(self)
     }
+    ///Whether the device is supported
     pub fn supported<T>(&mut self, supported: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Bool>,
@@ -156,6 +164,7 @@ impl DeviceBuilder {
         };
         Ok(self)
     }
+    ///Driver name for the device
     pub fn driver<T>(&mut self, driver: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Driver>,

@@ -1,9 +1,10 @@
-//!`volume-id` module
+//!Volume ID from the ISO primary volume descriptor
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<volume-id/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct VolumeId {
+    ///Volume ID pattern (regex)
     pub value: String,
 }
 impl ToXml for VolumeId {
@@ -68,9 +69,11 @@ impl core::fmt::Display for VolumeId {
 ///`<volume-id/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct VolumeIdBuilder {
+    ///Volume ID pattern (regex)
     pub value: Option<String>,
 }
 impl VolumeIdBuilder {
+    ///Volume ID pattern (regex)
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<String>,

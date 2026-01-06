@@ -1,4 +1,4 @@
-//!`config` module
+//!Configuration parameters for the install script
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 pub mod param;
@@ -6,6 +6,7 @@ use param::Param;
 ///`<config/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Config {
+    ///A configuration parameter
     pub params: Vec<Param>,
 }
 impl ToXml for Config {
@@ -73,9 +74,11 @@ impl core::fmt::Display for Config {
 ///`<config/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ConfigBuilder {
+    ///A configuration parameter
     pub params: Vec<Param>,
 }
 impl ConfigBuilder {
+    ///A configuration parameter
     pub fn param<T>(&mut self, param: T) -> Result<&mut Self>
     where
         T: TryInto<Param>,

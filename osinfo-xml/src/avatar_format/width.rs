@@ -1,9 +1,10 @@
-//!`width` module
+//!The required width (in pixels) of the avatar
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<width/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Width {
+    ///Numeric value
     pub value: crate::ConstrainedString<
         0usize,
         18446744073709551615usize,
@@ -92,11 +93,13 @@ impl core::fmt::Display for Width {
 ///`<width/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct WidthBuilder {
+    ///Numeric value
     pub value: Option<
         crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern6>,
     >,
 }
 impl WidthBuilder {
+    ///Numeric value
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<

@@ -1,4 +1,4 @@
-//!`template` module
+//!The installation script template
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 pub mod template_choice;
@@ -6,6 +6,7 @@ use template_choice::TemplateChoice;
 ///`<template/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Template {
+    ///Template source
     pub template_choice: TemplateChoice,
 }
 impl ToXml for Template {
@@ -76,9 +77,11 @@ impl core::fmt::Display for Template {
 ///`<template/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct TemplateBuilder {
+    ///Template source
     pub template_choice: Option<TemplateChoice>,
 }
 impl TemplateBuilder {
+    ///Template source
     pub fn template_choice<T>(&mut self, template_choice: T) -> Result<&mut Self>
     where
         T: TryInto<TemplateChoice>,

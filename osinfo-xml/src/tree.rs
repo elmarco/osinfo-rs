@@ -1,4 +1,4 @@
-//!`tree` module
+//!An installation tree for network-based installation of a guest OS
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 pub mod boot_iso;
@@ -16,12 +16,19 @@ use crate::treeinfo::Treeinfo;
 ///`<tree/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Tree {
+    ///The target hardware architecture of this tree
     pub arch: Archnamesorall,
+    ///The OS variant for this tree
     pub variant: Option<Variant>,
+    ///The URL to this installation tree
     pub url: Option<Url>,
+    ///Treeinfo metadata for tree identification
     pub treeinfo: Option<Treeinfo>,
+    ///Path to the initrd within the tree
     pub initrd: Option<Initrd>,
+    ///Path to the kernel within the tree
     pub kernel: Option<Kernel>,
+    ///Path to the boot ISO within the tree
     pub boot_iso: Option<BootIso>,
 }
 impl ToXml for Tree {
@@ -165,15 +172,23 @@ impl core::fmt::Display for Tree {
 ///`<tree/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct TreeBuilder {
+    ///The target hardware architecture of this tree
     pub arch: Option<Archnamesorall>,
+    ///The OS variant for this tree
     pub variant: Option<Variant>,
+    ///The URL to this installation tree
     pub url: Option<Url>,
+    ///Treeinfo metadata for tree identification
     pub treeinfo: Option<Treeinfo>,
+    ///Path to the initrd within the tree
     pub initrd: Option<Initrd>,
+    ///Path to the kernel within the tree
     pub kernel: Option<Kernel>,
+    ///Path to the boot ISO within the tree
     pub boot_iso: Option<BootIso>,
 }
 impl TreeBuilder {
+    ///The target hardware architecture of this tree
     pub fn arch<T>(&mut self, arch: T) -> Result<&mut Self>
     where
         T: TryInto<Archnamesorall>,
@@ -182,6 +197,7 @@ impl TreeBuilder {
         self.arch = Some(arch.try_into()?);
         Ok(self)
     }
+    ///The OS variant for this tree
     pub fn variant<T>(&mut self, variant: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Variant>,
@@ -194,6 +210,7 @@ impl TreeBuilder {
         };
         Ok(self)
     }
+    ///The URL to this installation tree
     pub fn url<T>(&mut self, url: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Url>,
@@ -202,6 +219,7 @@ impl TreeBuilder {
         self.url = if let Some(url) = url { Some(url.try_into()?) } else { None };
         Ok(self)
     }
+    ///Treeinfo metadata for tree identification
     pub fn treeinfo<T>(&mut self, treeinfo: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Treeinfo>,
@@ -214,6 +232,7 @@ impl TreeBuilder {
         };
         Ok(self)
     }
+    ///Path to the initrd within the tree
     pub fn initrd<T>(&mut self, initrd: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Initrd>,
@@ -226,6 +245,7 @@ impl TreeBuilder {
         };
         Ok(self)
     }
+    ///Path to the kernel within the tree
     pub fn kernel<T>(&mut self, kernel: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Kernel>,
@@ -238,6 +258,7 @@ impl TreeBuilder {
         };
         Ok(self)
     }
+    ///Path to the boot ISO within the tree
     pub fn boot_iso<T>(&mut self, boot_iso: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<BootIso>,

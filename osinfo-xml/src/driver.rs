@@ -1,4 +1,4 @@
-//!`driver` module
+//!Device driver for an operating system
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 pub mod device;
@@ -10,14 +10,21 @@ use crate::bool::Bool;
 ///`<driver/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Driver {
+    ///The target hardware architecture of the driver
     pub arch: Archnames,
+    ///The location of the driver as a URL
     pub location: String,
+    ///Whether the driver can be pre-installed during OS installation
     pub pre_installable: Option<Bool>,
+    ///Whether the driver is digitally signed
     pub signed: Option<Bool>,
+    ///Priority of the driver (higher values preferred)
     pub priority: Option<
         crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern6>,
     >,
+    ///Driver file under the location
     pub files: Vec<File>,
+    ///Device supported by this driver
     pub devices: Vec<Device>,
 }
 impl ToXml for Driver {
@@ -172,17 +179,25 @@ impl core::fmt::Display for Driver {
 ///`<driver/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct DriverBuilder {
+    ///The target hardware architecture of the driver
     pub arch: Option<Archnames>,
+    ///The location of the driver as a URL
     pub location: Option<String>,
+    ///Whether the driver can be pre-installed during OS installation
     pub pre_installable: Option<Bool>,
+    ///Whether the driver is digitally signed
     pub signed: Option<Bool>,
+    ///Priority of the driver (higher values preferred)
     pub priority: Option<
         crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern6>,
     >,
+    ///Driver file under the location
     pub files: Vec<File>,
+    ///Device supported by this driver
     pub devices: Vec<Device>,
 }
 impl DriverBuilder {
+    ///The target hardware architecture of the driver
     pub fn arch<T>(&mut self, arch: T) -> Result<&mut Self>
     where
         T: TryInto<Archnames>,
@@ -191,6 +206,7 @@ impl DriverBuilder {
         self.arch = Some(arch.try_into()?);
         Ok(self)
     }
+    ///The location of the driver as a URL
     pub fn location<T>(&mut self, location: T) -> Result<&mut Self>
     where
         T: TryInto<String>,
@@ -199,6 +215,7 @@ impl DriverBuilder {
         self.location = Some(location.try_into()?);
         Ok(self)
     }
+    ///Whether the driver can be pre-installed during OS installation
     pub fn pre_installable<T>(&mut self, pre_installable: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Bool>,
@@ -211,6 +228,7 @@ impl DriverBuilder {
         };
         Ok(self)
     }
+    ///Whether the driver is digitally signed
     pub fn signed<T>(&mut self, signed: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Bool>,
@@ -223,6 +241,7 @@ impl DriverBuilder {
         };
         Ok(self)
     }
+    ///Priority of the driver (higher values preferred)
     pub fn priority<T>(&mut self, priority: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<
@@ -249,6 +268,7 @@ impl DriverBuilder {
         };
         Ok(self)
     }
+    ///Driver file under the location
     pub fn file<T>(&mut self, file: T) -> Result<&mut Self>
     where
         T: TryInto<File>,
@@ -257,6 +277,7 @@ impl DriverBuilder {
         self.files.push(file.try_into()?);
         Ok(self)
     }
+    ///Device supported by this driver
     pub fn device<T>(&mut self, device: T) -> Result<&mut Self>
     where
         T: TryInto<Device>,

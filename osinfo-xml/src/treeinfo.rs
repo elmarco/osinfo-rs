@@ -1,4 +1,4 @@
-//!`treeinfo` module
+//!Treeinfo metadata for tree identification
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 pub mod arch;
@@ -12,9 +12,13 @@ use version::Version;
 ///`<treeinfo/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Treeinfo {
+    ///Family from treeinfo
     pub family: Option<Family>,
+    ///Variant from treeinfo
     pub variant: Option<Variant>,
+    ///Version from treeinfo
     pub version: Option<Version>,
+    ///Architecture from treeinfo
     pub arch: Option<Arch>,
 }
 impl ToXml for Treeinfo {
@@ -121,12 +125,17 @@ impl core::fmt::Display for Treeinfo {
 ///`<treeinfo/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct TreeinfoBuilder {
+    ///Family from treeinfo
     pub family: Option<Family>,
+    ///Variant from treeinfo
     pub variant: Option<Variant>,
+    ///Version from treeinfo
     pub version: Option<Version>,
+    ///Architecture from treeinfo
     pub arch: Option<Arch>,
 }
 impl TreeinfoBuilder {
+    ///Family from treeinfo
     pub fn family<T>(&mut self, family: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Family>,
@@ -139,6 +148,7 @@ impl TreeinfoBuilder {
         };
         Ok(self)
     }
+    ///Variant from treeinfo
     pub fn variant<T>(&mut self, variant: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Variant>,
@@ -151,6 +161,7 @@ impl TreeinfoBuilder {
         };
         Ok(self)
     }
+    ///Version from treeinfo
     pub fn version<T>(&mut self, version: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Version>,
@@ -163,6 +174,7 @@ impl TreeinfoBuilder {
         };
         Ok(self)
     }
+    ///Architecture from treeinfo
     pub fn arch<T>(&mut self, arch: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Arch>,

@@ -1,9 +1,10 @@
-//!`product-key-format` module
+//!Product key format mask
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<product-key-format/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ProductKeyFormat {
+    ///Format mask string
     pub value: String,
 }
 impl ToXml for ProductKeyFormat {
@@ -68,9 +69,11 @@ impl core::fmt::Display for ProductKeyFormat {
 ///`<product-key-format/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ProductKeyFormatBuilder {
+    ///Format mask string
     pub value: Option<String>,
 }
 impl ProductKeyFormatBuilder {
+    ///Format mask string
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<String>,

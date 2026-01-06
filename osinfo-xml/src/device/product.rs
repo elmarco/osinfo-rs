@@ -1,9 +1,10 @@
-//!`product` module
+//!The product name of the device
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<product/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Product {
+    ///Product name string
     pub value: String,
 }
 impl ToXml for Product {
@@ -68,9 +69,11 @@ impl core::fmt::Display for Product {
 ///`<product/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ProductBuilder {
+    ///Product name string
     pub value: Option<String>,
 }
 impl ProductBuilder {
+    ///Product name string
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<String>,

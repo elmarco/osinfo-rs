@@ -1,4 +1,4 @@
-//!`resources` module
+//!Required or recommended resources for a guest OS
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 pub mod maximum;
@@ -14,11 +14,17 @@ use crate::bool::Bool;
 ///`<resources/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Resources {
+    ///The target hardware architecture these resources apply to
     pub arch: Archnamesorall,
+    ///Whether to inherit resources from derived OS
     pub inherit: Option<Bool>,
+    ///Resources needed for network-based installation
     pub network_install: Option<NetworkInstall>,
+    ///Minimum resources required to run the OS
     pub minimum: Option<Minimum>,
+    ///Recommended resources for optimal performance
     pub recommended: Option<Recommended>,
+    ///Maximum resources supported by the OS
     pub maximum: Option<Maximum>,
 }
 impl ToXml for Resources {
@@ -149,14 +155,21 @@ impl core::fmt::Display for Resources {
 ///`<resources/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ResourcesBuilder {
+    ///The target hardware architecture these resources apply to
     pub arch: Option<Archnamesorall>,
+    ///Whether to inherit resources from derived OS
     pub inherit: Option<Bool>,
+    ///Resources needed for network-based installation
     pub network_install: Option<NetworkInstall>,
+    ///Minimum resources required to run the OS
     pub minimum: Option<Minimum>,
+    ///Recommended resources for optimal performance
     pub recommended: Option<Recommended>,
+    ///Maximum resources supported by the OS
     pub maximum: Option<Maximum>,
 }
 impl ResourcesBuilder {
+    ///The target hardware architecture these resources apply to
     pub fn arch<T>(&mut self, arch: T) -> Result<&mut Self>
     where
         T: TryInto<Archnamesorall>,
@@ -165,6 +178,7 @@ impl ResourcesBuilder {
         self.arch = Some(arch.try_into()?);
         Ok(self)
     }
+    ///Whether to inherit resources from derived OS
     pub fn inherit<T>(&mut self, inherit: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Bool>,
@@ -177,6 +191,7 @@ impl ResourcesBuilder {
         };
         Ok(self)
     }
+    ///Resources needed for network-based installation
     pub fn network_install<T>(&mut self, network_install: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<NetworkInstall>,
@@ -189,6 +204,7 @@ impl ResourcesBuilder {
         };
         Ok(self)
     }
+    ///Minimum resources required to run the OS
     pub fn minimum<T>(&mut self, minimum: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Minimum>,
@@ -201,6 +217,7 @@ impl ResourcesBuilder {
         };
         Ok(self)
     }
+    ///Recommended resources for optimal performance
     pub fn recommended<T>(&mut self, recommended: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Recommended>,
@@ -213,6 +230,7 @@ impl ResourcesBuilder {
         };
         Ok(self)
     }
+    ///Maximum resources supported by the OS
     pub fn maximum<T>(&mut self, maximum: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Maximum>,

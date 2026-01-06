@@ -1,9 +1,10 @@
-//!`driver` module
+//!Driver name for the device
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<driver/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Driver {
+    ///Driver name string
     pub value: String,
 }
 impl ToXml for Driver {
@@ -68,9 +69,11 @@ impl core::fmt::Display for Driver {
 ///`<driver/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct DriverBuilder {
+    ///Driver name string
     pub value: Option<String>,
 }
 impl DriverBuilder {
+    ///Driver name string
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<String>,

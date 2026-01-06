@@ -1,9 +1,10 @@
-//!`distro` module
+//!The generic distro this OS belongs to (e.g. fedora, windows, freebsd)
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<distro/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Distro {
+    ///Distro name string
     pub value: String,
 }
 impl ToXml for Distro {
@@ -68,9 +69,11 @@ impl core::fmt::Display for Distro {
 ///`<distro/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct DistroBuilder {
+    ///Distro name string
     pub value: Option<String>,
 }
 impl DistroBuilder {
+    ///Distro name string
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<String>,

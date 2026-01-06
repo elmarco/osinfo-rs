@@ -1,9 +1,10 @@
-//!`family` module
+//!The generic family this OS belongs to (e.g. linux, winnt, solaris)
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<family/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Family {
+    ///Family name string
     pub value: String,
 }
 impl ToXml for Family {
@@ -68,9 +69,11 @@ impl core::fmt::Display for Family {
 ///`<family/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct FamilyBuilder {
+    ///Family name string
     pub value: Option<String>,
 }
 impl FamilyBuilder {
+    ///Family name string
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<String>,

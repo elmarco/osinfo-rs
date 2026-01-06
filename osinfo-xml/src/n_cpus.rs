@@ -1,9 +1,10 @@
-//!`n-cpus` module
+//!The number of CPUs
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<n-cpus/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct NCpus {
+    ///Numeric value
     pub value: crate::ConstrainedString<
         0usize,
         18446744073709551615usize,
@@ -92,11 +93,13 @@ impl core::fmt::Display for NCpus {
 ///`<n-cpus/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct NCpusBuilder {
+    ///Numeric value
     pub value: Option<
         crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern6>,
     >,
 }
 impl NCpusBuilder {
+    ///Numeric value
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<

@@ -1,10 +1,11 @@
-//!`alpha` module
+//!Whether alpha channel is supported in the avatar
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 use crate::bool::Bool;
 ///`<alpha/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Alpha {
+    ///Boolean value
     pub bool: Bool,
 }
 impl ToXml for Alpha {
@@ -75,9 +76,11 @@ impl core::fmt::Display for Alpha {
 ///`<alpha/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct AlphaBuilder {
+    ///Boolean value
     pub bool: Option<Bool>,
 }
 impl AlphaBuilder {
+    ///Boolean value
     pub fn bool<T>(&mut self, bool: T) -> Result<&mut Self>
     where
         T: TryInto<Bool>,

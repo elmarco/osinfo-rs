@@ -1,9 +1,10 @@
-//!`file` module
+//!Driver file under the location
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<file/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct File {
+    ///Driver filename
     pub value: String,
 }
 impl ToXml for File {
@@ -68,9 +69,11 @@ impl core::fmt::Display for File {
 ///`<file/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct FileBuilder {
+    ///Driver filename
     pub value: Option<String>,
 }
 impl FileBuilder {
+    ///Driver filename
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<String>,

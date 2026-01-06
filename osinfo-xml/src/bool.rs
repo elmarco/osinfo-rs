@@ -1,7 +1,9 @@
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
+///Boolean value
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum Bool {
+    ///Boolean data (true or false)
     Value(
         crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern4>,
     ),
@@ -149,12 +151,14 @@ impl FromStr for Bool {
 }
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct BoolBuilder {
+    ///Boolean data (true or false)
     value: Option<
         crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern4>,
     >,
     empty: Option<()>,
 }
 impl BoolBuilder {
+    ///Boolean data (true or false)
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<

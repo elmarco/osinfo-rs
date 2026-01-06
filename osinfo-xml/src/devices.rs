@@ -1,4 +1,4 @@
-//!`devices` module
+//!List of devices associated with an OS or platform
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 pub mod device;
@@ -6,6 +6,7 @@ use device::Device;
 ///`<devices/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Devices {
+    ///Reference to a device
     pub devices: Vec<Device>,
 }
 impl ToXml for Devices {
@@ -73,9 +74,11 @@ impl core::fmt::Display for Devices {
 ///`<devices/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct DevicesBuilder {
+    ///Reference to a device
     pub devices: Vec<Device>,
 }
 impl DevicesBuilder {
+    ///Reference to a device
     pub fn device<T>(&mut self, device: T) -> Result<&mut Self>
     where
         T: TryInto<Device>,

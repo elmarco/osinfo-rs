@@ -1,9 +1,10 @@
-//!`system-id` module
+//!System ID from the ISO primary volume descriptor
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<system-id/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct SystemId {
+    ///System ID pattern (regex)
     pub value: String,
 }
 impl ToXml for SystemId {
@@ -68,9 +69,11 @@ impl core::fmt::Display for SystemId {
 ///`<system-id/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct SystemIdBuilder {
+    ///System ID pattern (regex)
     pub value: Option<String>,
 }
 impl SystemIdBuilder {
+    ///System ID pattern (regex)
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<String>,

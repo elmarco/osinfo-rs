@@ -1,9 +1,10 @@
-//!`path-format` module
+//!Expected path format (unix or dos)
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<path-format/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct PathFormat {
+    ///Path format (unix or dos)
     pub value: crate::ConstrainedString<
         0usize,
         18446744073709551615usize,
@@ -92,11 +93,13 @@ impl core::fmt::Display for PathFormat {
 ///`<path-format/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct PathFormatBuilder {
+    ///Path format (unix or dos)
     pub value: Option<
         crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern7>,
     >,
 }
 impl PathFormatBuilder {
+    ///Path format (unix or dos)
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<

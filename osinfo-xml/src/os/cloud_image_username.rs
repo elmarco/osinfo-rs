@@ -1,9 +1,10 @@
-//!`cloud-image-username` module
+//!The username to pass to cloud-init
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<cloud-image-username/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CloudImageUsername {
+    ///Username string
     pub value: String,
 }
 impl ToXml for CloudImageUsername {
@@ -68,9 +69,11 @@ impl core::fmt::Display for CloudImageUsername {
 ///`<cloud-image-username/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CloudImageUsernameBuilder {
+    ///Username string
     pub value: Option<String>,
 }
 impl CloudImageUsernameBuilder {
+    ///Username string
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<String>,

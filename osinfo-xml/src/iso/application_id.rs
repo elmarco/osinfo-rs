@@ -1,9 +1,10 @@
-//!`application-id` module
+//!Application ID from the ISO primary volume descriptor
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<application-id/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ApplicationId {
+    ///Application ID pattern (regex)
     pub value: String,
 }
 impl ToXml for ApplicationId {
@@ -68,9 +69,11 @@ impl core::fmt::Display for ApplicationId {
 ///`<application-id/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ApplicationIdBuilder {
+    ///Application ID pattern (regex)
     pub value: Option<String>,
 }
 impl ApplicationIdBuilder {
+    ///Application ID pattern (regex)
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<String>,

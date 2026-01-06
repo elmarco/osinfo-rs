@@ -1,4 +1,4 @@
-//!`os` module
+//!An operating system with supported devices and relationships
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 pub mod cloud_image_username;
@@ -30,34 +30,59 @@ use crate::version::Version;
 ///`<os/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Os {
+    ///Unique identifier for the product
     pub id: crate::ConstrainedString<
         0usize,
         18446744073709551615usize,
         crate::RegexPattern0,
     >,
+    ///The vendor of this product
     pub vendors: Vec<Vendor>,
+    ///The name of this product
     pub names: Vec<Name>,
+    ///The short ID of this product
     pub short_ids: Vec<ShortId>,
+    ///The version of the product
     pub version: Option<Version>,
+    ///The codename of this product
     pub codename: Option<Codename>,
+    ///The generic family this OS belongs to (e.g. linux, winnt, solaris)
     pub family: Option<Family>,
+    ///The generic distro this OS belongs to (e.g. fedora, windows, freebsd)
     pub distro: Option<Distro>,
+    ///The release date of this product
     pub release_date: Option<ReleaseDate>,
+    ///The end-of-life date of this product
     pub eol_date: Option<EolDate>,
+    ///This product is an upgrade of another (e.g. RHEL 7 upgrades RHEL 6)
     pub upgrades: Vec<Upgrades>,
+    ///This product derives from another (e.g. RHEL derives from Fedora)
     pub derives_froms: Vec<DerivesFrom>,
+    ///This product is a perfect clone of another (e.g. CentOS clones RHEL)
     pub clones: Option<Clones>,
+    ///List of devices associated with an OS or platform
     pub devices: Option<Devices>,
+    ///The release status of the OS
     pub release_status: Option<ReleaseStatus>,
+    ///A variant of an operating system (e.g. Server, Workstation)
     pub variants: Vec<Variant>,
+    ///Required or recommended resources for a guest OS
     pub resources: Vec<Resources>,
+    ///An installation media (ISO) for a guest operating system
     pub media: Vec<Media>,
+    ///An installation tree for network-based installation of a guest OS
     pub trees: Vec<Tree>,
+    ///A pre-installed disk image for a guest operating system
     pub images: Vec<Image>,
+    ///Installer configuration
     pub installers: Vec<Installer>,
+    ///Device driver for an operating system
     pub drivers: Vec<Driver>,
+    ///A firmware representation used to boot a guest operating system
     pub firmware: Vec<Firmware>,
+    ///The argument to pass to kernel command line for tree-based installation
     pub kernel_url_argument: Option<KernelUrlArgument>,
+    ///The username to pass to cloud-init
     pub cloud_image_username: Option<CloudImageUsername>,
 }
 impl ToXml for Os {
@@ -453,35 +478,61 @@ impl core::fmt::Display for Os {
 ///`<os/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct OsBuilder {
+    ///Unique identifier for the product
     pub id: Option<
         crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
     >,
+    ///The vendor of this product
     pub vendors: Vec<Vendor>,
+    ///The name of this product
     pub names: Vec<Name>,
+    ///The short ID of this product
     pub short_ids: Vec<ShortId>,
+    ///The version of the product
     pub version: Option<Version>,
+    ///The codename of this product
     pub codename: Option<Codename>,
+    ///The generic family this OS belongs to (e.g. linux, winnt, solaris)
     pub family: Option<Family>,
+    ///The generic distro this OS belongs to (e.g. fedora, windows, freebsd)
     pub distro: Option<Distro>,
+    ///The release date of this product
     pub release_date: Option<ReleaseDate>,
+    ///The end-of-life date of this product
     pub eol_date: Option<EolDate>,
+    ///This product is an upgrade of another (e.g. RHEL 7 upgrades RHEL 6)
     pub upgrades: Vec<Upgrades>,
+    ///This product derives from another (e.g. RHEL derives from Fedora)
     pub derives_froms: Vec<DerivesFrom>,
+    ///This product is a perfect clone of another (e.g. CentOS clones RHEL)
     pub clones: Option<Clones>,
+    ///List of devices associated with an OS or platform
     pub devices: Option<Devices>,
+    ///The release status of the OS
     pub release_status: Option<ReleaseStatus>,
+    ///A variant of an operating system (e.g. Server, Workstation)
     pub variants: Vec<Variant>,
+    ///Required or recommended resources for a guest OS
     pub resources: Vec<Resources>,
+    ///An installation media (ISO) for a guest operating system
     pub media: Vec<Media>,
+    ///An installation tree for network-based installation of a guest OS
     pub trees: Vec<Tree>,
+    ///A pre-installed disk image for a guest operating system
     pub images: Vec<Image>,
+    ///Installer configuration
     pub installers: Vec<Installer>,
+    ///Device driver for an operating system
     pub drivers: Vec<Driver>,
+    ///A firmware representation used to boot a guest operating system
     pub firmware: Vec<Firmware>,
+    ///The argument to pass to kernel command line for tree-based installation
     pub kernel_url_argument: Option<KernelUrlArgument>,
+    ///The username to pass to cloud-init
     pub cloud_image_username: Option<CloudImageUsername>,
 }
 impl OsBuilder {
+    ///Unique identifier for the product
     pub fn id<T>(&mut self, id: T) -> Result<&mut Self>
     where
         T: TryInto<
@@ -504,6 +555,7 @@ impl OsBuilder {
         self.id = Some(id.try_into()?);
         Ok(self)
     }
+    ///The vendor of this product
     pub fn vendor<T>(&mut self, vendor: T) -> Result<&mut Self>
     where
         T: TryInto<Vendor>,
@@ -512,6 +564,7 @@ impl OsBuilder {
         self.vendors.push(vendor.try_into()?);
         Ok(self)
     }
+    ///The name of this product
     pub fn name<T>(&mut self, name: T) -> Result<&mut Self>
     where
         T: TryInto<Name>,
@@ -520,6 +573,7 @@ impl OsBuilder {
         self.names.push(name.try_into()?);
         Ok(self)
     }
+    ///The short ID of this product
     pub fn short_id<T>(&mut self, short_id: T) -> Result<&mut Self>
     where
         T: TryInto<ShortId>,
@@ -528,6 +582,7 @@ impl OsBuilder {
         self.short_ids.push(short_id.try_into()?);
         Ok(self)
     }
+    ///The version of the product
     pub fn version<T>(&mut self, version: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Version>,
@@ -540,6 +595,7 @@ impl OsBuilder {
         };
         Ok(self)
     }
+    ///The codename of this product
     pub fn codename<T>(&mut self, codename: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Codename>,
@@ -552,6 +608,7 @@ impl OsBuilder {
         };
         Ok(self)
     }
+    ///The generic family this OS belongs to (e.g. linux, winnt, solaris)
     pub fn family<T>(&mut self, family: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Family>,
@@ -564,6 +621,7 @@ impl OsBuilder {
         };
         Ok(self)
     }
+    ///The generic distro this OS belongs to (e.g. fedora, windows, freebsd)
     pub fn distro<T>(&mut self, distro: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Distro>,
@@ -576,6 +634,7 @@ impl OsBuilder {
         };
         Ok(self)
     }
+    ///The release date of this product
     pub fn release_date<T>(&mut self, release_date: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<ReleaseDate>,
@@ -588,6 +647,7 @@ impl OsBuilder {
         };
         Ok(self)
     }
+    ///The end-of-life date of this product
     pub fn eol_date<T>(&mut self, eol_date: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<EolDate>,
@@ -600,6 +660,7 @@ impl OsBuilder {
         };
         Ok(self)
     }
+    ///This product is an upgrade of another (e.g. RHEL 7 upgrades RHEL 6)
     pub fn upgrades<T>(&mut self, upgrades: T) -> Result<&mut Self>
     where
         T: TryInto<Upgrades>,
@@ -608,6 +669,7 @@ impl OsBuilder {
         self.upgrades.push(upgrades.try_into()?);
         Ok(self)
     }
+    ///This product derives from another (e.g. RHEL derives from Fedora)
     pub fn derives_from<T>(&mut self, derives_from: T) -> Result<&mut Self>
     where
         T: TryInto<DerivesFrom>,
@@ -616,6 +678,7 @@ impl OsBuilder {
         self.derives_froms.push(derives_from.try_into()?);
         Ok(self)
     }
+    ///This product is a perfect clone of another (e.g. CentOS clones RHEL)
     pub fn clones<T>(&mut self, clones: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Clones>,
@@ -628,6 +691,7 @@ impl OsBuilder {
         };
         Ok(self)
     }
+    ///List of devices associated with an OS or platform
     pub fn devices<T>(&mut self, devices: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Devices>,
@@ -640,6 +704,7 @@ impl OsBuilder {
         };
         Ok(self)
     }
+    ///The release status of the OS
     pub fn release_status<T>(&mut self, release_status: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<ReleaseStatus>,
@@ -652,6 +717,7 @@ impl OsBuilder {
         };
         Ok(self)
     }
+    ///A variant of an operating system (e.g. Server, Workstation)
     pub fn variant<T>(&mut self, variant: T) -> Result<&mut Self>
     where
         T: TryInto<Variant>,
@@ -660,6 +726,7 @@ impl OsBuilder {
         self.variants.push(variant.try_into()?);
         Ok(self)
     }
+    ///Required or recommended resources for a guest OS
     pub fn resources<T>(&mut self, resources: T) -> Result<&mut Self>
     where
         T: TryInto<Resources>,
@@ -668,6 +735,7 @@ impl OsBuilder {
         self.resources.push(resources.try_into()?);
         Ok(self)
     }
+    ///An installation media (ISO) for a guest operating system
     pub fn media<T>(&mut self, media: T) -> Result<&mut Self>
     where
         T: TryInto<Media>,
@@ -676,6 +744,7 @@ impl OsBuilder {
         self.media.push(media.try_into()?);
         Ok(self)
     }
+    ///An installation tree for network-based installation of a guest OS
     pub fn tree<T>(&mut self, tree: T) -> Result<&mut Self>
     where
         T: TryInto<Tree>,
@@ -684,6 +753,7 @@ impl OsBuilder {
         self.trees.push(tree.try_into()?);
         Ok(self)
     }
+    ///A pre-installed disk image for a guest operating system
     pub fn image<T>(&mut self, image: T) -> Result<&mut Self>
     where
         T: TryInto<Image>,
@@ -692,6 +762,7 @@ impl OsBuilder {
         self.images.push(image.try_into()?);
         Ok(self)
     }
+    ///Installer configuration
     pub fn installer<T>(&mut self, installer: T) -> Result<&mut Self>
     where
         T: TryInto<Installer>,
@@ -700,6 +771,7 @@ impl OsBuilder {
         self.installers.push(installer.try_into()?);
         Ok(self)
     }
+    ///Device driver for an operating system
     pub fn driver<T>(&mut self, driver: T) -> Result<&mut Self>
     where
         T: TryInto<Driver>,
@@ -708,6 +780,7 @@ impl OsBuilder {
         self.drivers.push(driver.try_into()?);
         Ok(self)
     }
+    ///A firmware representation used to boot a guest operating system
     pub fn firmware<T>(&mut self, firmware: T) -> Result<&mut Self>
     where
         T: TryInto<Firmware>,
@@ -716,6 +789,7 @@ impl OsBuilder {
         self.firmware.push(firmware.try_into()?);
         Ok(self)
     }
+    ///The argument to pass to kernel command line for tree-based installation
     pub fn kernel_url_argument<T>(
         &mut self,
         kernel_url_argument: Option<T>,
@@ -731,6 +805,7 @@ impl OsBuilder {
         };
         Ok(self)
     }
+    ///The username to pass to cloud-init
     pub fn cloud_image_username<T>(
         &mut self,
         cloud_image_username: Option<T>,

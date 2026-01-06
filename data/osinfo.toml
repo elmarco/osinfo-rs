@@ -1,0 +1,839 @@
+[rule."/ref[@name='alpha']/data"]
+doc = "Whether alpha channel is supported"
+
+[rule."/ref[@name='archnames']/choice[1]"]
+doc = "CPU architecture name"
+
+[rule."/ref[@name='archnames']/choice[1]/value[text()='aarch64']"]
+doc = "ARM 64-bit architecture"
+
+[rule."/ref[@name='archnames']/choice[1]/value[text()='alpha']"]
+doc = "DEC Alpha architecture"
+
+[rule."/ref[@name='archnames']/choice[1]/value[text()='armv6l']"]
+doc = "ARM v6 little-endian architecture"
+
+[rule."/ref[@name='archnames']/choice[1]/value[text()='armv7l']"]
+doc = "ARM v7 little-endian architecture"
+
+[rule."/ref[@name='archnames']/choice[1]/value[text()='cris']"]
+doc = "Axis CRIS architecture"
+
+[rule."/ref[@name='archnames']/choice[1]/value[text()='i686']"]
+doc = "Intel 32-bit x86 architecture"
+
+[rule."/ref[@name='archnames']/choice[1]/value[text()='ia64']"]
+doc = "Intel Itanium 64-bit architecture"
+
+[rule."/ref[@name='archnames']/choice[1]/value[text()='lm32']"]
+doc = "LatticeMico32 architecture"
+
+[rule."/ref[@name='archnames']/choice[1]/value[text()='loongarch64']"]
+doc = "LoongArch 64-bit architecture"
+
+[rule."/ref[@name='archnames']/choice[1]/value[text()='m68k']"]
+doc = "Motorola 68000 architecture"
+
+[rule."/ref[@name='archnames']/choice[1]/value[text()='microblaze']"]
+doc = "Xilinx MicroBlaze big-endian architecture"
+
+[rule."/ref[@name='archnames']/choice[1]/value[text()='microblazeel']"]
+doc = "Xilinx MicroBlaze little-endian architecture"
+
+[rule."/ref[@name='archnames']/choice[1]/value[text()='mips']"]
+doc = "MIPS big-endian architecture"
+
+[rule."/ref[@name='archnames']/choice[1]/value[text()='mips64']"]
+doc = "MIPS 64-bit big-endian architecture"
+
+[rule."/ref[@name='archnames']/choice[1]/value[text()='mips64el']"]
+doc = "MIPS 64-bit little-endian architecture"
+
+[rule."/ref[@name='archnames']/choice[1]/value[text()='mipsel']"]
+doc = "MIPS little-endian architecture"
+
+[rule."/ref[@name='archnames']/choice[1]/value[text()='openrisc']"]
+doc = "OpenRISC architecture"
+
+[rule."/ref[@name='archnames']/choice[1]/value[text()='parisc']"]
+doc = "HP PA-RISC architecture"
+
+[rule."/ref[@name='archnames']/choice[1]/value[text()='parisc64']"]
+doc = "HP PA-RISC 64-bit architecture"
+
+[rule."/ref[@name='archnames']/choice[1]/value[text()='ppc']"]
+doc = "PowerPC 32-bit architecture"
+
+[rule."/ref[@name='archnames']/choice[1]/value[text()='ppc64']"]
+doc = "PowerPC 64-bit big-endian architecture"
+
+[rule."/ref[@name='archnames']/choice[1]/value[text()='ppc64le']"]
+doc = "PowerPC 64-bit little-endian architecture"
+
+[rule."/ref[@name='archnames']/choice[1]/value[text()='ppcemb']"]
+doc = "PowerPC embedded architecture"
+
+[rule."/ref[@name='archnames']/choice[1]/value[text()='riscv32']"]
+doc = "RISC-V 32-bit architecture"
+
+[rule."/ref[@name='archnames']/choice[1]/value[text()='riscv64']"]
+doc = "RISC-V 64-bit architecture"
+
+[rule."/ref[@name='archnames']/choice[1]/value[text()='s390']"]
+doc = "IBM S/390 architecture"
+
+[rule."/ref[@name='archnames']/choice[1]/value[text()='s390x']"]
+doc = "IBM S/390 64-bit architecture"
+
+[rule."/ref[@name='archnames']/choice[1]/value[text()='sh4']"]
+doc = "SuperH SH-4 little-endian architecture"
+
+[rule."/ref[@name='archnames']/choice[1]/value[text()='sh4eb']"]
+doc = "SuperH SH-4 big-endian architecture"
+
+[rule."/ref[@name='archnames']/choice[1]/value[text()='sparc']"]
+doc = "SPARC 32-bit architecture"
+
+[rule."/ref[@name='archnames']/choice[1]/value[text()='sparc64']"]
+doc = "SPARC 64-bit architecture"
+
+[rule."/ref[@name='archnames']/choice[1]/value[text()='unicore32']"]
+doc = "UniCore32 architecture"
+
+[rule."/ref[@name='archnames']/choice[1]/value[text()='x86_64']"]
+doc = "AMD/Intel 64-bit x86 architecture"
+
+[rule."/ref[@name='archnames']/choice[1]/value[text()='xtensa']"]
+doc = "Tensilica Xtensa little-endian architecture"
+
+[rule."/ref[@name='archnames']/choice[1]/value[text()='xtensaeb']"]
+doc = "Tensilica Xtensa big-endian architecture"
+
+[rule."/ref[@name='archnamesorall']/choice[1]"]
+doc = "CPU architecture name or 'all' for any architecture"
+
+[rule."/ref[@name='archnamesorall']/choice[1]/value[text()='all']"]
+doc = "Applies to all architectures"
+
+[rule."/ref[@name='avatar-format']/element[@name='avatar-format'][1]"]
+doc = "The required format of avatar for an install script"
+
+[rule."/ref[@name='avatar-format']/element[@name='avatar-format'][1]/interleave[1]/oneOrMore/element[@name='mime-type'][1]"]
+doc = "The allowed MIME types for the avatar"
+
+[rule."/ref[@name='avatar-format']/element[@name='avatar-format'][1]/interleave[1]/oneOrMore/element[@name='mime-type'][1]/text"]
+doc = "MIME type string (e.g. image/png)"
+
+[rule."/ref[@name='avatar-format']/element[@name='avatar-format'][1]/interleave[1]/optional[1]/element[@name='width'][1]"]
+doc = "The required width (in pixels) of the avatar"
+
+[rule."/ref[@name='avatar-format']/element[@name='avatar-format'][1]/interleave[1]/optional[2]/element[@name='height'][1]"]
+doc = "The required height (in pixels) of the avatar"
+
+[rule."/ref[@name='avatar-format']/element[@name='avatar-format'][1]/interleave[1]/optional[3]/element[@name='alpha'][1]"]
+doc = "Whether alpha channel is supported in the avatar"
+
+[rule."/ref[@name='bool']/choice[1]"]
+doc = "Boolean value"
+
+[rule."/ref[@name='bool']/choice[1]/data"]
+doc = "Boolean data (true or false)"
+
+[rule."/ref[@name='datamap']/element[@name='datamap'][1]"]
+doc = "OS data map to translate generic osinfo values to OS-specific data"
+
+[rule."/ref[@name='datamap']/element[@name='datamap'][1]/group[1]/attribute[@name='id']"]
+doc = "Unique identifier for the datamap"
+
+[rule."/ref[@name='datamap']/element[@name='datamap'][1]/group[1]/oneOrMore/element[@name='entry'][1]"]
+doc = "A mapping entry from input value to output value"
+
+[rule."/ref[@name='datamap']/element[@name='datamap'][1]/group[1]/oneOrMore/element[@name='entry'][1]/group[1]/attribute[@name='inval']"]
+doc = "The input value to be mapped"
+
+[rule."/ref[@name='datamap']/element[@name='datamap'][1]/group[1]/oneOrMore/element[@name='entry'][1]/group[1]/attribute[@name='inval']/text"]
+doc = "Input value string"
+
+[rule."/ref[@name='datamap']/element[@name='datamap'][1]/group[1]/oneOrMore/element[@name='entry'][1]/group[1]/attribute[@name='outval']"]
+doc = "The output value after mapping"
+
+[rule."/ref[@name='datamap']/element[@name='datamap'][1]/group[1]/oneOrMore/element[@name='entry'][1]/group[1]/attribute[@name='outval']/text"]
+doc = "Output value string"
+
+[rule."/ref[@name='date']/data"]
+doc = "Date in YYYY-MM-DD format"
+
+[rule."/ref[@name='deployment']/element[@name='deployment'][1]"]
+doc = "A virtualization deployment representing an OS running on a platform"
+
+[rule."/ref[@name='deployment']/element[@name='deployment'][1]/group[1]/attribute[@name='id']"]
+doc = "Unique identifier for the deployment"
+
+[rule."/ref[@name='deployment']/element[@name='deployment'][1]/group[1]/interleave[1]/element[@name='os'][1]"]
+doc = "The operating system to be deployed"
+
+[rule."/ref[@name='deployment']/element[@name='deployment'][1]/group[1]/interleave[1]/element[@name='os'][1]/attribute[@name='id']"]
+doc = "Reference to the OS identifier"
+
+[rule."/ref[@name='deployment']/element[@name='deployment'][1]/group[1]/interleave[1]/element[@name='platform'][1]"]
+doc = "The platform to deploy on"
+
+[rule."/ref[@name='deployment']/element[@name='deployment'][1]/group[1]/interleave[1]/element[@name='platform'][1]/attribute[@name='id']"]
+doc = "Reference to the platform identifier"
+
+[rule."/ref[@name='device']/element[@name='device'][1]"]
+doc = "A hardware device that can be associated with operating systems and platforms"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/attribute[@name='id']"]
+doc = "Unique identifier for the device"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/oneOrMore/element[@name='name'][1]"]
+doc = "Human-readable name of the device"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/oneOrMore/element[@name='name'][1]/group[1]/optional[1]/attribute[@name='lang']"]
+doc = "Language code for localized name"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/oneOrMore/element[@name='name'][1]/group[1]/optional[1]/attribute[@name='lang']/text"]
+doc = "Language code (e.g. en, fr, de)"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/oneOrMore/element[@name='name'][1]/group[1]/text"]
+doc = "Device name string"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/optional[1]/element[@name='bus-type'][1]"]
+doc = "The bus type of the device"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/optional[1]/element[@name='bus-type'][1]/choice[1]"]
+doc = "Bus type value"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/optional[1]/element[@name='bus-type'][1]/choice[1]/value[text()='isa']"]
+doc = "ISA bus"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/optional[1]/element[@name='bus-type'][1]/choice[1]/value[text()='pci']"]
+doc = "PCI bus"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/optional[1]/element[@name='bus-type'][1]/choice[1]/value[text()='ps2']"]
+doc = "PS/2 bus"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/optional[1]/element[@name='bus-type'][1]/choice[1]/value[text()='usb']"]
+doc = "USB bus"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/optional[1]/element[@name='bus-type'][1]/choice[1]/value[text()='xen']"]
+doc = "Xen paravirtualized bus"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/optional[2]/element[@name='class'][1]"]
+doc = "The device class"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/optional[2]/element[@name='class'][1]/choice[1]"]
+doc = "Device class value"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/optional[2]/element[@name='class'][1]/choice[1]/value[text()='audio']"]
+doc = "Audio device"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/optional[2]/element[@name='class'][1]/choice[1]/value[text()='block']"]
+doc = "Block storage device"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/optional[2]/element[@name='class'][1]/choice[1]/value[text()='chipset']"]
+doc = "Chipset device"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/optional[2]/element[@name='class'][1]/choice[1]/value[text()='console']"]
+doc = "Console device"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/optional[2]/element[@name='class'][1]/choice[1]/value[text()='controller.usb']"]
+doc = "USB controller device"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/optional[2]/element[@name='class'][1]/choice[1]/value[text()='filesystem']"]
+doc = "Filesystem device"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/optional[2]/element[@name='class'][1]/choice[1]/value[text()='input']"]
+doc = "Input device"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/optional[2]/element[@name='class'][1]/choice[1]/value[text()='memory.balloon']"]
+doc = "Memory balloon device"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/optional[2]/element[@name='class'][1]/choice[1]/value[text()='net']"]
+doc = "Network device"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/optional[2]/element[@name='class'][1]/choice[1]/value[text()='rng']"]
+doc = "Random number generator device"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/optional[2]/element[@name='class'][1]/choice[1]/value[text()='video']"]
+doc = "Video/graphics device"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/optional[2]/element[@name='class'][1]/choice[1]/value[text()='watchdog']"]
+doc = "Watchdog device"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/optional[3]/element[@name='vendor-id'][1]"]
+doc = "The vendor ID of the device"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/optional[4]/element[@name='product'][1]"]
+doc = "The product name of the device"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/optional[4]/element[@name='product'][1]/text"]
+doc = "Product name string"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/optional[5]/element[@name='product-id'][1]"]
+doc = "The product ID of the device"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/optional[5]/element[@name='product-id'][1]/choice[1]"]
+doc = "Product ID value (hexadecimal)"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/optional[6]/element[@name='subsystem'][1]"]
+doc = "The subsystem of the device"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/optional[6]/element[@name='subsystem'][1]/text"]
+doc = "Subsystem name string"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/zeroOrMore/element[@name='vendor'][1]"]
+doc = "The vendor name of the device"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/zeroOrMore/element[@name='vendor'][1]/group[1]/optional[1]/attribute[@name='lang']"]
+doc = "Language code for localized vendor name"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/zeroOrMore/element[@name='vendor'][1]/group[1]/optional[1]/attribute[@name='lang']/text"]
+doc = "Language code (e.g. en, fr, de)"
+
+[rule."/ref[@name='device']/element[@name='device'][1]/group[1]/interleave[1]/zeroOrMore/element[@name='vendor'][1]/group[1]/text"]
+doc = "Vendor name string"
+
+[rule."/ref[@name='devices-rel']/element[@name='devices'][1]"]
+doc = "List of devices associated with an OS or platform"
+
+[rule."/ref[@name='devices-rel']/element[@name='devices'][1]/zeroOrMore/element[@name='device'][1]"]
+doc = "Reference to a device"
+
+[rule."/ref[@name='devices-rel']/element[@name='devices'][1]/zeroOrMore/element[@name='device'][1]/group[1]/attribute[@name='id']"]
+doc = "Reference to the device identifier"
+
+[rule."/ref[@name='devices-rel']/element[@name='devices'][1]/zeroOrMore/element[@name='device'][1]/group[1]/optional[1]/attribute[@name='supported']"]
+doc = "Whether the device is supported"
+
+[rule."/ref[@name='devices-rel']/element[@name='devices'][1]/zeroOrMore/element[@name='device'][1]/group[1]/optional[2]/element[@name='driver'][1]"]
+doc = "Driver name for the device"
+
+[rule."/ref[@name='devices-rel']/element[@name='devices'][1]/zeroOrMore/element[@name='device'][1]/group[1]/optional[2]/element[@name='driver'][1]/text"]
+doc = "Driver name string"
+
+[rule."/ref[@name='driver']/element[@name='driver'][1]"]
+doc = "Device driver for an operating system"
+
+[rule."/ref[@name='driver']/element[@name='driver'][1]/group[1]/attribute[@name='arch']"]
+doc = "The target hardware architecture of the driver"
+
+[rule."/ref[@name='driver']/element[@name='driver'][1]/group[1]/attribute[@name='location']"]
+doc = "The location of the driver as a URL"
+
+[rule."/ref[@name='driver']/element[@name='driver'][1]/group[1]/attribute[@name='location']/text"]
+doc = "Driver location URL"
+
+[rule."/ref[@name='driver']/element[@name='driver'][1]/group[1]/interleave[1]/oneOrMore/element[@name='device'][1]"]
+doc = "Device supported by this driver"
+
+[rule."/ref[@name='driver']/element[@name='driver'][1]/group[1]/interleave[1]/oneOrMore/element[@name='device'][1]/attribute[@name='id']"]
+doc = "Reference to the device identifier"
+
+[rule."/ref[@name='driver']/element[@name='driver'][1]/group[1]/interleave[1]/zeroOrMore/element[@name='file'][1]"]
+doc = "Driver file under the location"
+
+[rule."/ref[@name='driver']/element[@name='driver'][1]/group[1]/interleave[1]/zeroOrMore/element[@name='file'][1]/text"]
+doc = "Driver filename"
+
+[rule."/ref[@name='driver']/element[@name='driver'][1]/group[1]/optional[1]/attribute[@name='pre-installable']"]
+doc = "Whether the driver can be pre-installed during OS installation"
+
+[rule."/ref[@name='driver']/element[@name='driver'][1]/group[1]/optional[2]/attribute[@name='signed']"]
+doc = "Whether the driver is digitally signed"
+
+[rule."/ref[@name='driver']/element[@name='driver'][1]/group[1]/optional[3]/attribute[@name='priority']"]
+doc = "Priority of the driver (higher values preferred)"
+
+[rule."/ref[@name='driver-signing-reqs']/data"]
+doc = "Device driver signing requirement (none, strict, or warn)"
+
+[rule."/ref[@name='firmware']/element[@name='firmware'][1]"]
+doc = "A firmware representation used to boot a guest operating system"
+
+[rule."/ref[@name='firmware']/element[@name='firmware'][1]/group[1]/attribute[@name='arch']"]
+doc = "The target hardware architecture of this firmware"
+
+[rule."/ref[@name='firmware']/element[@name='firmware'][1]/group[1]/attribute[@name='type']"]
+doc = "The firmware type"
+
+[rule."/ref[@name='firmware']/element[@name='firmware'][1]/group[1]/optional[1]/attribute[@name='supported']"]
+doc = "Whether this firmware type is supported"
+
+[rule."/ref[@name='firmware-types']/choice[1]"]
+doc = "Firmware type choice"
+
+[rule."/ref[@name='firmware-types']/choice[1]/value[text()='bios']"]
+doc = "Traditional BIOS firmware"
+
+[rule."/ref[@name='firmware-types']/choice[1]/value[text()='efi']"]
+doc = "UEFI firmware"
+
+[rule."/ref[@name='hexid']/data"]
+doc = "Hexadecimal identifier"
+
+[rule."/ref[@name='image']/element[@name='image'][1]"]
+doc = "A pre-installed disk image for a guest operating system"
+
+[rule."/ref[@name='image']/element[@name='image'][1]/group[1]/attribute[@name='arch']"]
+doc = "The target hardware architecture of this image"
+
+[rule."/ref[@name='image']/element[@name='image'][1]/group[1]/attribute[@name='format']"]
+doc = "The image format"
+
+[rule."/ref[@name='image']/element[@name='image'][1]/group[1]/interleave[1]/optional[1]/element[@name='variant'][1]"]
+doc = "The OS variant for this image"
+
+[rule."/ref[@name='image']/element[@name='image'][1]/group[1]/interleave[1]/optional[1]/element[@name='variant'][1]/attribute[@name='id']"]
+doc = "Reference to the variant identifier"
+
+[rule."/ref[@name='image']/element[@name='image'][1]/group[1]/interleave[1]/optional[1]/element[@name='variant'][1]/attribute[@name='id']/text"]
+doc = "Variant identifier string"
+
+[rule."/ref[@name='image']/element[@name='image'][1]/group[1]/interleave[1]/optional[2]/element[@name='url'][1]"]
+doc = "The URL to this image"
+
+[rule."/ref[@name='image']/element[@name='image'][1]/group[1]/optional[1]/attribute[@name='cloud-init']"]
+doc = "Whether the image supports cloud-init customizations"
+
+[rule."/ref[@name='imageformats']/choice[1]"]
+doc = "Disk image format"
+
+[rule."/ref[@name='imageformats']/choice[1]/value[text()='containerdisk']"]
+doc = "Container disk format"
+
+[rule."/ref[@name='imageformats']/choice[1]/value[text()='qcow2']"]
+doc = "QEMU Copy-On-Write version 2 format"
+
+[rule."/ref[@name='imageformats']/choice[1]/value[text()='raw']"]
+doc = "Raw disk image format"
+
+[rule."/ref[@name='imageformats']/choice[1]/value[text()='vhdx']"]
+doc = "Hyper-V virtual hard disk format"
+
+[rule."/ref[@name='imageformats']/choice[1]/value[text()='vmdk']"]
+doc = "VMware virtual disk format"
+
+[rule."/ref[@name='injection-method']/element[@name='injection-method'][1]"]
+doc = "Method for injecting installation script"
+
+[rule."/ref[@name='injection-method']/element[@name='injection-method'][1]/data"]
+doc = "Injection method (cdrom, disk, floppy, initrd, or web)"
+
+[rule."/ref[@name='install-script']/element[@name='install-script'][1]"]
+doc = "OS installation script for automated installation"
+
+[rule."/ref[@name='install-script']/element[@name='install-script'][1]/interleave[1]/element[@name='profile'][1]"]
+doc = "Install script profile name (e.g. jeos, desktop)"
+
+[rule."/ref[@name='install-script']/element[@name='install-script'][1]/interleave[1]/element[@name='profile'][1]/text"]
+doc = "Profile name string"
+
+[rule."/ref[@name='install-script']/element[@name='install-script'][1]/interleave[1]/element[@name='template'][1]"]
+doc = "The installation script template"
+
+[rule."/ref[@name='install-script']/element[@name='install-script'][1]/interleave[1]/element[@name='template'][1]/choice[1]"]
+doc = "Template source"
+
+[rule."/ref[@name='install-script']/element[@name='install-script'][1]/interleave[1]/element[@name='template'][1]/choice[1]/group[1]"]
+doc = "Template from URI"
+
+[rule."/ref[@name='install-script']/element[@name='install-script'][1]/interleave[1]/element[@name='template'][1]/choice[1]/group[1]/attribute[@name='uri']"]
+doc = "URI for install script template"
+
+[rule."/ref[@name='install-script']/element[@name='install-script'][1]/interleave[1]/element[@name='template'][1]/choice[1]/group[1]/attribute[@name='uri']/text"]
+doc = "Template URI string"
+
+[rule."/ref[@name='install-script']/element[@name='install-script'][1]/interleave[1]/optional[10]/element[@name='post-install-drivers-signing-req'][1]"]
+doc = "Signing requirement for post-install drivers"
+
+[rule."/ref[@name='install-script']/element[@name='install-script'][1]/interleave[1]/optional[1]/element[@name='path-format'][1]"]
+doc = "Expected path format (unix or dos)"
+
+[rule."/ref[@name='install-script']/element[@name='install-script'][1]/interleave[1]/optional[2]/element[@name='expected-filename'][1]"]
+doc = "Expected filename for the generated script"
+
+[rule."/ref[@name='install-script']/element[@name='install-script'][1]/interleave[1]/optional[2]/element[@name='expected-filename'][1]/text"]
+doc = "Filename string"
+
+[rule."/ref[@name='install-script']/element[@name='install-script'][1]/interleave[1]/optional[4]/element[@name='config'][1]"]
+doc = "Configuration parameters for the install script"
+
+[rule."/ref[@name='install-script']/element[@name='install-script'][1]/interleave[1]/optional[4]/element[@name='config'][1]/oneOrMore/element[@name='param'][1]"]
+doc = "A configuration parameter"
+
+[rule."/ref[@name='install-script']/element[@name='install-script'][1]/interleave[1]/optional[4]/element[@name='config'][1]/oneOrMore/element[@name='param'][1]/group[1]/attribute[@name='name']"]
+doc = "Parameter name"
+
+[rule."/ref[@name='install-script']/element[@name='install-script'][1]/interleave[1]/optional[4]/element[@name='config'][1]/oneOrMore/element[@name='param'][1]/group[1]/attribute[@name='name']/text"]
+doc = "Parameter name string"
+
+[rule."/ref[@name='install-script']/element[@name='install-script'][1]/interleave[1]/optional[4]/element[@name='config'][1]/oneOrMore/element[@name='param'][1]/group[1]/attribute[@name='policy']"]
+doc = "Parameter policy (none, required, or optional)"
+
+[rule."/ref[@name='install-script']/element[@name='install-script'][1]/interleave[1]/optional[4]/element[@name='config'][1]/oneOrMore/element[@name='param'][1]/group[1]/optional[1]/attribute[@name='value-map']"]
+doc = "Reference to a datamap for value mapping"
+
+[rule."/ref[@name='install-script']/element[@name='install-script'][1]/interleave[1]/optional[4]/element[@name='config'][1]/oneOrMore/element[@name='param'][1]/group[1]/optional[1]/attribute[@name='value-map']/text"]
+doc = "Datamap identifier"
+
+[rule."/ref[@name='install-script']/element[@name='install-script'][1]/interleave[1]/optional[5]/element[@name='product-key-format'][1]"]
+doc = "Product key format mask"
+
+[rule."/ref[@name='install-script']/element[@name='install-script'][1]/interleave[1]/optional[5]/element[@name='product-key-format'][1]/text"]
+doc = "Format mask string"
+
+[rule."/ref[@name='install-script']/element[@name='install-script'][1]/interleave[1]/optional[6]/element[@name='needs-internet'][1]"]
+doc = "Whether the installation requires internet access"
+
+[rule."/ref[@name='install-script']/element[@name='install-script'][1]/interleave[1]/optional[7]/element[@name='can-pre-install-drivers'][1]"]
+doc = "Whether drivers can be pre-installed during installation"
+
+[rule."/ref[@name='install-script']/element[@name='install-script'][1]/interleave[1]/optional[8]/element[@name='pre-install-drivers-signing-req'][1]"]
+doc = "Signing requirement for pre-install drivers"
+
+[rule."/ref[@name='install-script']/element[@name='install-script'][1]/interleave[1]/optional[9]/element[@name='can-post-install-drivers'][1]"]
+doc = "Whether drivers can be installed after OS installation"
+
+[rule."/ref[@name='installer']/element[@name='installer'][1]"]
+doc = "Installer configuration"
+
+[rule."/ref[@name='installer']/element[@name='installer'][1]/zeroOrMore/element[@name='script'][1]"]
+doc = "Reference to an install script"
+
+[rule."/ref[@name='installer']/element[@name='installer'][1]/zeroOrMore/element[@name='script'][1]/attribute[@name='id']"]
+doc = "Reference to the install script identifier"
+
+[rule."/ref[@name='iso']/element[@name='iso'][1]"]
+doc = "ISO image metadata for media identification"
+
+[rule."/ref[@name='iso']/element[@name='iso'][1]/interleave[1]/optional[1]/element[@name='volume-id'][1]"]
+doc = "Volume ID from the ISO primary volume descriptor"
+
+[rule."/ref[@name='iso']/element[@name='iso'][1]/interleave[1]/optional[1]/element[@name='volume-id'][1]/text"]
+doc = "Volume ID pattern (regex)"
+
+[rule."/ref[@name='iso']/element[@name='iso'][1]/interleave[1]/optional[2]/element[@name='publisher-id'][1]"]
+doc = "Publisher ID from the ISO primary volume descriptor"
+
+[rule."/ref[@name='iso']/element[@name='iso'][1]/interleave[1]/optional[2]/element[@name='publisher-id'][1]/text"]
+doc = "Publisher ID pattern (regex)"
+
+[rule."/ref[@name='iso']/element[@name='iso'][1]/interleave[1]/optional[3]/element[@name='application-id'][1]"]
+doc = "Application ID from the ISO primary volume descriptor"
+
+[rule."/ref[@name='iso']/element[@name='iso'][1]/interleave[1]/optional[3]/element[@name='application-id'][1]/text"]
+doc = "Application ID pattern (regex)"
+
+[rule."/ref[@name='iso']/element[@name='iso'][1]/interleave[1]/optional[4]/element[@name='system-id'][1]"]
+doc = "System ID from the ISO primary volume descriptor"
+
+[rule."/ref[@name='iso']/element[@name='iso'][1]/interleave[1]/optional[4]/element[@name='system-id'][1]/text"]
+doc = "System ID pattern (regex)"
+
+[rule."/ref[@name='iso']/element[@name='iso'][1]/interleave[1]/optional[5]/element[@name='volume-size'][1]"]
+doc = "Expected volume size in bytes"
+
+[rule."/ref[@name='libosinfo']/element[@name='libosinfo'][1]"]
+doc = "Root element for osinfo database files"
+
+[rule."/ref[@name='libosinfo']/element[@name='libosinfo'][1]/group[1]/attribute[@name='version']"]
+doc = "Database format version"
+
+[rule."/ref[@name='libosinfo']/element[@name='libosinfo'][1]/group[1]/attribute[@name='version']/value[text()='0.0.1']"]
+doc = "Version 0.0.1 of the database format"
+
+[rule."/ref[@name='libosinfo']/element[@name='libosinfo'][1]/group[1]/zeroOrMore/choice[1]"]
+doc = "Database entries (os, platform, device, etc.)"
+
+[rule."/ref[@name='media']/element[@name='media'][1]"]
+doc = "An installation media (ISO) for a guest operating system"
+
+[rule."/ref[@name='media']/element[@name='media'][1]/group[1]/attribute[@name='arch']"]
+doc = "The target hardware architecture of this media"
+
+[rule."/ref[@name='media']/element[@name='media'][1]/group[1]/interleave[1]/optional[1]/element[@name='variant'][1]"]
+doc = "The OS variant for this media"
+
+[rule."/ref[@name='media']/element[@name='media'][1]/group[1]/interleave[1]/optional[1]/element[@name='variant'][1]/attribute[@name='id']"]
+doc = "Reference to the variant identifier"
+
+[rule."/ref[@name='media']/element[@name='media'][1]/group[1]/interleave[1]/optional[1]/element[@name='variant'][1]/attribute[@name='id']/text"]
+doc = "Variant identifier string"
+
+[rule."/ref[@name='media']/element[@name='media'][1]/group[1]/interleave[1]/optional[2]/element[@name='url'][1]"]
+doc = "The URL to this media"
+
+[rule."/ref[@name='media']/element[@name='media'][1]/group[1]/interleave[1]/optional[4]/element[@name='initrd'][1]"]
+doc = "Path to the initrd within the media"
+
+[rule."/ref[@name='media']/element[@name='media'][1]/group[1]/interleave[1]/optional[4]/element[@name='initrd'][1]/text"]
+doc = "Initrd path string"
+
+[rule."/ref[@name='media']/element[@name='media'][1]/group[1]/interleave[1]/optional[5]/element[@name='kernel'][1]"]
+doc = "Path to the kernel within the media"
+
+[rule."/ref[@name='media']/element[@name='media'][1]/group[1]/interleave[1]/optional[5]/element[@name='kernel'][1]/text"]
+doc = "Kernel path string"
+
+[rule."/ref[@name='media']/element[@name='media'][1]/group[1]/optional[1]/attribute[@name='live']"]
+doc = "Whether this is a live media"
+
+[rule."/ref[@name='media']/element[@name='media'][1]/group[1]/optional[2]/attribute[@name='installer']"]
+doc = "Whether this media can be used for installation"
+
+[rule."/ref[@name='media']/element[@name='media'][1]/group[1]/optional[3]/attribute[@name='installer-script']"]
+doc = "Whether this media supports automated installation scripts"
+
+[rule."/ref[@name='media']/element[@name='media'][1]/group[1]/optional[4]/attribute[@name='installer-reboots']"]
+doc = "Number of reboots during installation"
+
+[rule."/ref[@name='media']/element[@name='media'][1]/group[1]/optional[5]/attribute[@name='eject-after-install']"]
+doc = "Whether to eject the media after installation"
+
+[rule."/ref[@name='media-lang']/element[@name='l10n-language'][1]"]
+doc = "Localization language for the media"
+
+[rule."/ref[@name='media-lang']/element[@name='l10n-language'][1]/group[1]/optional[1]/attribute[@name='regex']"]
+doc = "Whether the language value is a regex pattern"
+
+[rule."/ref[@name='media-lang']/element[@name='l10n-language'][1]/group[1]/optional[2]/attribute[@name='l10n-language-map']"]
+doc = "Reference to a datamap for language mapping"
+
+[rule."/ref[@name='media-lang']/element[@name='l10n-language'][1]/group[1]/text"]
+doc = "Language code or regex pattern"
+
+[rule."/ref[@name='num']/data"]
+doc = "Numeric value"
+
+[rule."/ref[@name='os']/element[@name='os'][1]"]
+doc = "An operating system with supported devices and relationships"
+
+[rule."/ref[@name='os']/element[@name='os'][1]/interleave[1]/optional[3]/element[@name='kernel-url-argument'][1]"]
+doc = "The argument to pass to kernel command line for tree-based installation"
+
+[rule."/ref[@name='os']/element[@name='os'][1]/interleave[1]/optional[3]/element[@name='kernel-url-argument'][1]/text"]
+doc = "Kernel argument string"
+
+[rule."/ref[@name='os']/element[@name='os'][1]/interleave[1]/optional[4]/element[@name='cloud-image-username'][1]"]
+doc = "The username to pass to cloud-init"
+
+[rule."/ref[@name='os']/element[@name='os'][1]/interleave[1]/optional[4]/element[@name='cloud-image-username'][1]/text"]
+doc = "Username string"
+
+[rule."/ref[@name='path-formats']/data"]
+doc = "Path format (unix or dos)"
+
+[rule."/ref[@name='platform']/element[@name='platform'][1]"]
+doc = "A virtualization platform with supported devices"
+
+[rule."/ref[@name='policies']/data"]
+doc = "Configuration parameter policy (none, required, or optional)"
+
+[rule."/ref[@name='product-attr']/attribute[@name='id']"]
+doc = "Unique identifier for the product"
+
+[rule."/ref[@name='product-content']/interleave[1]/oneOrMore/element[@name='name'][1]"]
+doc = "The name of this product"
+
+[rule."/ref[@name='product-content']/interleave[1]/oneOrMore/element[@name='name'][1]/group[1]/optional[1]/attribute[@name='lang']"]
+doc = "Language code for localized name"
+
+[rule."/ref[@name='product-content']/interleave[1]/oneOrMore/element[@name='name'][1]/group[1]/optional[1]/attribute[@name='lang']/text"]
+doc = "Language code (e.g. en, fr, de)"
+
+[rule."/ref[@name='product-content']/interleave[1]/oneOrMore/element[@name='name'][1]/group[1]/text"]
+doc = "Product name string"
+
+[rule."/ref[@name='product-content']/interleave[1]/oneOrMore/element[@name='short-id'][1]"]
+doc = "The short ID of this product"
+
+[rule."/ref[@name='product-content']/interleave[1]/oneOrMore/element[@name='short-id'][1]/text"]
+doc = "Short ID string"
+
+[rule."/ref[@name='product-content']/interleave[1]/oneOrMore/element[@name='vendor'][1]"]
+doc = "The vendor of this product"
+
+[rule."/ref[@name='product-content']/interleave[1]/oneOrMore/element[@name='vendor'][1]/group[1]/optional[1]/attribute[@name='lang']"]
+doc = "Language code for localized vendor name"
+
+[rule."/ref[@name='product-content']/interleave[1]/oneOrMore/element[@name='vendor'][1]/group[1]/optional[1]/attribute[@name='lang']/text"]
+doc = "Language code (e.g. en, fr, de)"
+
+[rule."/ref[@name='product-content']/interleave[1]/oneOrMore/element[@name='vendor'][1]/group[1]/text"]
+doc = "Vendor name string"
+
+[rule."/ref[@name='product-content']/interleave[1]/optional[1]/element[@name='version'][1]"]
+doc = "The version of the product"
+
+[rule."/ref[@name='product-content']/interleave[1]/optional[1]/element[@name='version'][1]/text"]
+doc = "Version string"
+
+[rule."/ref[@name='product-content']/interleave[1]/optional[2]/element[@name='codename'][1]"]
+doc = "The codename of this product"
+
+[rule."/ref[@name='product-content']/interleave[1]/optional[2]/element[@name='codename'][1]/text"]
+doc = "Codename string"
+
+[rule."/ref[@name='product-content']/interleave[1]/optional[3]/element[@name='family'][1]"]
+doc = "The generic family this OS belongs to (e.g. linux, winnt, solaris)"
+
+[rule."/ref[@name='product-content']/interleave[1]/optional[3]/element[@name='family'][1]/text"]
+doc = "Family name string"
+
+[rule."/ref[@name='product-content']/interleave[1]/optional[4]/element[@name='distro'][1]"]
+doc = "The generic distro this OS belongs to (e.g. fedora, windows, freebsd)"
+
+[rule."/ref[@name='product-content']/interleave[1]/optional[4]/element[@name='distro'][1]/text"]
+doc = "Distro name string"
+
+[rule."/ref[@name='product-dates']/interleave[1]/optional[1]/element[@name='release-date'][1]"]
+doc = "The release date of this product"
+
+[rule."/ref[@name='product-dates']/interleave[1]/optional[2]/element[@name='eol-date'][1]"]
+doc = "The end-of-life date of this product"
+
+[rule."/ref[@name='product-rel']/interleave[1]/optional[1]/element[@name='clones'][1]"]
+doc = "This product is a perfect clone of another (e.g. CentOS clones RHEL)"
+
+[rule."/ref[@name='product-rel']/interleave[1]/optional[1]/element[@name='clones'][1]/attribute[@name='id']"]
+doc = "Reference to the cloned product identifier"
+
+[rule."/ref[@name='product-rel']/interleave[1]/zeroOrMore/element[@name='derives-from'][1]"]
+doc = "This product derives from another (e.g. RHEL derives from Fedora)"
+
+[rule."/ref[@name='product-rel']/interleave[1]/zeroOrMore/element[@name='derives-from'][1]/attribute[@name='id']"]
+doc = "Reference to the parent product identifier"
+
+[rule."/ref[@name='product-rel']/interleave[1]/zeroOrMore/element[@name='upgrades'][1]"]
+doc = "This product is an upgrade of another (e.g. RHEL 7 upgrades RHEL 6)"
+
+[rule."/ref[@name='product-rel']/interleave[1]/zeroOrMore/element[@name='upgrades'][1]/attribute[@name='id']"]
+doc = "Reference to the upgraded product identifier"
+
+[rule."/ref[@name='release-status']/element[@name='release-status'][1]"]
+doc = "The release status of the OS"
+
+[rule."/ref[@name='release-status']/element[@name='release-status'][1]/data"]
+doc = "Status value (released, snapshot, prerelease, or rolling)"
+
+[rule."/ref[@name='resource-attr']/interleave[1]/optional[1]/element[@name='cpu'][1]"]
+doc = "The CPU frequency in hertz (Hz)"
+
+[rule."/ref[@name='resource-attr']/interleave[1]/optional[2]/element[@name='n-cpus'][1]"]
+doc = "The number of CPUs"
+
+[rule."/ref[@name='resource-attr']/interleave[1]/optional[3]/element[@name='ram'][1]"]
+doc = "The amount of RAM in bytes"
+
+[rule."/ref[@name='resource-attr']/interleave[1]/optional[4]/element[@name='storage'][1]"]
+doc = "The amount of storage in bytes"
+
+[rule."/ref[@name='resources']/element[@name='resources'][1]"]
+doc = "Required or recommended resources for a guest OS"
+
+[rule."/ref[@name='resources']/element[@name='resources'][1]/group[1]/attribute[@name='arch']"]
+doc = "The target hardware architecture these resources apply to"
+
+[rule."/ref[@name='resources']/element[@name='resources'][1]/group[1]/interleave[1]/optional[1]/element[@name='network-install'][1]"]
+doc = "Resources needed for network-based installation"
+
+[rule."/ref[@name='resources']/element[@name='resources'][1]/group[1]/interleave[1]/optional[2]/element[@name='minimum'][1]"]
+doc = "Minimum resources required to run the OS"
+
+[rule."/ref[@name='resources']/element[@name='resources'][1]/group[1]/interleave[1]/optional[3]/element[@name='recommended'][1]"]
+doc = "Recommended resources for optimal performance"
+
+[rule."/ref[@name='resources']/element[@name='resources'][1]/group[1]/interleave[1]/optional[4]/element[@name='maximum'][1]"]
+doc = "Maximum resources supported by the OS"
+
+[rule."/ref[@name='resources']/element[@name='resources'][1]/group[1]/optional[1]/attribute[@name='inherit']"]
+doc = "Whether to inherit resources from derived OS"
+
+[rule."/ref[@name='tree']/element[@name='tree'][1]"]
+doc = "An installation tree for network-based installation of a guest OS"
+
+[rule."/ref[@name='tree']/element[@name='tree'][1]/group[1]/attribute[@name='arch']"]
+doc = "The target hardware architecture of this tree"
+
+[rule."/ref[@name='tree']/element[@name='tree'][1]/group[1]/interleave[1]/optional[1]/element[@name='variant'][1]"]
+doc = "The OS variant for this tree"
+
+[rule."/ref[@name='tree']/element[@name='tree'][1]/group[1]/interleave[1]/optional[1]/element[@name='variant'][1]/attribute[@name='id']"]
+doc = "Reference to the variant identifier"
+
+[rule."/ref[@name='tree']/element[@name='tree'][1]/group[1]/interleave[1]/optional[1]/element[@name='variant'][1]/attribute[@name='id']/text"]
+doc = "Variant identifier string"
+
+[rule."/ref[@name='tree']/element[@name='tree'][1]/group[1]/interleave[1]/optional[2]/element[@name='url'][1]"]
+doc = "The URL to this installation tree"
+
+[rule."/ref[@name='tree']/element[@name='tree'][1]/group[1]/interleave[1]/optional[4]/element[@name='initrd'][1]"]
+doc = "Path to the initrd within the tree"
+
+[rule."/ref[@name='tree']/element[@name='tree'][1]/group[1]/interleave[1]/optional[4]/element[@name='initrd'][1]/text"]
+doc = "Initrd path string"
+
+[rule."/ref[@name='tree']/element[@name='tree'][1]/group[1]/interleave[1]/optional[5]/element[@name='kernel'][1]"]
+doc = "Path to the kernel within the tree"
+
+[rule."/ref[@name='tree']/element[@name='tree'][1]/group[1]/interleave[1]/optional[5]/element[@name='kernel'][1]/text"]
+doc = "Kernel path string"
+
+[rule."/ref[@name='tree']/element[@name='tree'][1]/group[1]/interleave[1]/optional[6]/element[@name='boot-iso'][1]"]
+doc = "Path to the boot ISO within the tree"
+
+[rule."/ref[@name='tree']/element[@name='tree'][1]/group[1]/interleave[1]/optional[6]/element[@name='boot-iso'][1]/text"]
+doc = "Boot ISO path string"
+
+[rule."/ref[@name='treeinfo']/element[@name='treeinfo'][1]"]
+doc = "Treeinfo metadata for tree identification"
+
+[rule."/ref[@name='treeinfo']/element[@name='treeinfo'][1]/interleave[1]/optional[1]/element[@name='family'][1]"]
+doc = "Family from treeinfo"
+
+[rule."/ref[@name='treeinfo']/element[@name='treeinfo'][1]/interleave[1]/optional[1]/element[@name='family'][1]/text"]
+doc = "Family pattern (regex)"
+
+[rule."/ref[@name='treeinfo']/element[@name='treeinfo'][1]/interleave[1]/optional[2]/element[@name='variant'][1]"]
+doc = "Variant from treeinfo"
+
+[rule."/ref[@name='treeinfo']/element[@name='treeinfo'][1]/interleave[1]/optional[2]/element[@name='variant'][1]/text"]
+doc = "Variant pattern (regex)"
+
+[rule."/ref[@name='treeinfo']/element[@name='treeinfo'][1]/interleave[1]/optional[3]/element[@name='version'][1]"]
+doc = "Version from treeinfo"
+
+[rule."/ref[@name='treeinfo']/element[@name='treeinfo'][1]/interleave[1]/optional[3]/element[@name='version'][1]/text"]
+doc = "Version pattern (regex)"
+
+[rule."/ref[@name='treeinfo']/element[@name='treeinfo'][1]/interleave[1]/optional[4]/element[@name='arch'][1]"]
+doc = "Architecture from treeinfo"
+
+[rule."/ref[@name='treeinfo']/element[@name='treeinfo'][1]/interleave[1]/optional[4]/element[@name='arch'][1]/text"]
+doc = "Architecture pattern (regex)"
+
+[rule."/ref[@name='url']/data"]
+doc = "URL (anyURI)"
+
+[rule."/ref[@name='variant']/element[@name='variant'][1]"]
+doc = "A variant of an operating system (e.g. Server, Workstation)"
+
+[rule."/ref[@name='variant']/element[@name='variant'][1]/group[1]/attribute[@name='id']"]
+doc = "Unique identifier for the variant"
+
+[rule."/ref[@name='variant']/element[@name='variant'][1]/group[1]/attribute[@name='id']/text"]
+doc = "Variant identifier string"
+
+[rule."/ref[@name='variant']/element[@name='variant'][1]/group[1]/oneOrMore/element[@name='name'][1]"]
+doc = "The name of this variant"
+
+[rule."/ref[@name='variant']/element[@name='variant'][1]/group[1]/oneOrMore/element[@name='name'][1]/group[1]/optional[1]/attribute[@name='lang']"]
+doc = "Language code for localized name"
+
+[rule."/ref[@name='variant']/element[@name='variant'][1]/group[1]/oneOrMore/element[@name='name'][1]/group[1]/optional[1]/attribute[@name='lang']/text"]
+doc = "Language code (e.g. en, fr, de)"
+
+[rule."/ref[@name='variant']/element[@name='variant'][1]/group[1]/oneOrMore/element[@name='name'][1]/group[1]/text"]
+doc = "Variant name string"

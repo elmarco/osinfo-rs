@@ -1,15 +1,18 @@
-//!`param` module
+//!A configuration parameter
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<param/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Param {
+    ///Parameter name
     pub name: String,
+    ///Parameter policy (none, required, or optional)
     pub policy: crate::ConstrainedString<
         0usize,
         18446744073709551615usize,
         crate::RegexPattern8,
     >,
+    ///Reference to a datamap for value mapping
     pub value_map: Option<String>,
 }
 impl ToXml for Param {
@@ -108,13 +111,17 @@ impl core::fmt::Display for Param {
 ///`<param/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ParamBuilder {
+    ///Parameter name
     pub name: Option<String>,
+    ///Parameter policy (none, required, or optional)
     pub policy: Option<
         crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern8>,
     >,
+    ///Reference to a datamap for value mapping
     pub value_map: Option<String>,
 }
 impl ParamBuilder {
+    ///Parameter name
     pub fn name<T>(&mut self, name: T) -> Result<&mut Self>
     where
         T: TryInto<String>,
@@ -123,6 +130,7 @@ impl ParamBuilder {
         self.name = Some(name.try_into()?);
         Ok(self)
     }
+    ///Parameter policy (none, required, or optional)
     pub fn policy<T>(&mut self, policy: T) -> Result<&mut Self>
     where
         T: TryInto<
@@ -145,6 +153,7 @@ impl ParamBuilder {
         self.policy = Some(policy.try_into()?);
         Ok(self)
     }
+    ///Reference to a datamap for value mapping
     pub fn value_map<T>(&mut self, value_map: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<String>,

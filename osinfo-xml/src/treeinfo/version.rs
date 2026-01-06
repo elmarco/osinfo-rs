@@ -1,9 +1,10 @@
-//!`version` module
+//!Version from treeinfo
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<version/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Version {
+    ///Version pattern (regex)
     pub value: String,
 }
 impl ToXml for Version {
@@ -68,9 +69,11 @@ impl core::fmt::Display for Version {
 ///`<version/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct VersionBuilder {
+    ///Version pattern (regex)
     pub value: Option<String>,
 }
 impl VersionBuilder {
+    ///Version pattern (regex)
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<String>,

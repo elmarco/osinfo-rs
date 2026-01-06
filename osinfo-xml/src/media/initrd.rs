@@ -1,9 +1,10 @@
-//!`initrd` module
+//!Path to the initrd within the media
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<initrd/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Initrd {
+    ///Initrd path string
     pub value: String,
 }
 impl ToXml for Initrd {
@@ -68,9 +69,11 @@ impl core::fmt::Display for Initrd {
 ///`<initrd/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct InitrdBuilder {
+    ///Initrd path string
     pub value: Option<String>,
 }
 impl InitrdBuilder {
+    ///Initrd path string
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<String>,

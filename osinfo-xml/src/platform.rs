@@ -1,4 +1,4 @@
-//!`platform` module
+//!A virtualization platform with supported devices
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 use crate::clones::Clones;
@@ -17,23 +17,37 @@ use crate::version::Version;
 ///`<platform/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Platform {
+    ///Unique identifier for the product
     pub id: crate::ConstrainedString<
         0usize,
         18446744073709551615usize,
         crate::RegexPattern0,
     >,
+    ///The vendor of this product
     pub vendors: Vec<Vendor>,
+    ///The name of this product
     pub names: Vec<Name>,
+    ///The short ID of this product
     pub short_ids: Vec<ShortId>,
+    ///The version of the product
     pub version: Option<Version>,
+    ///The codename of this product
     pub codename: Option<Codename>,
+    ///The generic family this OS belongs to (e.g. linux, winnt, solaris)
     pub family: Option<Family>,
+    ///The generic distro this OS belongs to (e.g. fedora, windows, freebsd)
     pub distro: Option<Distro>,
+    ///The release date of this product
     pub release_date: Option<ReleaseDate>,
+    ///The end-of-life date of this product
     pub eol_date: Option<EolDate>,
+    ///This product is an upgrade of another (e.g. RHEL 7 upgrades RHEL 6)
     pub upgrades: Vec<Upgrades>,
+    ///This product derives from another (e.g. RHEL derives from Fedora)
     pub derives_froms: Vec<DerivesFrom>,
+    ///This product is a perfect clone of another (e.g. CentOS clones RHEL)
     pub clones: Option<Clones>,
+    ///List of devices associated with an OS or platform
     pub devices: Option<Devices>,
 }
 impl ToXml for Platform {
@@ -279,24 +293,39 @@ impl core::fmt::Display for Platform {
 ///`<platform/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct PlatformBuilder {
+    ///Unique identifier for the product
     pub id: Option<
         crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
     >,
+    ///The vendor of this product
     pub vendors: Vec<Vendor>,
+    ///The name of this product
     pub names: Vec<Name>,
+    ///The short ID of this product
     pub short_ids: Vec<ShortId>,
+    ///The version of the product
     pub version: Option<Version>,
+    ///The codename of this product
     pub codename: Option<Codename>,
+    ///The generic family this OS belongs to (e.g. linux, winnt, solaris)
     pub family: Option<Family>,
+    ///The generic distro this OS belongs to (e.g. fedora, windows, freebsd)
     pub distro: Option<Distro>,
+    ///The release date of this product
     pub release_date: Option<ReleaseDate>,
+    ///The end-of-life date of this product
     pub eol_date: Option<EolDate>,
+    ///This product is an upgrade of another (e.g. RHEL 7 upgrades RHEL 6)
     pub upgrades: Vec<Upgrades>,
+    ///This product derives from another (e.g. RHEL derives from Fedora)
     pub derives_froms: Vec<DerivesFrom>,
+    ///This product is a perfect clone of another (e.g. CentOS clones RHEL)
     pub clones: Option<Clones>,
+    ///List of devices associated with an OS or platform
     pub devices: Option<Devices>,
 }
 impl PlatformBuilder {
+    ///Unique identifier for the product
     pub fn id<T>(&mut self, id: T) -> Result<&mut Self>
     where
         T: TryInto<
@@ -319,6 +348,7 @@ impl PlatformBuilder {
         self.id = Some(id.try_into()?);
         Ok(self)
     }
+    ///The vendor of this product
     pub fn vendor<T>(&mut self, vendor: T) -> Result<&mut Self>
     where
         T: TryInto<Vendor>,
@@ -327,6 +357,7 @@ impl PlatformBuilder {
         self.vendors.push(vendor.try_into()?);
         Ok(self)
     }
+    ///The name of this product
     pub fn name<T>(&mut self, name: T) -> Result<&mut Self>
     where
         T: TryInto<Name>,
@@ -335,6 +366,7 @@ impl PlatformBuilder {
         self.names.push(name.try_into()?);
         Ok(self)
     }
+    ///The short ID of this product
     pub fn short_id<T>(&mut self, short_id: T) -> Result<&mut Self>
     where
         T: TryInto<ShortId>,
@@ -343,6 +375,7 @@ impl PlatformBuilder {
         self.short_ids.push(short_id.try_into()?);
         Ok(self)
     }
+    ///The version of the product
     pub fn version<T>(&mut self, version: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Version>,
@@ -355,6 +388,7 @@ impl PlatformBuilder {
         };
         Ok(self)
     }
+    ///The codename of this product
     pub fn codename<T>(&mut self, codename: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Codename>,
@@ -367,6 +401,7 @@ impl PlatformBuilder {
         };
         Ok(self)
     }
+    ///The generic family this OS belongs to (e.g. linux, winnt, solaris)
     pub fn family<T>(&mut self, family: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Family>,
@@ -379,6 +414,7 @@ impl PlatformBuilder {
         };
         Ok(self)
     }
+    ///The generic distro this OS belongs to (e.g. fedora, windows, freebsd)
     pub fn distro<T>(&mut self, distro: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Distro>,
@@ -391,6 +427,7 @@ impl PlatformBuilder {
         };
         Ok(self)
     }
+    ///The release date of this product
     pub fn release_date<T>(&mut self, release_date: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<ReleaseDate>,
@@ -403,6 +440,7 @@ impl PlatformBuilder {
         };
         Ok(self)
     }
+    ///The end-of-life date of this product
     pub fn eol_date<T>(&mut self, eol_date: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<EolDate>,
@@ -415,6 +453,7 @@ impl PlatformBuilder {
         };
         Ok(self)
     }
+    ///This product is an upgrade of another (e.g. RHEL 7 upgrades RHEL 6)
     pub fn upgrades<T>(&mut self, upgrades: T) -> Result<&mut Self>
     where
         T: TryInto<Upgrades>,
@@ -423,6 +462,7 @@ impl PlatformBuilder {
         self.upgrades.push(upgrades.try_into()?);
         Ok(self)
     }
+    ///This product derives from another (e.g. RHEL derives from Fedora)
     pub fn derives_from<T>(&mut self, derives_from: T) -> Result<&mut Self>
     where
         T: TryInto<DerivesFrom>,
@@ -431,6 +471,7 @@ impl PlatformBuilder {
         self.derives_froms.push(derives_from.try_into()?);
         Ok(self)
     }
+    ///This product is a perfect clone of another (e.g. CentOS clones RHEL)
     pub fn clones<T>(&mut self, clones: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Clones>,
@@ -443,6 +484,7 @@ impl PlatformBuilder {
         };
         Ok(self)
     }
+    ///List of devices associated with an OS or platform
     pub fn devices<T>(&mut self, devices: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Devices>,

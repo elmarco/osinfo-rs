@@ -1,9 +1,10 @@
-//!`vendor-id` module
+//!The vendor ID of the device
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<vendor-id/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct VendorId {
+    ///Hexadecimal identifier
     pub value: crate::ConstrainedString<
         0usize,
         18446744073709551615usize,
@@ -92,11 +93,13 @@ impl core::fmt::Display for VendorId {
 ///`<vendor-id/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct VendorIdBuilder {
+    ///Hexadecimal identifier
     pub value: Option<
         crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern1>,
     >,
 }
 impl VendorIdBuilder {
+    ///Hexadecimal identifier
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<

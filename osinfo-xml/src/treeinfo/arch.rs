@@ -1,9 +1,10 @@
-//!`arch` module
+//!Architecture from treeinfo
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<arch/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Arch {
+    ///Architecture pattern (regex)
     pub value: String,
 }
 impl ToXml for Arch {
@@ -68,9 +69,11 @@ impl core::fmt::Display for Arch {
 ///`<arch/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ArchBuilder {
+    ///Architecture pattern (regex)
     pub value: Option<String>,
 }
 impl ArchBuilder {
+    ///Architecture pattern (regex)
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<String>,

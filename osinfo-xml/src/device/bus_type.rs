@@ -1,4 +1,4 @@
-//!`bus-type` module
+//!The bus type of the device
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 pub mod bus_type_choice;
@@ -6,6 +6,7 @@ use bus_type_choice::BusTypeChoice;
 ///`<bus-type/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct BusType {
+    ///Bus type value
     pub bus_type_choice: BusTypeChoice,
 }
 impl ToXml for BusType {
@@ -76,9 +77,11 @@ impl core::fmt::Display for BusType {
 ///`<bus-type/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct BusTypeBuilder {
+    ///Bus type value
     pub bus_type_choice: Option<BusTypeChoice>,
 }
 impl BusTypeBuilder {
+    ///Bus type value
     pub fn bus_type_choice<T>(&mut self, bus_type_choice: T) -> Result<&mut Self>
     where
         T: TryInto<BusTypeChoice>,

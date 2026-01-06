@@ -1,9 +1,10 @@
-//!`profile` module
+//!Install script profile name (e.g. jeos, desktop)
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<profile/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Profile {
+    ///Profile name string
     pub value: String,
 }
 impl ToXml for Profile {
@@ -68,9 +69,11 @@ impl core::fmt::Display for Profile {
 ///`<profile/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ProfileBuilder {
+    ///Profile name string
     pub value: Option<String>,
 }
 impl ProfileBuilder {
+    ///Profile name string
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<String>,

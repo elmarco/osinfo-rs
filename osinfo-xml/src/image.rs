@@ -1,4 +1,4 @@
-//!`image` module
+//!A pre-installed disk image for a guest operating system
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 pub mod url;
@@ -11,10 +11,15 @@ use crate::imageformats::Imageformats;
 ///`<image/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Image {
+    ///The target hardware architecture of this image
     pub arch: Archnames,
+    ///The image format
     pub format: Imageformats,
+    ///Whether the image supports cloud-init customizations
     pub cloud_init: Option<Bool>,
+    ///The OS variant for this image
     pub variant: Option<Variant>,
+    ///The URL to this image
     pub url: Option<Url>,
 }
 impl ToXml for Image {
@@ -130,13 +135,19 @@ impl core::fmt::Display for Image {
 ///`<image/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ImageBuilder {
+    ///The target hardware architecture of this image
     pub arch: Option<Archnames>,
+    ///The image format
     pub format: Option<Imageformats>,
+    ///Whether the image supports cloud-init customizations
     pub cloud_init: Option<Bool>,
+    ///The OS variant for this image
     pub variant: Option<Variant>,
+    ///The URL to this image
     pub url: Option<Url>,
 }
 impl ImageBuilder {
+    ///The target hardware architecture of this image
     pub fn arch<T>(&mut self, arch: T) -> Result<&mut Self>
     where
         T: TryInto<Archnames>,
@@ -145,6 +156,7 @@ impl ImageBuilder {
         self.arch = Some(arch.try_into()?);
         Ok(self)
     }
+    ///The image format
     pub fn format<T>(&mut self, format: T) -> Result<&mut Self>
     where
         T: TryInto<Imageformats>,
@@ -153,6 +165,7 @@ impl ImageBuilder {
         self.format = Some(format.try_into()?);
         Ok(self)
     }
+    ///Whether the image supports cloud-init customizations
     pub fn cloud_init<T>(&mut self, cloud_init: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Bool>,
@@ -165,6 +178,7 @@ impl ImageBuilder {
         };
         Ok(self)
     }
+    ///The OS variant for this image
     pub fn variant<T>(&mut self, variant: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Variant>,
@@ -177,6 +191,7 @@ impl ImageBuilder {
         };
         Ok(self)
     }
+    ///The URL to this image
     pub fn url<T>(&mut self, url: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Url>,

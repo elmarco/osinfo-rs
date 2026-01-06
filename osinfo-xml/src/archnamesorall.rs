@@ -1,9 +1,12 @@
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 use crate::archnames::Archnames;
+///CPU architecture name or 'all' for any architecture
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum Archnamesorall {
+    ///Applies to all architectures
     All,
+    ///CPU architecture name
     Archnames(Archnames),
 }
 impl ToXml for Archnamesorall {
@@ -121,14 +124,18 @@ impl FromStr for Archnamesorall {
 }
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ArchnamesorallBuilder {
+    ///Applies to all architectures
     all: Option<()>,
+    ///CPU architecture name
     archnames: Option<Archnames>,
 }
 impl ArchnamesorallBuilder {
+    ///Applies to all architectures
     pub fn all(&mut self) -> Result<&mut Self> {
         self.all = Some(());
         Ok(self)
     }
+    ///CPU architecture name
     pub fn archnames<T>(&mut self, archnames: T) -> Result<&mut Self>
     where
         T: TryInto<Archnames>,

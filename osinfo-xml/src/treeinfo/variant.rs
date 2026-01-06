@@ -1,9 +1,10 @@
-//!`variant` module
+//!Variant from treeinfo
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<variant/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Variant {
+    ///Variant pattern (regex)
     pub value: String,
 }
 impl ToXml for Variant {
@@ -68,9 +69,11 @@ impl core::fmt::Display for Variant {
 ///`<variant/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct VariantBuilder {
+    ///Variant pattern (regex)
     pub value: Option<String>,
 }
 impl VariantBuilder {
+    ///Variant pattern (regex)
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<String>,

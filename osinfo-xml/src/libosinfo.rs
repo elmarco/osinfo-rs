@@ -1,4 +1,4 @@
-//!`libosinfo` module
+//!Root element for osinfo database files
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 pub mod choice1;
@@ -6,6 +6,7 @@ use choice1::Choice1;
 ///`<libosinfo/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Libosinfo {
+    ///Database entries (os, platform, device, etc.)
     pub choice1s: Vec<Choice1>,
 }
 impl ToXml for Libosinfo {
@@ -92,14 +93,18 @@ impl core::fmt::Display for Libosinfo {
 ///`<libosinfo/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct LibosinfoBuilder {
+    ///Database format version
     pub version: Option<()>,
+    ///Database entries (os, platform, device, etc.)
     pub choice1s: Vec<Choice1>,
 }
 impl LibosinfoBuilder {
+    ///Database format version
     pub fn version(&mut self) -> Result<&mut Self> {
         self.version = Some(());
         Ok(self)
     }
+    ///Database entries (os, platform, device, etc.)
     pub fn choice1<T>(&mut self, choice1: T) -> Result<&mut Self>
     where
         T: TryInto<Choice1>,

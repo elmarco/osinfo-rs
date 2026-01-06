@@ -1,4 +1,4 @@
-//!`avatar-format` module
+//!The required format of avatar for an install script
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 pub mod alpha;
@@ -12,9 +12,13 @@ use width::Width;
 ///`<avatar-format/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct AvatarFormat {
+    ///The allowed MIME types for the avatar
     pub mime_types: Vec<MimeType>,
+    ///The required width (in pixels) of the avatar
     pub width: Option<Width>,
+    ///The required height (in pixels) of the avatar
     pub height: Option<Height>,
+    ///Whether alpha channel is supported in the avatar
     pub alpha: Option<Alpha>,
 }
 impl ToXml for AvatarFormat {
@@ -121,12 +125,17 @@ impl core::fmt::Display for AvatarFormat {
 ///`<avatar-format/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct AvatarFormatBuilder {
+    ///The allowed MIME types for the avatar
     pub mime_types: Vec<MimeType>,
+    ///The required width (in pixels) of the avatar
     pub width: Option<Width>,
+    ///The required height (in pixels) of the avatar
     pub height: Option<Height>,
+    ///Whether alpha channel is supported in the avatar
     pub alpha: Option<Alpha>,
 }
 impl AvatarFormatBuilder {
+    ///The allowed MIME types for the avatar
     pub fn mime_type<T>(&mut self, mime_type: T) -> Result<&mut Self>
     where
         T: TryInto<MimeType>,
@@ -135,6 +144,7 @@ impl AvatarFormatBuilder {
         self.mime_types.push(mime_type.try_into()?);
         Ok(self)
     }
+    ///The required width (in pixels) of the avatar
     pub fn width<T>(&mut self, width: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Width>,
@@ -147,6 +157,7 @@ impl AvatarFormatBuilder {
         };
         Ok(self)
     }
+    ///The required height (in pixels) of the avatar
     pub fn height<T>(&mut self, height: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Height>,
@@ -159,6 +170,7 @@ impl AvatarFormatBuilder {
         };
         Ok(self)
     }
+    ///Whether alpha channel is supported in the avatar
     pub fn alpha<T>(&mut self, alpha: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Alpha>,

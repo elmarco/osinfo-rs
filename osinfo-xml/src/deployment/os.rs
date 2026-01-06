@@ -1,9 +1,10 @@
-//!`os` module
+//!The operating system to be deployed
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<os/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Os {
+    ///Reference to the OS identifier
     pub id: crate::ConstrainedString<
         0usize,
         18446744073709551615usize,
@@ -82,11 +83,13 @@ impl core::fmt::Display for Os {
 ///`<os/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct OsBuilder {
+    ///Reference to the OS identifier
     pub id: Option<
         crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
     >,
 }
 impl OsBuilder {
+    ///Reference to the OS identifier
     pub fn id<T>(&mut self, id: T) -> Result<&mut Self>
     where
         T: TryInto<

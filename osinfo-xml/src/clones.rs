@@ -1,9 +1,10 @@
-//!`clones` module
+//!This product is a perfect clone of another (e.g. CentOS clones RHEL)
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<clones/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Clones {
+    ///Reference to the cloned product identifier
     pub id: crate::ConstrainedString<
         0usize,
         18446744073709551615usize,
@@ -82,11 +83,13 @@ impl core::fmt::Display for Clones {
 ///`<clones/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ClonesBuilder {
+    ///Reference to the cloned product identifier
     pub id: Option<
         crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
     >,
 }
 impl ClonesBuilder {
+    ///Reference to the cloned product identifier
     pub fn id<T>(&mut self, id: T) -> Result<&mut Self>
     where
         T: TryInto<

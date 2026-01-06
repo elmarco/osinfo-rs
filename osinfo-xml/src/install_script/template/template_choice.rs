@@ -1,10 +1,14 @@
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
+///Template source
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum TemplateChoice {
     AnyElement(crate::AnyElement),
-    #[doc = "/ref[@name='install-script']/element[@name='install-script'][1]/interleave[1]/element[@name='template'][1]/choice[1]/group[1]"]
-    Variant0 { uri: String },
+    ///Template from URI
+    Variant0 {
+        ///URI for install script template
+        uri: String,
+    },
 }
 impl ToXml for TemplateChoice {
     type Builder = TemplateChoiceBuilder;
@@ -102,11 +106,13 @@ impl TemplateChoice {
 }
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct TemplateChoiceBuilder {
+    ///URI for install script template
     uri: Option<String>,
     empty: Option<()>,
     any_element: Option<crate::AnyElement>,
 }
 impl TemplateChoiceBuilder {
+    ///URI for install script template
     pub fn uri<T>(&mut self, uri: T) -> Result<&mut Self>
     where
         T: TryInto<String>,

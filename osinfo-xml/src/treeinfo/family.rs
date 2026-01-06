@@ -1,9 +1,10 @@
-//!`family` module
+//!Family from treeinfo
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<family/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Family {
+    ///Family pattern (regex)
     pub value: String,
 }
 impl ToXml for Family {
@@ -68,9 +69,11 @@ impl core::fmt::Display for Family {
 ///`<family/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct FamilyBuilder {
+    ///Family pattern (regex)
     pub value: Option<String>,
 }
 impl FamilyBuilder {
+    ///Family pattern (regex)
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<String>,

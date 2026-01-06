@@ -1,9 +1,10 @@
-//!`volume-size` module
+//!Expected volume size in bytes
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<volume-size/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct VolumeSize {
+    ///Numeric value
     pub value: crate::ConstrainedString<
         0usize,
         18446744073709551615usize,
@@ -92,11 +93,13 @@ impl core::fmt::Display for VolumeSize {
 ///`<volume-size/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct VolumeSizeBuilder {
+    ///Numeric value
     pub value: Option<
         crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern6>,
     >,
 }
 impl VolumeSizeBuilder {
+    ///Numeric value
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<

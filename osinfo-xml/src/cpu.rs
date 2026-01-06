@@ -1,9 +1,10 @@
-//!`cpu` module
+//!The CPU frequency in hertz (Hz)
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<cpu/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Cpu {
+    ///Numeric value
     pub value: crate::ConstrainedString<
         0usize,
         18446744073709551615usize,
@@ -92,11 +93,13 @@ impl core::fmt::Display for Cpu {
 ///`<cpu/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CpuBuilder {
+    ///Numeric value
     pub value: Option<
         crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern6>,
     >,
 }
 impl CpuBuilder {
+    ///Numeric value
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<

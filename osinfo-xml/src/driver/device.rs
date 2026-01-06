@@ -1,9 +1,10 @@
-//!`device` module
+//!Device supported by this driver
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<device/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Device {
+    ///Reference to the device identifier
     pub id: crate::ConstrainedString<
         0usize,
         18446744073709551615usize,
@@ -82,11 +83,13 @@ impl core::fmt::Display for Device {
 ///`<device/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct DeviceBuilder {
+    ///Reference to the device identifier
     pub id: Option<
         crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
     >,
 }
 impl DeviceBuilder {
+    ///Reference to the device identifier
     pub fn id<T>(&mut self, id: T) -> Result<&mut Self>
     where
         T: TryInto<

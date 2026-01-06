@@ -1,9 +1,10 @@
-//!`release-status` module
+//!The release status of the OS
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<release-status/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ReleaseStatus {
+    ///Status value (released, snapshot, prerelease, or rolling)
     pub value: crate::ConstrainedString<
         0usize,
         18446744073709551615usize,
@@ -92,11 +93,13 @@ impl core::fmt::Display for ReleaseStatus {
 ///`<release-status/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ReleaseStatusBuilder {
+    ///Status value (released, snapshot, prerelease, or rolling)
     pub value: Option<
         crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern5>,
     >,
 }
 impl ReleaseStatusBuilder {
+    ///Status value (released, snapshot, prerelease, or rolling)
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<

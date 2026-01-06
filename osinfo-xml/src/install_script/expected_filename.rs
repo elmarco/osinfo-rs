@@ -1,9 +1,10 @@
-//!`expected-filename` module
+//!Expected filename for the generated script
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<expected-filename/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ExpectedFilename {
+    ///Filename string
     pub value: String,
 }
 impl ToXml for ExpectedFilename {
@@ -68,9 +69,11 @@ impl core::fmt::Display for ExpectedFilename {
 ///`<expected-filename/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ExpectedFilenameBuilder {
+    ///Filename string
     pub value: Option<String>,
 }
 impl ExpectedFilenameBuilder {
+    ///Filename string
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<String>,

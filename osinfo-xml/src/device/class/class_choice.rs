@@ -1,18 +1,31 @@
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
+///Device class value
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum ClassChoice {
+    ///Audio device
     Audio,
+    ///Block storage device
     Block,
+    ///Console device
     Console,
+    ///Chipset device
     Chipset,
+    ///USB controller device
     ControllerUsb,
+    ///Filesystem device
     Filesystem,
+    ///Input device
     Input,
+    ///Memory balloon device
     MemoryBalloon,
+    ///Network device
     Net,
+    ///Video/graphics device
     Video,
+    ///Watchdog device
     Watchdog,
+    ///Random number generator device
     Rng,
 }
 impl ToXml for ClassChoice {
@@ -218,64 +231,88 @@ impl FromStr for ClassChoice {
 }
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ClassChoiceBuilder {
+    ///Audio device
     audio: Option<()>,
+    ///Block storage device
     block: Option<()>,
+    ///Console device
     console: Option<()>,
+    ///Chipset device
     chipset: Option<()>,
+    ///USB controller device
     controller_usb: Option<()>,
+    ///Filesystem device
     filesystem: Option<()>,
+    ///Input device
     input: Option<()>,
+    ///Memory balloon device
     memory_balloon: Option<()>,
+    ///Network device
     net: Option<()>,
+    ///Video/graphics device
     video: Option<()>,
+    ///Watchdog device
     watchdog: Option<()>,
+    ///Random number generator device
     rng: Option<()>,
 }
 impl ClassChoiceBuilder {
+    ///Audio device
     pub fn audio(&mut self) -> Result<&mut Self> {
         self.audio = Some(());
         Ok(self)
     }
+    ///Block storage device
     pub fn block(&mut self) -> Result<&mut Self> {
         self.block = Some(());
         Ok(self)
     }
+    ///Console device
     pub fn console(&mut self) -> Result<&mut Self> {
         self.console = Some(());
         Ok(self)
     }
+    ///Chipset device
     pub fn chipset(&mut self) -> Result<&mut Self> {
         self.chipset = Some(());
         Ok(self)
     }
+    ///USB controller device
     pub fn controller_usb(&mut self) -> Result<&mut Self> {
         self.controller_usb = Some(());
         Ok(self)
     }
+    ///Filesystem device
     pub fn filesystem(&mut self) -> Result<&mut Self> {
         self.filesystem = Some(());
         Ok(self)
     }
+    ///Input device
     pub fn input(&mut self) -> Result<&mut Self> {
         self.input = Some(());
         Ok(self)
     }
+    ///Memory balloon device
     pub fn memory_balloon(&mut self) -> Result<&mut Self> {
         self.memory_balloon = Some(());
         Ok(self)
     }
+    ///Network device
     pub fn net(&mut self) -> Result<&mut Self> {
         self.net = Some(());
         Ok(self)
     }
+    ///Video/graphics device
     pub fn video(&mut self) -> Result<&mut Self> {
         self.video = Some(());
         Ok(self)
     }
+    ///Watchdog device
     pub fn watchdog(&mut self) -> Result<&mut Self> {
         self.watchdog = Some(());
         Ok(self)
     }
+    ///Random number generator device
     pub fn rng(&mut self) -> Result<&mut Self> {
         self.rng = Some(());
         Ok(self)

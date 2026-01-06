@@ -1,11 +1,17 @@
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
+///Bus type value
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum BusTypeChoice {
+    ///ISA bus
     Isa,
+    ///PCI bus
     Pci,
+    ///USB bus
     Usb,
+    ///Xen paravirtualized bus
     Xen,
+    ///PS/2 bus
     Ps2,
 }
 impl ToXml for BusTypeChoice {
@@ -141,29 +147,39 @@ impl FromStr for BusTypeChoice {
 }
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct BusTypeChoiceBuilder {
+    ///ISA bus
     isa: Option<()>,
+    ///PCI bus
     pci: Option<()>,
+    ///USB bus
     usb: Option<()>,
+    ///Xen paravirtualized bus
     xen: Option<()>,
+    ///PS/2 bus
     ps2: Option<()>,
 }
 impl BusTypeChoiceBuilder {
+    ///ISA bus
     pub fn isa(&mut self) -> Result<&mut Self> {
         self.isa = Some(());
         Ok(self)
     }
+    ///PCI bus
     pub fn pci(&mut self) -> Result<&mut Self> {
         self.pci = Some(());
         Ok(self)
     }
+    ///USB bus
     pub fn usb(&mut self) -> Result<&mut Self> {
         self.usb = Some(());
         Ok(self)
     }
+    ///Xen paravirtualized bus
     pub fn xen(&mut self) -> Result<&mut Self> {
         self.xen = Some(());
         Ok(self)
     }
+    ///PS/2 bus
     pub fn ps2(&mut self) -> Result<&mut Self> {
         self.ps2 = Some(());
         Ok(self)

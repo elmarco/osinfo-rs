@@ -1,14 +1,17 @@
-//!`l10n-language` module
+//!Localization language for the media
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 use crate::bool::Bool;
 ///`<l10n-language/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct L10nLanguage {
+    ///Whether the language value is a regex pattern
     pub regex: Option<Bool>,
+    ///Reference to a datamap for language mapping
     pub l10n_language_map: Option<
         crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
     >,
+    ///Language code or regex pattern
     pub value: String,
 }
 impl ToXml for L10nLanguage {
@@ -115,13 +118,17 @@ impl core::fmt::Display for L10nLanguage {
 ///`<l10n-language/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct L10nLanguageBuilder {
+    ///Whether the language value is a regex pattern
     pub regex: Option<Bool>,
+    ///Reference to a datamap for language mapping
     pub l10n_language_map: Option<
         crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
     >,
+    ///Language code or regex pattern
     pub value: Option<String>,
 }
 impl L10nLanguageBuilder {
+    ///Whether the language value is a regex pattern
     pub fn regex<T>(&mut self, regex: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Bool>,
@@ -134,6 +141,7 @@ impl L10nLanguageBuilder {
         };
         Ok(self)
     }
+    ///Reference to a datamap for language mapping
     pub fn l10n_language_map<T>(
         &mut self,
         l10n_language_map: Option<T>,
@@ -163,6 +171,7 @@ impl L10nLanguageBuilder {
         };
         Ok(self)
     }
+    ///Language code or regex pattern
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<String>,

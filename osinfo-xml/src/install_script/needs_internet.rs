@@ -1,10 +1,11 @@
-//!`needs-internet` module
+//!Whether the installation requires internet access
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 use crate::bool::Bool;
 ///`<needs-internet/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct NeedsInternet {
+    ///Boolean value
     pub bool: Bool,
 }
 impl ToXml for NeedsInternet {
@@ -75,9 +76,11 @@ impl core::fmt::Display for NeedsInternet {
 ///`<needs-internet/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct NeedsInternetBuilder {
+    ///Boolean value
     pub bool: Option<Bool>,
 }
 impl NeedsInternetBuilder {
+    ///Boolean value
     pub fn bool<T>(&mut self, bool: T) -> Result<&mut Self>
     where
         T: TryInto<Bool>,

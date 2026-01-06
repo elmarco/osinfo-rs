@@ -1,9 +1,10 @@
-//!`derives-from` module
+//!This product derives from another (e.g. RHEL derives from Fedora)
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<derives-from/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct DerivesFrom {
+    ///Reference to the parent product identifier
     pub id: crate::ConstrainedString<
         0usize,
         18446744073709551615usize,
@@ -82,11 +83,13 @@ impl core::fmt::Display for DerivesFrom {
 ///`<derives-from/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct DerivesFromBuilder {
+    ///Reference to the parent product identifier
     pub id: Option<
         crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
     >,
 }
 impl DerivesFromBuilder {
+    ///Reference to the parent product identifier
     pub fn id<T>(&mut self, id: T) -> Result<&mut Self>
     where
         T: TryInto<

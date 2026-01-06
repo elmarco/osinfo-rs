@@ -1,10 +1,11 @@
-//!`can-post-install-drivers` module
+//!Whether drivers can be installed after OS installation
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 use crate::bool::Bool;
 ///`<can-post-install-drivers/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CanPostInstallDrivers {
+    ///Boolean value
     pub bool: Bool,
 }
 impl ToXml for CanPostInstallDrivers {
@@ -75,9 +76,11 @@ impl core::fmt::Display for CanPostInstallDrivers {
 ///`<can-post-install-drivers/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CanPostInstallDriversBuilder {
+    ///Boolean value
     pub bool: Option<Bool>,
 }
 impl CanPostInstallDriversBuilder {
+    ///Boolean value
     pub fn bool<T>(&mut self, bool: T) -> Result<&mut Self>
     where
         T: TryInto<Bool>,

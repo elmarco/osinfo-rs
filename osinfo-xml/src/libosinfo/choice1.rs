@@ -6,13 +6,20 @@ use crate::device::Device;
 use crate::install_script::InstallScript;
 use crate::os::Os;
 use crate::platform::Platform;
+///Database entries (os, platform, device, etc.)
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum Choice1 {
+    ///OS data map to translate generic osinfo values to OS-specific data
     Datamap(Datamap),
+    ///A hardware device that can be associated with operating systems and platforms
     Device(Device),
+    ///An operating system with supported devices and relationships
     Os(Os),
+    ///A virtualization platform with supported devices
     Platform(Platform),
+    ///A virtualization deployment representing an OS running on a platform
     Deployment(Deployment),
+    ///OS installation script for automated installation
     InstallScript(InstallScript),
 }
 impl ToXml for Choice1 {
@@ -164,14 +171,21 @@ impl Choice1 {
 }
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Choice1Builder {
+    ///OS data map to translate generic osinfo values to OS-specific data
     datamap: Option<Datamap>,
+    ///A hardware device that can be associated with operating systems and platforms
     device: Option<Device>,
+    ///An operating system with supported devices and relationships
     os: Option<Os>,
+    ///A virtualization platform with supported devices
     platform: Option<Platform>,
+    ///A virtualization deployment representing an OS running on a platform
     deployment: Option<Deployment>,
+    ///OS installation script for automated installation
     install_script: Option<InstallScript>,
 }
 impl Choice1Builder {
+    ///OS data map to translate generic osinfo values to OS-specific data
     pub fn datamap<T>(&mut self, datamap: T) -> Result<&mut Self>
     where
         T: TryInto<Datamap>,
@@ -180,6 +194,7 @@ impl Choice1Builder {
         self.datamap = Some(datamap.try_into()?);
         Ok(self)
     }
+    ///A hardware device that can be associated with operating systems and platforms
     pub fn device<T>(&mut self, device: T) -> Result<&mut Self>
     where
         T: TryInto<Device>,
@@ -188,6 +203,7 @@ impl Choice1Builder {
         self.device = Some(device.try_into()?);
         Ok(self)
     }
+    ///An operating system with supported devices and relationships
     pub fn os<T>(&mut self, os: T) -> Result<&mut Self>
     where
         T: TryInto<Os>,
@@ -196,6 +212,7 @@ impl Choice1Builder {
         self.os = Some(os.try_into()?);
         Ok(self)
     }
+    ///A virtualization platform with supported devices
     pub fn platform<T>(&mut self, platform: T) -> Result<&mut Self>
     where
         T: TryInto<Platform>,
@@ -204,6 +221,7 @@ impl Choice1Builder {
         self.platform = Some(platform.try_into()?);
         Ok(self)
     }
+    ///A virtualization deployment representing an OS running on a platform
     pub fn deployment<T>(&mut self, deployment: T) -> Result<&mut Self>
     where
         T: TryInto<Deployment>,
@@ -212,6 +230,7 @@ impl Choice1Builder {
         self.deployment = Some(deployment.try_into()?);
         Ok(self)
     }
+    ///OS installation script for automated installation
     pub fn install_script<T>(&mut self, install_script: T) -> Result<&mut Self>
     where
         T: TryInto<InstallScript>,

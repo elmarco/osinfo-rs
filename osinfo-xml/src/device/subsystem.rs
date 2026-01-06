@@ -1,9 +1,10 @@
-//!`subsystem` module
+//!The subsystem of the device
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<subsystem/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Subsystem {
+    ///Subsystem name string
     pub value: String,
 }
 impl ToXml for Subsystem {
@@ -68,9 +69,11 @@ impl core::fmt::Display for Subsystem {
 ///`<subsystem/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct SubsystemBuilder {
+    ///Subsystem name string
     pub value: Option<String>,
 }
 impl SubsystemBuilder {
+    ///Subsystem name string
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<String>,

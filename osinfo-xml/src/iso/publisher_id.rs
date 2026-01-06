@@ -1,9 +1,10 @@
-//!`publisher-id` module
+//!Publisher ID from the ISO primary volume descriptor
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<publisher-id/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct PublisherId {
+    ///Publisher ID pattern (regex)
     pub value: String,
 }
 impl ToXml for PublisherId {
@@ -68,9 +69,11 @@ impl core::fmt::Display for PublisherId {
 ///`<publisher-id/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct PublisherIdBuilder {
+    ///Publisher ID pattern (regex)
     pub value: Option<String>,
 }
 impl PublisherIdBuilder {
+    ///Publisher ID pattern (regex)
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<String>,

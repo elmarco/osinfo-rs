@@ -1,4 +1,4 @@
-//!`firmware` module
+//!A firmware representation used to boot a guest operating system
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 use crate::archnames::Archnames;
@@ -7,8 +7,11 @@ use crate::firmware_types::FirmwareTypes;
 ///`<firmware/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Firmware {
+    ///The target hardware architecture of this firmware
     pub arch: Archnames,
+    ///The firmware type
     pub r#type: FirmwareTypes,
+    ///Whether this firmware type is supported
     pub supported: Option<Bool>,
 }
 impl ToXml for Firmware {
@@ -96,11 +99,15 @@ impl core::fmt::Display for Firmware {
 ///`<firmware/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct FirmwareBuilder {
+    ///The target hardware architecture of this firmware
     pub arch: Option<Archnames>,
+    ///The firmware type
     pub r#type: Option<FirmwareTypes>,
+    ///Whether this firmware type is supported
     pub supported: Option<Bool>,
 }
 impl FirmwareBuilder {
+    ///The target hardware architecture of this firmware
     pub fn arch<T>(&mut self, arch: T) -> Result<&mut Self>
     where
         T: TryInto<Archnames>,
@@ -109,6 +116,7 @@ impl FirmwareBuilder {
         self.arch = Some(arch.try_into()?);
         Ok(self)
     }
+    ///The firmware type
     pub fn r#type<T>(&mut self, r#type: T) -> Result<&mut Self>
     where
         T: TryInto<FirmwareTypes>,
@@ -117,6 +125,7 @@ impl FirmwareBuilder {
         self.r#type = Some(r#type.try_into()?);
         Ok(self)
     }
+    ///Whether this firmware type is supported
     pub fn supported<T>(&mut self, supported: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Bool>,

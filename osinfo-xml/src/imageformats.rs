@@ -1,11 +1,17 @@
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
+///Disk image format
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum Imageformats {
+    ///QEMU Copy-On-Write version 2 format
     Qcow2,
+    ///Raw disk image format
     Raw,
+    ///Hyper-V virtual hard disk format
     Vhdx,
+    ///VMware virtual disk format
     Vmdk,
+    ///Container disk format
     Containerdisk,
 }
 impl ToXml for Imageformats {
@@ -141,29 +147,39 @@ impl FromStr for Imageformats {
 }
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ImageformatsBuilder {
+    ///QEMU Copy-On-Write version 2 format
     qcow2: Option<()>,
+    ///Raw disk image format
     raw: Option<()>,
+    ///Hyper-V virtual hard disk format
     vhdx: Option<()>,
+    ///VMware virtual disk format
     vmdk: Option<()>,
+    ///Container disk format
     containerdisk: Option<()>,
 }
 impl ImageformatsBuilder {
+    ///QEMU Copy-On-Write version 2 format
     pub fn qcow2(&mut self) -> Result<&mut Self> {
         self.qcow2 = Some(());
         Ok(self)
     }
+    ///Raw disk image format
     pub fn raw(&mut self) -> Result<&mut Self> {
         self.raw = Some(());
         Ok(self)
     }
+    ///Hyper-V virtual hard disk format
     pub fn vhdx(&mut self) -> Result<&mut Self> {
         self.vhdx = Some(());
         Ok(self)
     }
+    ///VMware virtual disk format
     pub fn vmdk(&mut self) -> Result<&mut Self> {
         self.vmdk = Some(());
         Ok(self)
     }
+    ///Container disk format
     pub fn containerdisk(&mut self) -> Result<&mut Self> {
         self.containerdisk = Some(());
         Ok(self)

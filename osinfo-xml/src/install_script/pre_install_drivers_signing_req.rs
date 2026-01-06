@@ -1,9 +1,10 @@
-//!`pre-install-drivers-signing-req` module
+//!Signing requirement for pre-install drivers
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<pre-install-drivers-signing-req/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct PreInstallDriversSigningReq {
+    ///Device driver signing requirement (none, strict, or warn)
     pub value: crate::ConstrainedString<
         0usize,
         18446744073709551615usize,
@@ -95,11 +96,13 @@ impl core::fmt::Display for PreInstallDriversSigningReq {
 ///`<pre-install-drivers-signing-req/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct PreInstallDriversSigningReqBuilder {
+    ///Device driver signing requirement (none, strict, or warn)
     pub value: Option<
         crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern9>,
     >,
 }
 impl PreInstallDriversSigningReqBuilder {
+    ///Device driver signing requirement (none, strict, or warn)
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<

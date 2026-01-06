@@ -1,9 +1,10 @@
-//!`mime-type` module
+//!The allowed MIME types for the avatar
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<mime-type/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct MimeType {
+    ///MIME type string (e.g. image/png)
     pub value: String,
 }
 impl ToXml for MimeType {
@@ -68,9 +69,11 @@ impl core::fmt::Display for MimeType {
 ///`<mime-type/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct MimeTypeBuilder {
+    ///MIME type string (e.g. image/png)
     pub value: Option<String>,
 }
 impl MimeTypeBuilder {
+    ///MIME type string (e.g. image/png)
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<String>,

@@ -1,9 +1,10 @@
-//!`short-id` module
+//!The short ID of this product
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<short-id/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ShortId {
+    ///Short ID string
     pub value: String,
 }
 impl ToXml for ShortId {
@@ -68,9 +69,11 @@ impl core::fmt::Display for ShortId {
 ///`<short-id/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ShortIdBuilder {
+    ///Short ID string
     pub value: Option<String>,
 }
 impl ShortIdBuilder {
+    ///Short ID string
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<String>,

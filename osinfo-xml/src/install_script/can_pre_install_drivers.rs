@@ -1,10 +1,11 @@
-//!`can-pre-install-drivers` module
+//!Whether drivers can be pre-installed during installation
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 use crate::bool::Bool;
 ///`<can-pre-install-drivers/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CanPreInstallDrivers {
+    ///Boolean value
     pub bool: Bool,
 }
 impl ToXml for CanPreInstallDrivers {
@@ -75,9 +76,11 @@ impl core::fmt::Display for CanPreInstallDrivers {
 ///`<can-pre-install-drivers/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct CanPreInstallDriversBuilder {
+    ///Boolean value
     pub bool: Option<Bool>,
 }
 impl CanPreInstallDriversBuilder {
+    ///Boolean value
     pub fn bool<T>(&mut self, bool: T) -> Result<&mut Self>
     where
         T: TryInto<Bool>,

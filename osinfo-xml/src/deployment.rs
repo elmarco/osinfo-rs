@@ -1,4 +1,4 @@
-//!`deployment` module
+//!A virtualization deployment representing an OS running on a platform
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 pub mod os;
@@ -9,13 +9,17 @@ use crate::devices::Devices;
 ///`<deployment/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Deployment {
+    ///Unique identifier for the deployment
     pub id: crate::ConstrainedString<
         0usize,
         18446744073709551615usize,
         crate::RegexPattern0,
     >,
+    ///The operating system to be deployed
     pub os: Os,
+    ///The platform to deploy on
     pub platform: Platform,
+    ///List of devices associated with an OS or platform
     pub devices: Devices,
 }
 impl ToXml for Deployment {
@@ -125,14 +129,19 @@ impl core::fmt::Display for Deployment {
 ///`<deployment/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct DeploymentBuilder {
+    ///Unique identifier for the deployment
     pub id: Option<
         crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
     >,
+    ///The operating system to be deployed
     pub os: Option<Os>,
+    ///The platform to deploy on
     pub platform: Option<Platform>,
+    ///List of devices associated with an OS or platform
     pub devices: Option<Devices>,
 }
 impl DeploymentBuilder {
+    ///Unique identifier for the deployment
     pub fn id<T>(&mut self, id: T) -> Result<&mut Self>
     where
         T: TryInto<
@@ -155,6 +164,7 @@ impl DeploymentBuilder {
         self.id = Some(id.try_into()?);
         Ok(self)
     }
+    ///The operating system to be deployed
     pub fn os<T>(&mut self, os: T) -> Result<&mut Self>
     where
         T: TryInto<Os>,
@@ -163,6 +173,7 @@ impl DeploymentBuilder {
         self.os = Some(os.try_into()?);
         Ok(self)
     }
+    ///The platform to deploy on
     pub fn platform<T>(&mut self, platform: T) -> Result<&mut Self>
     where
         T: TryInto<Platform>,
@@ -171,6 +182,7 @@ impl DeploymentBuilder {
         self.platform = Some(platform.try_into()?);
         Ok(self)
     }
+    ///List of devices associated with an OS or platform
     pub fn devices<T>(&mut self, devices: T) -> Result<&mut Self>
     where
         T: TryInto<Devices>,

@@ -1,9 +1,10 @@
-//!`injection-method` module
+//!Method for injecting installation script
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<injection-method/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct InjectionMethod {
+    ///Injection method (cdrom, disk, floppy, initrd, or web)
     pub value: crate::ConstrainedString<
         0usize,
         18446744073709551615usize,
@@ -92,6 +93,7 @@ impl core::fmt::Display for InjectionMethod {
 ///`<injection-method/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct InjectionMethodBuilder {
+    ///Injection method (cdrom, disk, floppy, initrd, or web)
     pub value: Option<
         crate::ConstrainedString<
             0usize,
@@ -101,6 +103,7 @@ pub struct InjectionMethodBuilder {
     >,
 }
 impl InjectionMethodBuilder {
+    ///Injection method (cdrom, disk, floppy, initrd, or web)
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<

@@ -1,4 +1,4 @@
-//!`variant` module
+//!A variant of an operating system (e.g. Server, Workstation)
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 pub mod name;
@@ -6,7 +6,9 @@ use name::Name;
 ///`<variant/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Variant {
+    ///Unique identifier for the variant
     pub id: String,
+    ///The name of this variant
     pub names: Vec<Name>,
 }
 impl ToXml for Variant {
@@ -85,10 +87,13 @@ impl core::fmt::Display for Variant {
 ///`<variant/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct VariantBuilder {
+    ///Unique identifier for the variant
     pub id: Option<String>,
+    ///The name of this variant
     pub names: Vec<Name>,
 }
 impl VariantBuilder {
+    ///Unique identifier for the variant
     pub fn id<T>(&mut self, id: T) -> Result<&mut Self>
     where
         T: TryInto<String>,
@@ -97,6 +102,7 @@ impl VariantBuilder {
         self.id = Some(id.try_into()?);
         Ok(self)
     }
+    ///The name of this variant
     pub fn name<T>(&mut self, name: T) -> Result<&mut Self>
     where
         T: TryInto<Name>,

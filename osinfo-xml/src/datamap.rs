@@ -1,4 +1,4 @@
-//!`datamap` module
+//!OS data map to translate generic osinfo values to OS-specific data
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 pub mod entry;
@@ -6,11 +6,13 @@ use entry::Entry;
 ///`<datamap/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Datamap {
+    ///Unique identifier for the datamap
     pub id: crate::ConstrainedString<
         0usize,
         18446744073709551615usize,
         crate::RegexPattern0,
     >,
+    ///A mapping entry from input value to output value
     pub entries: Vec<Entry>,
 }
 impl ToXml for Datamap {
@@ -100,12 +102,15 @@ impl core::fmt::Display for Datamap {
 ///`<datamap/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct DatamapBuilder {
+    ///Unique identifier for the datamap
     pub id: Option<
         crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
     >,
+    ///A mapping entry from input value to output value
     pub entries: Vec<Entry>,
 }
 impl DatamapBuilder {
+    ///Unique identifier for the datamap
     pub fn id<T>(&mut self, id: T) -> Result<&mut Self>
     where
         T: TryInto<
@@ -128,6 +133,7 @@ impl DatamapBuilder {
         self.id = Some(id.try_into()?);
         Ok(self)
     }
+    ///A mapping entry from input value to output value
     pub fn entry<T>(&mut self, entry: T) -> Result<&mut Self>
     where
         T: TryInto<Entry>,

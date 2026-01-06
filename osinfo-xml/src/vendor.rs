@@ -1,10 +1,12 @@
-//!`vendor` module
+//!The vendor of this product
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<vendor/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Vendor {
+    ///Language code for localized vendor name
     pub lang: Option<String>,
+    ///Vendor name string
     pub value: String,
 }
 impl ToXml for Vendor {
@@ -82,10 +84,13 @@ impl core::fmt::Display for Vendor {
 ///`<vendor/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct VendorBuilder {
+    ///Language code for localized vendor name
     pub lang: Option<String>,
+    ///Vendor name string
     pub value: Option<String>,
 }
 impl VendorBuilder {
+    ///Language code for localized vendor name
     pub fn lang<T>(&mut self, lang: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<String>,
@@ -94,6 +99,7 @@ impl VendorBuilder {
         self.lang = if let Some(lang) = lang { Some(lang.try_into()?) } else { None };
         Ok(self)
     }
+    ///Vendor name string
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<String>,

@@ -1,9 +1,10 @@
-//!`variant` module
+//!The OS variant for this tree
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 ///`<variant/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Variant {
+    ///Reference to the variant identifier
     pub id: String,
 }
 impl ToXml for Variant {
@@ -67,9 +68,11 @@ impl core::fmt::Display for Variant {
 ///`<variant/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct VariantBuilder {
+    ///Reference to the variant identifier
     pub id: Option<String>,
 }
 impl VariantBuilder {
+    ///Reference to the variant identifier
     pub fn id<T>(&mut self, id: T) -> Result<&mut Self>
     where
         T: TryInto<String>,

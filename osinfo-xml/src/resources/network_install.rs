@@ -1,4 +1,4 @@
-//!`network-install` module
+//!Resources needed for network-based installation
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 use crate::cpu::Cpu;
@@ -8,9 +8,13 @@ use crate::storage::Storage;
 ///`<network-install/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct NetworkInstall {
+    ///The CPU frequency in hertz (Hz)
     pub cpu: Option<Cpu>,
+    ///The number of CPUs
     pub n_cpus: Option<NCpus>,
+    ///The amount of RAM in bytes
     pub ram: Option<Ram>,
+    ///The amount of storage in bytes
     pub storage: Option<Storage>,
 }
 impl ToXml for NetworkInstall {
@@ -117,12 +121,17 @@ impl core::fmt::Display for NetworkInstall {
 ///`<network-install/>` builder
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct NetworkInstallBuilder {
+    ///The CPU frequency in hertz (Hz)
     pub cpu: Option<Cpu>,
+    ///The number of CPUs
     pub n_cpus: Option<NCpus>,
+    ///The amount of RAM in bytes
     pub ram: Option<Ram>,
+    ///The amount of storage in bytes
     pub storage: Option<Storage>,
 }
 impl NetworkInstallBuilder {
+    ///The CPU frequency in hertz (Hz)
     pub fn cpu<T>(&mut self, cpu: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Cpu>,
@@ -131,6 +140,7 @@ impl NetworkInstallBuilder {
         self.cpu = if let Some(cpu) = cpu { Some(cpu.try_into()?) } else { None };
         Ok(self)
     }
+    ///The number of CPUs
     pub fn n_cpus<T>(&mut self, n_cpus: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<NCpus>,
@@ -143,6 +153,7 @@ impl NetworkInstallBuilder {
         };
         Ok(self)
     }
+    ///The amount of RAM in bytes
     pub fn ram<T>(&mut self, ram: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Ram>,
@@ -151,6 +162,7 @@ impl NetworkInstallBuilder {
         self.ram = if let Some(ram) = ram { Some(ram.try_into()?) } else { None };
         Ok(self)
     }
+    ///The amount of storage in bytes
     pub fn storage<T>(&mut self, storage: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Storage>,
