@@ -1,0 +1,183 @@
+//!`recommended` module
+use crate::{Error, Result, ToXml};
+use std::str::FromStr;
+use crate::cpu::Cpu;
+use crate::n_cpus::NCpus;
+use crate::ram::Ram;
+use crate::storage::Storage;
+///`<recommended/>` element
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub struct Recommended {
+    pub cpu: Option<Cpu>,
+    pub n_cpus: Option<NCpus>,
+    pub ram: Option<Ram>,
+    pub storage: Option<Storage>,
+}
+impl ToXml for Recommended {
+    type Builder = RecommendedBuilder;
+    fn to_xml<W>(&self, writer: &mut quick_xml::Writer<W>) -> Result<()>
+    where
+        W: std::io::Write,
+    {
+        use quick_xml::events::{Event, BytesStart, BytesEnd, BytesText};
+        let mut xml_start = BytesStart::new("recommended");
+        let empty = {
+            true
+                && ({
+                    let elem = &self.cpu;
+                    elem.as_ref().map(|elem| false).unwrap_or(true)
+                })
+                && ({
+                    let elem = &self.n_cpus;
+                    elem.as_ref().map(|elem| false).unwrap_or(true)
+                })
+                && ({
+                    let elem = &self.ram;
+                    elem.as_ref().map(|elem| false).unwrap_or(true)
+                })
+                && ({
+                    let elem = &self.storage;
+                    elem.as_ref().map(|elem| false).unwrap_or(true)
+                })
+        };
+        if empty {
+            writer.write_event(Event::Empty(xml_start))?;
+        } else {
+            writer.write_event(Event::Start(xml_start))?;
+            {
+                let elem = &self.cpu;
+                if let Some(elem) = elem {
+                    elem.to_xml(writer)?;
+                }
+            }
+            {
+                let elem = &self.n_cpus;
+                if let Some(elem) = elem {
+                    elem.to_xml(writer)?;
+                }
+            }
+            {
+                let elem = &self.ram;
+                if let Some(elem) = elem {
+                    elem.to_xml(writer)?;
+                }
+            }
+            {
+                let elem = &self.storage;
+                if let Some(elem) = elem {
+                    elem.to_xml(writer)?;
+                }
+            }
+            writer.write_event(Event::End(BytesEnd::new("recommended")))?;
+        }
+        Ok(())
+    }
+}
+impl Recommended {
+    pub fn from_xml(node: &roxmltree::Node) -> Result<Self> {
+        let mut builder = Self::builder();
+        for child in node.children() {
+            match child.tag_name().name() {
+                "cpu" if Cpu::from_xml(&child).is_ok() => {
+                    builder.cpu(Some(Cpu::from_xml(&child)?))?;
+                }
+                "n-cpus" if NCpus::from_xml(&child).is_ok() => {
+                    builder.n_cpus(Some(NCpus::from_xml(&child)?))?;
+                }
+                "ram" if Ram::from_xml(&child).is_ok() => {
+                    builder.ram(Some(Ram::from_xml(&child)?))?;
+                }
+                "storage" if Storage::from_xml(&child).is_ok() => {
+                    builder.storage(Some(Storage::from_xml(&child)?))?;
+                }
+                _ => continue,
+            }
+        }
+        if let Some(val) = node.text() {
+            match val {
+                _ => {}
+            }
+        }
+        builder.build()
+    }
+}
+impl core::fmt::Display for Recommended {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> std::fmt::Result {
+        let mut writer = quick_xml::Writer::new_with_indent(
+            std::io::Cursor::new(Vec::new()),
+            b' ',
+            2,
+        );
+        self.to_xml(&mut writer).expect("Failed to generate XML");
+        let res = writer.into_inner().into_inner();
+        let str = String::from_utf8(res).expect("Failed to convert bytes to string");
+        f.write_str(&str)
+    }
+}
+///`<recommended/>` builder
+#[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
+pub struct RecommendedBuilder {
+    pub cpu: Option<Cpu>,
+    pub n_cpus: Option<NCpus>,
+    pub ram: Option<Ram>,
+    pub storage: Option<Storage>,
+}
+impl RecommendedBuilder {
+    pub fn cpu<T>(&mut self, cpu: Option<T>) -> Result<&mut Self>
+    where
+        T: TryInto<Cpu>,
+        Error: From<<T as TryInto<Cpu>>::Error>,
+    {
+        self.cpu = if let Some(cpu) = cpu { Some(cpu.try_into()?) } else { None };
+        Ok(self)
+    }
+    pub fn n_cpus<T>(&mut self, n_cpus: Option<T>) -> Result<&mut Self>
+    where
+        T: TryInto<NCpus>,
+        Error: From<<T as TryInto<NCpus>>::Error>,
+    {
+        self.n_cpus = if let Some(n_cpus) = n_cpus {
+            Some(n_cpus.try_into()?)
+        } else {
+            None
+        };
+        Ok(self)
+    }
+    pub fn ram<T>(&mut self, ram: Option<T>) -> Result<&mut Self>
+    where
+        T: TryInto<Ram>,
+        Error: From<<T as TryInto<Ram>>::Error>,
+    {
+        self.ram = if let Some(ram) = ram { Some(ram.try_into()?) } else { None };
+        Ok(self)
+    }
+    pub fn storage<T>(&mut self, storage: Option<T>) -> Result<&mut Self>
+    where
+        T: TryInto<Storage>,
+        Error: From<<T as TryInto<Storage>>::Error>,
+    {
+        self.storage = if let Some(storage) = storage {
+            Some(storage.try_into()?)
+        } else {
+            None
+        };
+        Ok(self)
+    }
+    /**
+            Attempt to build [`Recommended`].
+
+            If the element is not valid, an error is returned.
+            */
+    pub fn build(&self) -> Result<Recommended> {
+        let cpu = Clone::clone(&self.cpu);
+        let n_cpus = Clone::clone(&self.n_cpus);
+        let ram = Clone::clone(&self.ram);
+        let storage = Clone::clone(&self.storage);
+        Ok(Recommended {
+            cpu,
+            n_cpus,
+            ram,
+            storage,
+        })
+    }
+}
