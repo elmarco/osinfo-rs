@@ -546,6 +546,7 @@ doc = "Version 0.0.1 of the database format"
 
 [rule."/ref[@name='libosinfo']/element[@name='libosinfo'][1]/group[1]/zeroOrMore/choice[1]"]
 doc = "Database entries (os, platform, device, etc.)"
+name = "Entry"
 
 [rule."/ref[@name='media']/element[@name='media'][1]"]
 doc = "An installation media (ISO) for a guest operating system"

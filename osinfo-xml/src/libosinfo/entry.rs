@@ -8,7 +8,7 @@ use crate::os::Os;
 use crate::platform::Platform;
 ///Database entries (os, platform, device, etc.)
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
-pub enum Choice1 {
+pub enum Entry {
     ///OS data map to translate generic osinfo values to OS-specific data
     Datamap(Datamap),
     ///A hardware device that can be associated with operating systems and platforms
@@ -22,8 +22,8 @@ pub enum Choice1 {
     ///OS installation script for automated installation
     InstallScript(InstallScript),
 }
-impl ToXml for Choice1 {
-    type Builder = Choice1Builder;
+impl ToXml for Entry {
+    type Builder = EntryBuilder;
     fn to_xml<W>(&self, writer: &mut quick_xml::Writer<W>) -> Result<()>
     where
         W: std::io::Write,
@@ -76,7 +76,7 @@ impl ToXml for Choice1 {
         Ok(())
     }
 }
-impl core::fmt::Display for Choice1 {
+impl core::fmt::Display for Entry {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> std::fmt::Result {
         let mut writer = quick_xml::Writer::new_with_indent(
             std::io::Cursor::new(Vec::new()),
@@ -89,12 +89,12 @@ impl core::fmt::Display for Choice1 {
         f.write_str(&str)
     }
 }
-impl Choice1 {
+impl Entry {
     pub fn from_xml(
         node: &roxmltree::Node,
         from_child: &mut Option<roxmltree::Node>,
-    ) -> Result<Choice1> {
-        let mut builder = Choice1::builder();
+    ) -> Result<Entry> {
+        let mut builder = Entry::builder();
         loop {
             let Some(child) = from_child else {
                 break;
@@ -170,7 +170,7 @@ impl Choice1 {
     }
 }
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
-pub struct Choice1Builder {
+pub struct EntryBuilder {
     ///OS data map to translate generic osinfo values to OS-specific data
     datamap: Option<Datamap>,
     ///A hardware device that can be associated with operating systems and platforms
@@ -184,7 +184,7 @@ pub struct Choice1Builder {
     ///OS installation script for automated installation
     install_script: Option<InstallScript>,
 }
-impl Choice1Builder {
+impl EntryBuilder {
     ///OS data map to translate generic osinfo values to OS-specific data
     pub fn datamap<T>(&mut self, datamap: T) -> Result<&mut Self>
     where
@@ -239,31 +239,31 @@ impl Choice1Builder {
         self.install_script = Some(install_script.try_into()?);
         Ok(self)
     }
-    pub fn build(&self) -> Result<Choice1> {
+    pub fn build(&self) -> Result<Entry> {
         if self.datamap.is_some() {
-            return Ok(Choice1::Datamap(Clone::clone(&self.datamap.as_ref().unwrap())));
+            return Ok(Entry::Datamap(Clone::clone(&self.datamap.as_ref().unwrap())));
         }
         if self.device.is_some() {
-            return Ok(Choice1::Device(Clone::clone(&self.device.as_ref().unwrap())));
+            return Ok(Entry::Device(Clone::clone(&self.device.as_ref().unwrap())));
         }
         if self.os.is_some() {
-            return Ok(Choice1::Os(Clone::clone(&self.os.as_ref().unwrap())));
+            return Ok(Entry::Os(Clone::clone(&self.os.as_ref().unwrap())));
         }
         if self.platform.is_some() {
-            return Ok(Choice1::Platform(Clone::clone(&self.platform.as_ref().unwrap())));
+            return Ok(Entry::Platform(Clone::clone(&self.platform.as_ref().unwrap())));
         }
         if self.deployment.is_some() {
             return Ok(
-                Choice1::Deployment(Clone::clone(&self.deployment.as_ref().unwrap())),
+                Entry::Deployment(Clone::clone(&self.deployment.as_ref().unwrap())),
             );
         }
         if self.install_script.is_some() {
             return Ok(
-                Choice1::InstallScript(
+                Entry::InstallScript(
                     Clone::clone(&self.install_script.as_ref().unwrap()),
                 ),
             );
         }
-        Err(Error::BuilderVariant("Choice1"))
+        Err(Error::BuilderVariant("Entry"))
     }
 }

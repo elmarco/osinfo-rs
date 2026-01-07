@@ -1,13 +1,13 @@
 //!Root element for osinfo database files
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
-pub mod choice1;
-use choice1::Choice1;
+pub mod entry;
+use entry::Entry;
 ///`<libosinfo/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Libosinfo {
     ///Database entries (os, platform, device, etc.)
-    pub choice1s: Vec<Choice1>,
+    pub entries: Vec<Entry>,
 }
 impl ToXml for Libosinfo {
     type Builder = LibosinfoBuilder;
@@ -23,7 +23,7 @@ impl ToXml for Libosinfo {
                 quick_xml::escape::escape("0.0.1").as_bytes(),
             ));
         {
-            let elem = &self.choice1s;
+            let elem = &self.entries;
             for elem in elem {
                 elem.to_xml_attr(&mut xml_start)?;
             }
@@ -31,7 +31,7 @@ impl ToXml for Libosinfo {
         let empty = {
             true
                 && ({
-                    let elem = &self.choice1s;
+                    let elem = &self.entries;
                     elem.iter().all(|elem| elem.is_empty())
                 })
         };
@@ -40,7 +40,7 @@ impl ToXml for Libosinfo {
         } else {
             writer.write_event(Event::Start(xml_start))?;
             {
-                let elem = &self.choice1s;
+                let elem = &self.entries;
                 for elem in elem {
                     elem.to_xml(writer)?;
                 }
@@ -68,8 +68,8 @@ impl Libosinfo {
         }
         let child = &mut node.first_child();
         loop {
-            if let Ok(elem) = Choice1::from_xml(node, child) {
-                builder.choice1(elem)?;
+            if let Ok(elem) = Entry::from_xml(node, child) {
+                builder.entry(elem)?;
             } else {
                 break;
             }
@@ -96,7 +96,7 @@ pub struct LibosinfoBuilder {
     ///Database format version
     pub version: Option<()>,
     ///Database entries (os, platform, device, etc.)
-    pub choice1s: Vec<Choice1>,
+    pub entries: Vec<Entry>,
 }
 impl LibosinfoBuilder {
     ///Database format version
@@ -105,12 +105,12 @@ impl LibosinfoBuilder {
         Ok(self)
     }
     ///Database entries (os, platform, device, etc.)
-    pub fn choice1<T>(&mut self, choice1: T) -> Result<&mut Self>
+    pub fn entry<T>(&mut self, entry: T) -> Result<&mut Self>
     where
-        T: TryInto<Choice1>,
-        Error: From<<T as TryInto<Choice1>>::Error>,
+        T: TryInto<Entry>,
+        Error: From<<T as TryInto<Entry>>::Error>,
     {
-        self.choice1s.push(choice1.try_into()?);
+        self.entries.push(entry.try_into()?);
         Ok(self)
     }
     /**
@@ -125,7 +125,7 @@ impl LibosinfoBuilder {
                 .as_ref()
                 .ok_or(Error::BuilderMissingField("libosinfo", "version"))?,
         );
-        let choice1s = Clone::clone(&self.choice1s);
-        Ok(Libosinfo { choice1s })
+        let entries = Clone::clone(&self.entries);
+        Ok(Libosinfo { entries })
     }
 }
