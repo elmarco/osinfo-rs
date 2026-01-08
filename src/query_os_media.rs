@@ -13,8 +13,9 @@ use crate::output::{get_terminal_size, output_with_pager, OutputFormat};
 
 #[derive(Args)]
 pub struct QueryOsMediaArgs {
-    /// Filter conditions (KEY=VALUE). Supported keys: volume-id, publisher-id,
-    /// application-id, system-id, volume-size
+    /// Filter conditions (KEY=VALUE). Supported keys: id, short-id, os-name,
+    /// os-version, os-family, os-distro, arch, live, installer, url, variant,
+    /// volume-id, publisher-id, application-id, system-id, volume-size
     #[arg(value_parser = parse_condition)]
     conditions: Vec<(String, String)>,
 
@@ -46,9 +47,9 @@ fn parse_condition(s: &str) -> Result<(String, String), String> {
 /// Property accessor for MediaMatch results.
 fn get_media_match_property(m: &MediaMatch, prop: &str) -> Option<String> {
     match prop {
-        // OS properties
-        "os-id" => Some(m.os.id.to_string()),
-        "os-short-id" => m.os.short_ids.first().map(|s| s.value.to_string()),
+        // OS properties (with aliases)
+        "id" | "os-id" => Some(m.os.id.to_string()),
+        "short-id" | "os-short-id" => m.os.short_ids.first().map(|s| s.value.to_string()),
         "os-name" => m.os.names.first().map(|n| n.value.to_string()),
         "os-version" => m.os.version.as_ref().map(|v| v.value.to_string()),
         "os-family" => m.os.family.as_ref().map(|f| f.value.to_string()),
@@ -106,9 +107,56 @@ pub fn run(args: QueryOsMediaArgs) -> anyhow::Result<()> {
         "Database loaded"
     );
 
-    // Build results: either all media or filtered by conditions
-    let mut results: Vec<MediaMatch> = if args.conditions.is_empty() {
-        // No conditions: return all media from all OSes
+    // Separate conditions into media query conditions and OS filter conditions
+    let mut media_query = MediaQuery::new();
+    let mut os_filters: Vec<(&str, &str)> = Vec::new();
+    let mut has_media_conditions = false;
+
+    for (key, value) in &args.conditions {
+        match key.as_str() {
+            // Media/ISO conditions
+            "volume-id" => {
+                media_query = media_query.with_volume_id(value);
+                has_media_conditions = true;
+            }
+            "publisher-id" => {
+                media_query = media_query.with_publisher_id(value);
+                has_media_conditions = true;
+            }
+            "application-id" => {
+                media_query = media_query.with_application_id(value);
+                has_media_conditions = true;
+            }
+            "system-id" => {
+                media_query = media_query.with_system_id(value);
+                has_media_conditions = true;
+            }
+            "volume-size" => {
+                if let Ok(size) = value.parse::<i64>() {
+                    media_query = media_query.with_volume_size(size);
+                    has_media_conditions = true;
+                } else {
+                    anyhow::bail!("Invalid volume-size value '{}', expected integer", value);
+                }
+            }
+            // OS filter conditions
+            "id" | "short-id" | "os-name" | "os-version" | "os-family" | "os-distro" |
+            "arch" | "live" | "installer" | "url" | "variant" => {
+                os_filters.push((key.as_str(), value.as_str()));
+            }
+            _ => anyhow::bail!(
+                "Unknown condition key '{}'. Valid keys: id, short-id, os-name, os-version, os-family, os-distro, arch, live, installer, url, variant, volume-id, publisher-id, application-id, system-id, volume-size",
+                key
+            ),
+        }
+    }
+
+    // Build initial results: either all media or filtered by media query
+    let mut results: Vec<MediaMatch> = if has_media_conditions {
+        debug!(?media_query, "Querying media by ISO conditions");
+        db.identify_media(&media_query)
+    } else {
+        // No media conditions: return all media from all OSes
         debug!("Listing all media");
         db.all_oses()
             .flat_map(|os| {
@@ -121,32 +169,19 @@ pub fn run(args: QueryOsMediaArgs) -> anyhow::Result<()> {
                     .collect::<Vec<_>>()
             })
             .collect()
-    } else {
-        // Build the media query from conditions
-        let mut query = MediaQuery::new();
-        for (key, value) in &args.conditions {
-            match key.as_str() {
-                "volume-id" => query = query.with_volume_id(value),
-                "publisher-id" => query = query.with_publisher_id(value),
-                "application-id" => query = query.with_application_id(value),
-                "system-id" => query = query.with_system_id(value),
-                "volume-size" => {
-                    if let Ok(size) = value.parse::<i64>() {
-                        query = query.with_volume_size(size);
-                    } else {
-                        anyhow::bail!("Invalid volume-size value '{}', expected integer", value);
-                    }
-                }
-                _ => anyhow::bail!(
-                    "Unknown condition key '{}'. Valid keys: volume-id, publisher-id, application-id, system-id, volume-size",
-                    key
-                ),
-            }
-        }
-
-        debug!(?query, "Querying media");
-        db.identify_media(&query)
     };
+
+    // Apply OS/media property filters
+    if !os_filters.is_empty() {
+        debug!(?os_filters, "Filtering by OS/media properties");
+        results.retain(|m| {
+            os_filters.iter().all(|(key, value)| {
+                get_media_match_property(m, key)
+                    .map(|v| v.contains(*value))
+                    .unwrap_or(false)
+            })
+        });
+    }
     info!(matches = results.len(), "Media query complete");
 
     let default_fields = vec![
