@@ -57,7 +57,12 @@ fn get_media_match_property(m: &MediaMatch, prop: &str) -> Option<String> {
 
         // Media properties
         "arch" => Some(m.media.arch.to_string()),
-        "url" => m.media.url.as_ref().map(|u| u.value.to_string()),
+        "url" => m.media.url.as_ref().map(|u| {
+            let url = u.value.to_string();
+            // OSC 8 hyperlink: \x1b]8;;URL\x1b\\TEXT\x1b]8;;\x1b\\
+            // This makes the URL clickable even when truncated
+            format!("\x1b]8;;{}\x1b\\{}\x1b]8;;\x1b\\", url, url)
+        }),
         "live" => m.media.live.as_ref().map(|l| l.to_string()),
         "installer" => m.media.installer_attr.as_ref().map(|i| i.to_string()),
         "installer-script" => m.media.installer_script.as_ref().map(|i| i.to_string()),
