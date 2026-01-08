@@ -275,13 +275,16 @@ fn output_media_results(
                 builder.push_record(row);
             }
 
-            let (width, _) = get_terminal_size();
-            let table = builder
-                .build()
-                .with(Style::sharp())
-                .with(Width::truncate(width).priority(Priority::max(true)).suffix("…"))
-                .to_string();
-            output_with_pager(&table);
+            let mut table = builder.build();
+            table.with(Style::sharp());
+
+            // Only truncate to terminal width when outputting to a terminal
+            if std::io::stdout().is_terminal() {
+                let (width, _) = get_terminal_size();
+                table.with(Width::truncate(width).priority(Priority::max(true)).suffix("…"));
+            }
+
+            output_with_pager(&table.to_string());
         }
         OutputFormat::Json => {
             let data: Vec<HashMap<&str, String>> = results
