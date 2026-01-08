@@ -6,7 +6,7 @@ use std::path::PathBuf;
 
 use anyhow::{Context, bail};
 use clap::Args;
-use dialoguer::{Select, theme::ColorfulTheme};
+use dialoguer::{FuzzySelect, theme::ColorfulTheme};
 use indicatif::{ProgressBar, ProgressStyle};
 use osinfo::{MediaMatch, MediaQuery, load_default};
 use reqwest::blocking::Client;
@@ -182,7 +182,8 @@ fn query_media(conditions: &[(String, String)]) -> anyhow::Result<Vec<MediaMatch
 }
 
 /// Interactive selection of media when multiple matches exist.
-fn select_media(results: &[MediaMatch]) -> anyhow::Result<usize> {
+/// Returns None if user cancels with 'q' or Escape.
+fn select_media(results: &[MediaMatch]) -> anyhow::Result<Option<usize>> {
     let items: Vec<String> = results
         .iter()
         .map(|m| {
@@ -196,12 +197,19 @@ fn select_media(results: &[MediaMatch]) -> anyhow::Result<usize> {
         })
         .collect();
 
-    let selection = Select::with_theme(&ColorfulTheme::default())
-        .with_prompt("Multiple matches found. Select one:")
+    // FuzzySelect supports:
+    // - Type to filter results
+    // - Arrow keys or j/k (in vim mode) to navigate
+    // - PgUp/PgDown when max_length is set
+    // - 'q' or Escape to quit (with interact_opt)
+    // - Enter to select
+    let selection = FuzzySelect::with_theme(&ColorfulTheme::default())
+        .with_prompt("Select media (type to filter, q to quit):")
         .items(&items)
         .default(0)
         .max_length(20)
-        .interact()
+        .highlight_matches(true)
+        .interact_opt()
         .context("Failed to get user selection")?;
 
     Ok(selection)
@@ -358,7 +366,13 @@ pub fn run(args: DownloadOsMediaArgs) -> anyhow::Result<()> {
     let selected_index = if results.len() == 1 {
         0
     } else if std::io::stdout().is_terminal() {
-        select_media(&results)?
+        match select_media(&results)? {
+            Some(idx) => idx,
+            None => {
+                println!("Cancelled.");
+                return Ok(());
+            }
+        }
     } else {
         bail!(
             "Multiple matches found ({}). Use more specific filters or run in a terminal for interactive selection",
