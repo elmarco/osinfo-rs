@@ -321,6 +321,73 @@ impl Database {
         self.devices.contains_key(id)
     }
 
+    // === Augmentation (for .d/ extensions) ===
+
+    /// Augment an existing OS or add if not present.
+    pub(crate) fn augment_os(&mut self, mut os: Os) {
+        // Normalize media entries
+        for media in &mut os.media {
+            normalize_media(media);
+        }
+
+        let id = os.id.as_str().to_string();
+        if let Some(existing) = self.oses.get(&id) {
+            let mut merged = (**existing).clone();
+            merge_os(&mut merged, &os);
+            self.oses.insert(id, Arc::new(merged));
+        } else {
+            self.oses.insert(id, Arc::new(os));
+        }
+    }
+
+    /// Augment an existing Platform or add if not present.
+    pub(crate) fn augment_platform(&mut self, platform: Platform) {
+        let id = platform.id.as_str().to_string();
+        if let Some(existing) = self.platforms.get(&id) {
+            let mut merged = (**existing).clone();
+            merge_platform(&mut merged, &platform);
+            self.platforms.insert(id, Arc::new(merged));
+        } else {
+            self.platforms.insert(id, Arc::new(platform));
+        }
+    }
+
+    /// Augment an existing InstallScript or add if not present.
+    pub(crate) fn augment_install_script(&mut self, script: InstallScript) {
+        let id = script.id.as_str().to_string();
+        if let Some(existing) = self.install_scripts.get(&id) {
+            let mut merged = (**existing).clone();
+            merge_install_script(&mut merged, &script);
+            self.install_scripts.insert(id, Arc::new(merged));
+        } else {
+            self.install_scripts.insert(id, Arc::new(script));
+        }
+    }
+
+    /// Augment an existing Datamap or add if not present.
+    pub(crate) fn augment_datamap(&mut self, datamap: Datamap) {
+        let id = datamap.id.as_str().to_string();
+        if let Some(existing) = self.datamaps.get(&id) {
+            let mut merged = (**existing).clone();
+            merge_datamap(&mut merged, &datamap);
+            self.datamaps.insert(id, Arc::new(merged));
+        } else {
+            self.datamaps.insert(id, Arc::new(datamap));
+        }
+    }
+
+    /// Augment an existing Deployment or add if not present.
+    pub(crate) fn augment_deployment(&mut self, deployment: Deployment) {
+        let id = deployment.id.as_str().to_string();
+        if let Some(existing) = self.deployments.get(&id) {
+            let mut merged = (**existing).clone();
+            merge_deployment(&mut merged, &deployment);
+            self.deployments.insert(id, Arc::new(merged));
+        } else {
+            self.deployments.insert(id, Arc::new(deployment));
+        }
+    }
+
     // === Statistics ===
 
     /// Get statistics about the database contents.
@@ -404,4 +471,167 @@ fn normalize_media(media: &mut Media) {
     if media.eject_after_install.is_none() {
         media.eject_after_install = "true".parse::<Bool>().ok();
     }
+}
+
+// ============================================================================
+// Entity Merge Functions (for .d/ extension augmentation)
+// ============================================================================
+
+/// Merge OS entries: `other` augments `existing`.
+///
+/// Vec fields are extended, Option fields use other's value if present.
+fn merge_os(existing: &mut Os, other: &Os) {
+    // Extend Vec fields
+    existing.vendors.extend(other.vendors.iter().cloned());
+    existing.names.extend(other.names.iter().cloned());
+    existing.short_ids.extend(other.short_ids.iter().cloned());
+    existing.upgrades.extend(other.upgrades.iter().cloned());
+    existing.derives_froms.extend(other.derives_froms.iter().cloned());
+    existing.variants.extend(other.variants.iter().cloned());
+    existing.resources.extend(other.resources.iter().cloned());
+    existing.media.extend(other.media.iter().cloned());
+    existing.trees.extend(other.trees.iter().cloned());
+    existing.images.extend(other.images.iter().cloned());
+    existing.installers.extend(other.installers.iter().cloned());
+    existing.drivers.extend(other.drivers.iter().cloned());
+    existing.firmware.extend(other.firmware.iter().cloned());
+
+    // Optional fields: other takes precedence if present
+    if other.version.is_some() {
+        existing.version = other.version.clone();
+    }
+    if other.codename.is_some() {
+        existing.codename = other.codename.clone();
+    }
+    if other.family.is_some() {
+        existing.family = other.family.clone();
+    }
+    if other.distro.is_some() {
+        existing.distro = other.distro.clone();
+    }
+    if other.release_date.is_some() {
+        existing.release_date = other.release_date.clone();
+    }
+    if other.eol_date.is_some() {
+        existing.eol_date = other.eol_date.clone();
+    }
+    if other.clones.is_some() {
+        existing.clones = other.clones.clone();
+    }
+    if other.devices.is_some() {
+        if let Some(ref mut existing_devices) = existing.devices {
+            if let Some(ref other_devices) = other.devices {
+                existing_devices
+                    .devices
+                    .extend(other_devices.devices.iter().cloned());
+            }
+        } else {
+            existing.devices = other.devices.clone();
+        }
+    }
+    if other.release_status.is_some() {
+        existing.release_status = other.release_status.clone();
+    }
+    if other.kernel_url_argument.is_some() {
+        existing.kernel_url_argument = other.kernel_url_argument.clone();
+    }
+    if other.cloud_image_username.is_some() {
+        existing.cloud_image_username = other.cloud_image_username.clone();
+    }
+}
+
+/// Merge Platform entries: `other` augments `existing`.
+fn merge_platform(existing: &mut Platform, other: &Platform) {
+    // Extend Vec fields
+    existing.vendors.extend(other.vendors.iter().cloned());
+    existing.names.extend(other.names.iter().cloned());
+    existing.short_ids.extend(other.short_ids.iter().cloned());
+    existing.upgrades.extend(other.upgrades.iter().cloned());
+    existing.derives_froms.extend(other.derives_froms.iter().cloned());
+
+    // Optional fields: other takes precedence if present
+    if other.version.is_some() {
+        existing.version = other.version.clone();
+    }
+    if other.codename.is_some() {
+        existing.codename = other.codename.clone();
+    }
+    if other.release_date.is_some() {
+        existing.release_date = other.release_date.clone();
+    }
+    if other.eol_date.is_some() {
+        existing.eol_date = other.eol_date.clone();
+    }
+    if other.clones.is_some() {
+        existing.clones = other.clones.clone();
+    }
+    if other.devices.is_some() {
+        if let Some(ref mut existing_devices) = existing.devices {
+            if let Some(ref other_devices) = other.devices {
+                existing_devices
+                    .devices
+                    .extend(other_devices.devices.iter().cloned());
+            }
+        } else {
+            existing.devices = other.devices.clone();
+        }
+    }
+}
+
+/// Merge InstallScript entries: `other` augments `existing`.
+fn merge_install_script(existing: &mut InstallScript, other: &InstallScript) {
+    // Extend Vec fields
+    existing
+        .injection_methods
+        .extend(other.injection_methods.iter().cloned());
+
+    // Optional fields: other takes precedence if present
+    if other.path_format.is_some() {
+        existing.path_format = other.path_format.clone();
+    }
+    if other.expected_filename.is_some() {
+        existing.expected_filename = other.expected_filename.clone();
+    }
+    if other.avatar_format.is_some() {
+        existing.avatar_format = other.avatar_format.clone();
+    }
+    if other.config.is_some() {
+        existing.config = other.config.clone();
+    }
+    if other.product_key_format.is_some() {
+        existing.product_key_format = other.product_key_format.clone();
+    }
+    if other.needs_internet.is_some() {
+        existing.needs_internet = other.needs_internet.clone();
+    }
+    if other.can_pre_install_drivers.is_some() {
+        existing.can_pre_install_drivers = other.can_pre_install_drivers.clone();
+    }
+    if other.pre_install_drivers_signing_req.is_some() {
+        existing.pre_install_drivers_signing_req = other.pre_install_drivers_signing_req.clone();
+    }
+    if other.can_post_install_drivers.is_some() {
+        existing.can_post_install_drivers = other.can_post_install_drivers.clone();
+    }
+    if other.post_install_drivers_signing_req.is_some() {
+        existing.post_install_drivers_signing_req = other.post_install_drivers_signing_req.clone();
+    }
+    if other.clones.is_some() {
+        existing.clones = other.clones.clone();
+    }
+}
+
+/// Merge Datamap entries: `other` augments `existing`.
+fn merge_datamap(existing: &mut Datamap, other: &Datamap) {
+    // Extend entries
+    existing.entries.extend(other.entries.iter().cloned());
+}
+
+/// Merge Deployment entries: `other` augments `existing`.
+fn merge_deployment(existing: &mut Deployment, other: &Deployment) {
+    // Merge device lists
+    existing
+        .devices
+        .devices
+        .extend(other.devices.devices.iter().cloned());
 }
