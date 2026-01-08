@@ -334,12 +334,11 @@ impl Loader {
     /// Detect if a file is a black-out file.
     fn detect_file_status(&self, path: &Path) -> Result<FileStatus> {
         // Check if it's a symlink to /dev/null
-        if path.is_symlink() {
-            if let Ok(target) = fs::read_link(path) {
-                if target == Path::new("/dev/null") {
-                    return Ok(FileStatus::Blackout);
-                }
-            }
+        if path.is_symlink()
+            && let Ok(target) = fs::read_link(path)
+            && target == Path::new("/dev/null")
+        {
+            return Ok(FileStatus::Blackout);
         }
 
         // Check if it's a zero-length file
@@ -506,11 +505,11 @@ impl Loader {
 
         // If already blacked out by higher priority, check if we should clear it
         if entry.is_blacked_out {
-            if let Some(existing) = &entry.base_file {
-                if existing.priority >= file.priority {
-                    // Existing blackout is higher or equal priority, ignore this file
-                    return;
-                }
+            if let Some(existing) = &entry.base_file
+                && existing.priority >= file.priority
+            {
+                // Existing blackout is higher or equal priority, ignore this file
+                return;
             }
             // This is a higher priority file, clear the blackout
             entry.is_blacked_out = false;
@@ -546,11 +545,11 @@ impl Loader {
         }
 
         // Only gather extensions for the same or higher priority level as the base file
-        if let Some(base) = &entry.base_file {
-            if priority < base.priority {
-                // Extensions from lower priority are ignored
-                return Ok(());
-            }
+        if let Some(base) = &entry.base_file
+            && priority < base.priority
+        {
+            // Extensions from lower priority are ignored
+            return Ok(());
         }
 
         // Gather all .xml files in the extension directory
@@ -713,12 +712,10 @@ impl Loader {
         // Parse all files in parallel
         let parsed_results: Vec<_> = files_to_parse
             .par_iter()
-            .filter_map(
-                |(entity_path, file, is_augmenting)| match parse_entity_file(&file.path) {
-                    Some(entries) => Some(((*entity_path).clone(), entries, *is_augmenting)),
-                    None => None,
-                },
-            )
+            .filter_map(|(entity_path, file, is_augmenting)| {
+                parse_entity_file(&file.path)
+                    .map(|entries| ((*entity_path).clone(), entries, *is_augmenting))
+            })
             .collect();
 
         debug!(parsed = parsed_results.len(), "Finished parallel parsing");

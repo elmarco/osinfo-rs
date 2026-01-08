@@ -37,7 +37,7 @@ pub fn output_with_pager(text: &str) {
 
     // Use pager if output exceeds terminal height (leave room for prompt)
     if line_count > height.saturating_sub(2) {
-        if let Err(_) = try_pager(text) {
+        if try_pager(text).is_err() {
             // Fallback to direct output if pager fails
             print!("{}", text);
         }

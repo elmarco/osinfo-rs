@@ -71,67 +71,65 @@ impl MediaQuery {
         // Match against ISO metadata if present
         if let Some(ref iso) = media.iso {
             // Match volume_id - the database value is a regex pattern
-            if let Some(ref query_vol_id) = self.volume_id {
-                if let Some(ref db_vol_id) = iso.volume_id {
-                    let pattern = format!("^{}$", db_vol_id.value.as_str());
-                    if let Ok(re) = regex::Regex::new(&pattern) {
-                        if !re.is_match(query_vol_id) {
-                            return false;
-                        }
-                    } else {
-                        // Fallback to substring match if regex fails
-                        if !query_vol_id.contains(db_vol_id.value.as_str()) {
-                            return false;
-                        }
+            if let Some(ref query_vol_id) = self.volume_id
+                && let Some(ref db_vol_id) = iso.volume_id
+            {
+                let pattern = format!("^{}$", db_vol_id.value.as_str());
+                if let Ok(re) = regex::Regex::new(&pattern) {
+                    if !re.is_match(query_vol_id) {
+                        return false;
+                    }
+                } else {
+                    // Fallback to substring match if regex fails
+                    if !query_vol_id.contains(db_vol_id.value.as_str()) {
+                        return false;
                     }
                 }
             }
 
             // Match publisher_id
-            if let Some(ref query_pub_id) = self.publisher_id {
-                if let Some(ref db_pub_id) = iso.publisher_id {
-                    let pattern = format!("^{}$", db_pub_id.value.as_str());
-                    if let Ok(re) = regex::Regex::new(&pattern) {
-                        if !re.is_match(query_pub_id) {
-                            return false;
-                        }
-                    }
+            if let Some(ref query_pub_id) = self.publisher_id
+                && let Some(ref db_pub_id) = iso.publisher_id
+            {
+                let pattern = format!("^{}$", db_pub_id.value.as_str());
+                if let Ok(re) = regex::Regex::new(&pattern)
+                    && !re.is_match(query_pub_id)
+                {
+                    return false;
                 }
             }
 
             // Match application_id
-            if let Some(ref query_app_id) = self.application_id {
-                if let Some(ref db_app_id) = iso.application_id {
-                    let pattern = format!("^{}$", db_app_id.value.as_str());
-                    if let Ok(re) = regex::Regex::new(&pattern) {
-                        if !re.is_match(query_app_id) {
-                            return false;
-                        }
-                    }
+            if let Some(ref query_app_id) = self.application_id
+                && let Some(ref db_app_id) = iso.application_id
+            {
+                let pattern = format!("^{}$", db_app_id.value.as_str());
+                if let Ok(re) = regex::Regex::new(&pattern)
+                    && !re.is_match(query_app_id)
+                {
+                    return false;
                 }
             }
 
             // Match system_id
-            if let Some(ref query_sys_id) = self.system_id {
-                if let Some(ref db_sys_id) = iso.system_id {
-                    let pattern = format!("^{}$", db_sys_id.value.as_str());
-                    if let Ok(re) = regex::Regex::new(&pattern) {
-                        if !re.is_match(query_sys_id) {
-                            return false;
-                        }
-                    }
+            if let Some(ref query_sys_id) = self.system_id
+                && let Some(ref db_sys_id) = iso.system_id
+            {
+                let pattern = format!("^{}$", db_sys_id.value.as_str());
+                if let Ok(re) = regex::Regex::new(&pattern)
+                    && !re.is_match(query_sys_id)
+                {
+                    return false;
                 }
             }
 
             // Match volume_size (exact match)
-            if let Some(query_size) = self.volume_size {
-                if let Some(ref db_size) = iso.volume_size {
-                    if let Ok(db_size_val) = db_size.value.as_str().parse::<i64>() {
-                        if query_size != db_size_val {
-                            return false;
-                        }
-                    }
-                }
+            if let Some(query_size) = self.volume_size
+                && let Some(ref db_size) = iso.volume_size
+                && let Ok(db_size_val) = db_size.value.as_str().parse::<i64>()
+                && query_size != db_size_val
+            {
+                return false;
             }
         }
 
@@ -204,50 +202,50 @@ impl TreeQuery {
 
         if let Some(ref treeinfo) = tree.treeinfo {
             // Match family
-            if let Some(ref query_family) = self.treeinfo_family {
-                if let Some(ref db_family) = treeinfo.family {
-                    let pattern = format!("^{}$", db_family.value.as_str());
-                    if let Ok(re) = regex::Regex::new(&pattern) {
-                        if !re.is_match(query_family) {
-                            return false;
-                        }
-                    }
+            if let Some(ref query_family) = self.treeinfo_family
+                && let Some(ref db_family) = treeinfo.family
+            {
+                let pattern = format!("^{}$", db_family.value.as_str());
+                if let Ok(re) = regex::Regex::new(&pattern)
+                    && !re.is_match(query_family)
+                {
+                    return false;
                 }
             }
 
             // Match variant
-            if let Some(ref query_variant) = self.treeinfo_variant {
-                if let Some(ref db_variant) = treeinfo.variant {
-                    let pattern = format!("^{}$", db_variant.value.as_str());
-                    if let Ok(re) = regex::Regex::new(&pattern) {
-                        if !re.is_match(query_variant) {
-                            return false;
-                        }
-                    }
+            if let Some(ref query_variant) = self.treeinfo_variant
+                && let Some(ref db_variant) = treeinfo.variant
+            {
+                let pattern = format!("^{}$", db_variant.value.as_str());
+                if let Ok(re) = regex::Regex::new(&pattern)
+                    && !re.is_match(query_variant)
+                {
+                    return false;
                 }
             }
 
             // Match version
-            if let Some(ref query_version) = self.treeinfo_version {
-                if let Some(ref db_version) = treeinfo.version {
-                    let pattern = format!("^{}$", db_version.value.as_str());
-                    if let Ok(re) = regex::Regex::new(&pattern) {
-                        if !re.is_match(query_version) {
-                            return false;
-                        }
-                    }
+            if let Some(ref query_version) = self.treeinfo_version
+                && let Some(ref db_version) = treeinfo.version
+            {
+                let pattern = format!("^{}$", db_version.value.as_str());
+                if let Ok(re) = regex::Regex::new(&pattern)
+                    && !re.is_match(query_version)
+                {
+                    return false;
                 }
             }
 
             // Match arch
-            if let Some(ref query_arch) = self.treeinfo_arch {
-                if let Some(ref db_arch) = treeinfo.arch {
-                    let pattern = format!("^{}$", db_arch.value.as_str());
-                    if let Ok(re) = regex::Regex::new(&pattern) {
-                        if !re.is_match(query_arch) {
-                            return false;
-                        }
-                    }
+            if let Some(ref query_arch) = self.treeinfo_arch
+                && let Some(ref db_arch) = treeinfo.arch
+            {
+                let pattern = format!("^{}$", db_arch.value.as_str());
+                if let Ok(re) = regex::Regex::new(&pattern)
+                    && !re.is_match(query_arch)
+                {
+                    return false;
                 }
             }
         }

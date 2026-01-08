@@ -196,7 +196,6 @@ impl<const MIN: usize, const MAX: usize, P: RegexPattern> ConstrainedString<MIN,
         static REGEX_REGISTRY: std::sync::OnceLock<
             std::sync::RwLock<std::collections::HashMap<&'static str, regex::Regex>>,
         > = std::sync::OnceLock::new();
-
         if MIN > Self::NO_MIN_CONSTRAINT && s.len() < MIN {
             return Err(Error::TooShort(MIN, s.len()));
         }
@@ -206,11 +205,8 @@ impl<const MIN: usize, const MAX: usize, P: RegexPattern> ConstrainedString<MIN,
         if P::REGEX.is_empty() {
             return Ok(());
         }
-
         let registry =
             REGEX_REGISTRY.get_or_init(|| std::sync::RwLock::new(std::collections::HashMap::new()));
-
-        // Try read-only access first (fast path for cached regexes)
         {
             let map = registry.read().unwrap();
             if let Some(regex) = map.get(P::REGEX) {
@@ -220,17 +216,12 @@ impl<const MIN: usize, const MAX: usize, P: RegexPattern> ConstrainedString<MIN,
                 return Ok(());
             }
         }
-
-        // Compile and cache the regex (slow path, only happens once per pattern)
         let regex = regex::Regex::new(P::REGEX).map_err(Error::RegexError)?;
         let matches = regex.is_match(s);
-
-        // Insert into cache
         {
             let mut map = registry.write().unwrap();
             map.insert(P::REGEX, regex);
         }
-
         if !matches {
             return Err(Error::PatternMismatch(P::REGEX, s.to_string()));
         }
