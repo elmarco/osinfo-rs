@@ -268,9 +268,25 @@ impl Database {
     }
 
     /// Add a device to the database.
+    ///
+    /// If a device with the same ID already exists, the new device's information
+    /// is merged with the existing one. This allows XML files to augment device
+    /// entries from pci.ids/usb.ids with additional metadata like class, subsystem, etc.
+    /// while preserving vendor/product information from the hardware IDs database.
     pub(crate) fn add_device(&mut self, device: Device) {
-        self.devices
-            .insert(device.id.as_str().to_string(), Arc::new(device));
+        use std::collections::hash_map::Entry;
+
+        match self.devices.entry(device.id.as_str().to_string()) {
+            Entry::Occupied(mut entry) => {
+                // Merge the new device info with the existing one
+                let existing = entry.get();
+                let merged = merge_devices(existing, &device);
+                entry.insert(Arc::new(merged));
+            }
+            Entry::Vacant(entry) => {
+                entry.insert(Arc::new(device));
+            }
+        }
     }
 
     /// Add an install script to the database.
@@ -308,5 +324,46 @@ impl Database {
             datamap_count: self.datamaps.len(),
             deployment_count: self.deployments.len(),
         }
+    }
+}
+
+/// Merge two device entries, preferring non-empty values.
+///
+/// This function combines device information from two sources:
+/// - `existing`: typically from pci.ids/usb.ids with vendor/product info
+/// - `new`: typically from XML files with class, subsystem, and other metadata
+///
+/// For each field, the non-empty/Some value is preferred, with `new` taking
+/// precedence when both have values.
+fn merge_devices(existing: &Device, new: &Device) -> Device {
+    Device {
+        id: existing.id.clone(),
+        // Prefer existing names if new has none, otherwise use new (XML names are often localized)
+        names: if new.names.is_empty() {
+            existing.names.clone()
+        } else {
+            new.names.clone()
+        },
+        // Use new bus_type if present, otherwise keep existing
+        bus_type: new.bus_type.clone().or_else(|| existing.bus_type.clone()),
+        // Use new class if present, otherwise keep existing
+        class: new.class.clone().or_else(|| existing.class.clone()),
+        // Prefer existing vendors (from pci.ids) if new has none
+        vendors: if new.vendors.is_empty() {
+            existing.vendors.clone()
+        } else if existing.vendors.is_empty() {
+            new.vendors.clone()
+        } else {
+            // Keep existing vendor info from pci.ids
+            existing.vendors.clone()
+        },
+        // Prefer existing vendor_id (from pci.ids)
+        vendor_id: existing.vendor_id.clone().or_else(|| new.vendor_id.clone()),
+        // Prefer existing product (from pci.ids)
+        product: existing.product.clone().or_else(|| new.product.clone()),
+        // Prefer existing product_id (from pci.ids)
+        product_id: existing.product_id.clone().or_else(|| new.product_id.clone()),
+        // Use new subsystem if present, otherwise keep existing
+        subsystem: new.subsystem.clone().or_else(|| existing.subsystem.clone()),
     }
 }

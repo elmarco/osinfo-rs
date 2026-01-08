@@ -238,16 +238,14 @@ impl Loader {
         // Phase 2: Filter out existing devices
         let new_entries: Vec<_> = device_entries
             .into_iter()
-            .filter(|(entity_id, _, _)| !self.db.has_device(entity_id))
+            .filter(|entry| !self.db.has_device(&entry.entity_id))
             .collect();
         debug!(new_entries = new_entries.len(), "New PCI devices to add");
 
         // Phase 3: Create Device objects in parallel
         let devices: Vec<_> = new_entries
             .par_iter()
-            .filter_map(|(entity_id, device_name, vendor_name)| {
-                create_device(entity_id, device_name, vendor_name).ok()
-            })
+            .filter_map(|entry| create_hw_device(entry, HwBusType::Pci).ok())
             .collect();
 
         // Phase 4: Add to database (sequential)
@@ -274,16 +272,14 @@ impl Loader {
         // Phase 2: Filter out existing devices
         let new_entries: Vec<_> = device_entries
             .into_iter()
-            .filter(|(entity_id, _, _)| !self.db.has_device(entity_id))
+            .filter(|entry| !self.db.has_device(&entry.entity_id))
             .collect();
         debug!(new_entries = new_entries.len(), "New USB devices to add");
 
         // Phase 3: Create Device objects in parallel
         let devices: Vec<_> = new_entries
             .par_iter()
-            .filter_map(|(entity_id, device_name, vendor_name)| {
-                create_device(entity_id, device_name, vendor_name).ok()
-            })
+            .filter_map(|entry| create_hw_device(entry, HwBusType::Usb).ok())
             .collect();
 
         // Phase 4: Add to database (sequential)
@@ -318,9 +314,18 @@ impl Default for Loader {
     }
 }
 
-/// Parse PCI IDs file content and return (entity_id, device_name, vendor_name) tuples.
+/// Parsed hardware device entry with all IDs.
+struct HwDeviceEntry {
+    entity_id: String,
+    device_name: String,
+    vendor_name: String,
+    vendor_id: String,
+    product_id: String,
+}
+
+/// Parse PCI IDs file content and return device entries.
 /// This is a fast parsing pass that doesn't create Device objects.
-fn parse_hwdata_pci(content: &str) -> Vec<(String, String, String)> {
+fn parse_hwdata_pci(content: &str) -> Vec<HwDeviceEntry> {
     let mut entries = Vec::new();
     let mut current_vendor: Option<(String, String)> = None;
 
@@ -352,7 +357,13 @@ fn parse_hwdata_pci(content: &str) -> Vec<(String, String, String)> {
                     let device_id = device_id.trim();
                     if device_id.len() == 4 && device_id.chars().all(|c| c.is_ascii_hexdigit()) {
                         let entity_id = format!("http://pcisig.com/pci/{}/{}", vendor_id, device_id);
-                        entries.push((entity_id, device_name.trim().to_string(), vendor_name.clone()));
+                        entries.push(HwDeviceEntry {
+                            entity_id,
+                            device_name: device_name.trim().to_string(),
+                            vendor_name: vendor_name.clone(),
+                            vendor_id: vendor_id.clone(),
+                            product_id: device_id.to_string(),
+                        });
                     }
                 }
             }
@@ -363,9 +374,9 @@ fn parse_hwdata_pci(content: &str) -> Vec<(String, String, String)> {
     entries
 }
 
-/// Parse USB IDs file content and return (entity_id, device_name, vendor_name) tuples.
+/// Parse USB IDs file content and return device entries.
 /// This is a fast parsing pass that doesn't create Device objects.
-fn parse_hwdata_usb(content: &str) -> Vec<(String, String, String)> {
+fn parse_hwdata_usb(content: &str) -> Vec<HwDeviceEntry> {
     let mut entries = Vec::new();
     let mut current_vendor: Option<(String, String)> = None;
 
@@ -408,7 +419,13 @@ fn parse_hwdata_usb(content: &str) -> Vec<(String, String, String)> {
                     let device_id = device_id.trim();
                     if device_id.len() == 4 && device_id.chars().all(|c| c.is_ascii_hexdigit()) {
                         let entity_id = format!("http://usb.org/usb/{}/{}", vendor_id, device_id);
-                        entries.push((entity_id, device_name.trim().to_string(), vendor_name.clone()));
+                        entries.push(HwDeviceEntry {
+                            entity_id,
+                            device_name: device_name.trim().to_string(),
+                            vendor_name: vendor_name.clone(),
+                            vendor_id: vendor_id.clone(),
+                            product_id: device_id.to_string(),
+                        });
                     }
                 }
             }
@@ -441,24 +458,57 @@ fn parse_xml_file(path: &Path) -> Result<Vec<Entry>> {
     Ok(libosinfo.entries)
 }
 
+/// Bus type for device creation.
+enum HwBusType {
+    Pci,
+    Usb,
+}
+
 /// Create a Device entity from hwdata information.
-fn create_device(
-    id: &str,
-    name: &str,
-    vendor: &str,
+fn create_hw_device(
+    entry: &HwDeviceEntry,
+    bus_type: HwBusType,
 ) -> std::result::Result<osinfo_xml::device::Device, osinfo_xml::Error> {
+    use osinfo_xml::device::bus_type::bus_type_choice::BusTypeChoice;
+    use osinfo_xml::device::bus_type::BusType;
     use osinfo_xml::device::name::Name;
+    use osinfo_xml::device::product::Product;
+    use osinfo_xml::device::product_id::product_id_choice::ProductIdChoice;
+    use osinfo_xml::device::product_id::ProductId;
     use osinfo_xml::device::vendor::Vendor;
+    use osinfo_xml::device::vendor_id::VendorId;
     use osinfo_xml::device::Device;
     use osinfo_xml::ToXml;
 
-    let name_elem = Name::builder().value(name.trim())?.build()?;
-    let vendor_elem = Vendor::builder().value(vendor)?.build()?;
+    let name_elem = Name::builder().value(entry.device_name.trim())?.build()?;
+    let vendor_elem = Vendor::builder().value(entry.vendor_name.as_str())?.build()?;
+
+    // Create vendor_id element
+    let vendor_id_elem = VendorId::builder().value(entry.vendor_id.as_str())?.build()?;
+
+    // Create product element (same as device name from pci.ids/usb.ids)
+    let product_elem = Product::builder().value(entry.device_name.trim())?.build()?;
+
+    // Create product_id element
+    let product_id_elem = ProductId::builder()
+        .product_id_choice(ProductIdChoice::Value(entry.product_id.clone()))?
+        .build()?;
+
+    // Create bus_type element
+    let bus_type_choice = match bus_type {
+        HwBusType::Pci => BusTypeChoice::Pci,
+        HwBusType::Usb => BusTypeChoice::Usb,
+    };
+    let bus_type_elem = BusType::builder().bus_type_choice(bus_type_choice)?.build()?;
 
     Device::builder()
-        .id(id)?
+        .id(entry.entity_id.as_str())?
         .name(name_elem)?
         .vendor(vendor_elem)?
+        .vendor_id(Some(vendor_id_elem))?
+        .product(Some(product_elem))?
+        .product_id(Some(product_id_elem))?
+        .bus_type(Some(bus_type_elem))?
         .build()
 }
 
