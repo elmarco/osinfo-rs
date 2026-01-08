@@ -1,6 +1,7 @@
 //! Query OS media subcommand implementation.
 
 use std::collections::HashMap;
+use std::io::IsTerminal;
 
 use clap::Args;
 use osinfo::{load_default, MediaMatch, MediaQuery};
@@ -10,6 +11,18 @@ use tabled::settings::{Style, Width};
 use tracing::{debug, info, instrument};
 
 use crate::output::{get_terminal_size, output_with_pager, OutputFormat};
+
+/// Format a URL as a clickable hyperlink using OSC 8 escape sequences.
+/// Only applies the escape sequence if stdout is a terminal.
+fn format_url(url: &str) -> String {
+    if std::io::stdout().is_terminal() {
+        // OSC 8 hyperlink: \x1b]8;;URL\x1b\\TEXT\x1b]8;;\x1b\\
+        // This makes the URL clickable even when truncated
+        format!("\x1b]8;;{}\x1b\\{}\x1b]8;;\x1b\\", url, url)
+    } else {
+        url.to_string()
+    }
+}
 
 #[derive(Args)]
 pub struct QueryOsMediaArgs {
@@ -57,12 +70,7 @@ fn get_media_match_property(m: &MediaMatch, prop: &str) -> Option<String> {
 
         // Media properties
         "arch" => Some(m.media.arch.to_string()),
-        "url" => m.media.url.as_ref().map(|u| {
-            let url = u.value.to_string();
-            // OSC 8 hyperlink: \x1b]8;;URL\x1b\\TEXT\x1b]8;;\x1b\\
-            // This makes the URL clickable even when truncated
-            format!("\x1b]8;;{}\x1b\\{}\x1b]8;;\x1b\\", url, url)
-        }),
+        "url" => m.media.url.as_ref().map(|u| format_url(u.value.as_str())),
         "live" => m.media.live.as_ref().map(|l| l.to_string()),
         "installer" => m.media.installer_attr.as_ref().map(|i| i.to_string()),
         "installer-script" => m.media.installer_script.as_ref().map(|i| i.to_string()),
