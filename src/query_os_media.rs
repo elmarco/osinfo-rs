@@ -5,7 +5,8 @@ use std::collections::HashMap;
 use clap::Args;
 use osinfo::{load_default, MediaMatch, MediaQuery};
 use tabled::builder::Builder;
-use tabled::settings::Style;
+use tabled::settings::peaker::Priority;
+use tabled::settings::{Style, Width};
 use tracing::{debug, info, instrument};
 
 use crate::output::OutputFormat;
@@ -226,7 +227,14 @@ fn output_media_results(
                 builder.push_record(row);
             }
 
-            let table = builder.build().with(Style::sharp()).to_string();
+            let width = terminal_size::terminal_size()
+                .map(|(w, _)| w.0 as usize)
+                .unwrap_or(80);
+            let table = builder
+                .build()
+                .with(Style::sharp())
+                .with(Width::truncate(width).priority(Priority::max(true)).suffix("…"))
+                .to_string();
             println!("{}", table);
         }
         OutputFormat::Json => {

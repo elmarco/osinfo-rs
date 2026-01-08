@@ -5,13 +5,21 @@ use std::sync::Arc;
 
 use clap::ValueEnum;
 use tabled::builder::Builder;
-use tabled::settings::Style;
+use tabled::settings::peaker::Priority;
+use tabled::settings::{Style, Width};
 
 #[derive(Clone, ValueEnum)]
 pub enum OutputFormat {
     Table,
     Json,
     Csv,
+}
+
+/// Get terminal width, defaulting to 80 if unavailable.
+fn get_terminal_width() -> usize {
+    terminal_size::terminal_size()
+        .map(|(w, _)| w.0 as usize)
+        .unwrap_or(80)
 }
 
 pub fn output_results<T, F>(
@@ -48,7 +56,6 @@ where
         OutputFormat::Csv => {
             println!("{}", fields.join(","));
             for entity in results {
-                dbg!(&entity);
                 let row: Vec<String> = fields
                     .iter()
                     .map(|f| {
@@ -86,6 +93,11 @@ where
         builder.push_record(row);
     }
 
-    let table = builder.build().with(Style::sharp()).to_string();
+    let width = get_terminal_width();
+    let table = builder
+        .build()
+        .with(Style::sharp())
+        .with(Width::truncate(width).priority(Priority::max(true)).suffix("…"))
+        .to_string();
     println!("{}", table);
 }
