@@ -197,40 +197,47 @@ impl<
         })
     }
     fn validate(s: &str) -> Result<()> {
-        fn get_compiled_regex(pattern: &'static str) -> Result<regex::Regex> {
-            /// Registry for compiled regex patterns
-            static REGEX_REGISTRY: std::sync::OnceLock<
-                std::sync::Mutex<std::collections::HashMap<&'static str, regex::Regex>>,
-            > = std::sync::OnceLock::new();
-            if pattern.is_empty() {
-                return Ok(regex::Regex::new(".*").unwrap());
-            }
-            let registry = REGEX_REGISTRY
-                .get_or_init(|| std::sync::Mutex::new(std::collections::HashMap::new()));
-            let mut map = registry.lock().unwrap();
-            if let Some(regex) = map.get(pattern) {
-                return Ok(regex.clone());
-            }
-            match regex::Regex::new(pattern) {
-                Ok(regex) => {
-                    let result = regex.clone();
-                    map.insert(pattern, regex);
-                    Ok(result)
-                }
-                Err(e) => Err(Error::RegexError(e)),
-            }
-        }
+        /// Registry for compiled regex patterns - avoids recompilation
+        static REGEX_REGISTRY: std::sync::OnceLock<
+            std::sync::RwLock<std::collections::HashMap<&'static str, regex::Regex>>,
+        > = std::sync::OnceLock::new();
+
         if MIN > Self::NO_MIN_CONSTRAINT && s.len() < MIN {
             return Err(Error::TooShort(MIN, s.len()));
         }
         if MAX < Self::NO_MAX_CONSTRAINT && s.len() > MAX {
             return Err(Error::TooLong(MAX, s.len()));
         }
-        if !P::REGEX.is_empty() {
-            let regex = get_compiled_regex(P::REGEX)?;
-            if !regex.is_match(s) {
-                return Err(Error::PatternMismatch(P::REGEX, s.to_string()));
+        if P::REGEX.is_empty() {
+            return Ok(());
+        }
+
+        let registry = REGEX_REGISTRY
+            .get_or_init(|| std::sync::RwLock::new(std::collections::HashMap::new()));
+
+        // Try read-only access first (fast path for cached regexes)
+        {
+            let map = registry.read().unwrap();
+            if let Some(regex) = map.get(P::REGEX) {
+                if !regex.is_match(s) {
+                    return Err(Error::PatternMismatch(P::REGEX, s.to_string()));
+                }
+                return Ok(());
             }
+        }
+
+        // Compile and cache the regex (slow path, only happens once per pattern)
+        let regex = regex::Regex::new(P::REGEX).map_err(Error::RegexError)?;
+        let matches = regex.is_match(s);
+
+        // Insert into cache
+        {
+            let mut map = registry.write().unwrap();
+            map.insert(P::REGEX, regex);
+        }
+
+        if !matches {
+            return Err(Error::PatternMismatch(P::REGEX, s.to_string()));
         }
         Ok(())
     }
