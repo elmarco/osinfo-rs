@@ -22,6 +22,7 @@ pub fn output_results<T, F>(
 ) -> anyhow::Result<()>
 where
     F: Fn(&T, &str) -> Option<String>,
+    T: std::fmt::Debug,
 {
     if results.is_empty() {
         println!("No matches found");
@@ -47,6 +48,7 @@ where
         OutputFormat::Csv => {
             println!("{}", fields.join(","));
             for entity in results {
+                dbg!(&entity);
                 let row: Vec<String> = fields
                     .iter()
                     .map(|f| {
