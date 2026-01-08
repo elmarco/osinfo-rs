@@ -1,7 +1,7 @@
 //! Output formatting for CLI results.
 
 use std::collections::HashMap;
-use std::io::Write;
+use std::io::{IsTerminal, Write};
 use std::process::{Command, Stdio};
 use std::sync::Arc;
 
@@ -24,8 +24,14 @@ pub fn get_terminal_size() -> (usize, usize) {
         .unwrap_or((80, 24))
 }
 
-/// Output text, using a pager if it exceeds terminal height.
+/// Output text, using a pager if stdout is a terminal and output exceeds terminal height.
 pub fn output_with_pager(text: &str) {
+    // Only use pager when outputting to a terminal
+    if !std::io::stdout().is_terminal() {
+        print!("{}", text);
+        return;
+    }
+
     let (_, height) = get_terminal_size();
     let line_count = text.lines().count();
 
