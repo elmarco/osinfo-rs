@@ -174,7 +174,10 @@ fn query_media(conditions: &[(String, String)]) -> anyhow::Result<Vec<MediaMatch
         });
     }
 
-    info!(matches = results.len(), "Media query complete");
+    // Filter out media without URLs (can't download without a URL)
+    results.retain(|m| m.media.url.is_some());
+
+    info!(matches = results.len(), "Media query complete (with URLs)");
     Ok(results)
 }
 
@@ -197,6 +200,7 @@ fn select_media(results: &[MediaMatch]) -> anyhow::Result<usize> {
         .with_prompt("Multiple matches found. Select one:")
         .items(&items)
         .default(0)
+        .max_length(20)
         .interact()
         .context("Failed to get user selection")?;
 
