@@ -2,6 +2,7 @@
 
 mod output;
 mod query;
+mod query_os_media;
 
 use clap::{Parser, Subcommand};
 use tracing::info;
@@ -19,6 +20,8 @@ struct Cli {
 enum Commands {
     /// Query the osinfo database
     Query(query::QueryArgs),
+    /// Query OS media information (ISOs)
+    QueryOsMedia(query_os_media::QueryOsMediaArgs),
 }
 
 fn main() -> anyhow::Result<()> {
@@ -33,5 +36,6 @@ fn main() -> anyhow::Result<()> {
 
     match cli.command {
         Commands::Query(args) => query::run(args),
+        Commands::QueryOsMedia(args) => query_os_media::run(args),
     }
 }
