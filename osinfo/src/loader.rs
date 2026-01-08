@@ -601,16 +601,49 @@ impl Loader {
     // ========================================================================
 
     /// Phase 2: Load external data (pci.ids, usb.ids), filtering blackouts.
+    ///
+    /// Parses PCI and USB files in parallel for better performance.
     fn load_external_data(&mut self, blackouts: &HashSet<String>) -> Result<()> {
-        info!("Loading PCI IDs...");
-        self.load_pci_ids_filtered(blackouts)?;
-        info!("Loading USB IDs...");
-        self.load_usb_ids_filtered(blackouts)?;
+        // Find the PCI and USB files
+        let pci_path = self.find_pci_ids_path();
+        let usb_path = self.find_usb_ids_path();
+
+        // Parse both files in parallel
+        let (pci_devices, usb_devices) = rayon::join(
+            || {
+                pci_path.and_then(|path| {
+                    info!(path = %path.display(), "Found PCI IDs file");
+                    parse_hwdata_file(&path, HwBusType::Pci, blackouts)
+                })
+            },
+            || {
+                usb_path.and_then(|path| {
+                    info!(path = %path.display(), "Found USB IDs file");
+                    parse_hwdata_file(&path, HwBusType::Usb, blackouts)
+                })
+            },
+        );
+
+        // Add devices to database (sequential to avoid contention)
+        if let Some(devices) = pci_devices {
+            debug!(count = devices.len(), "Adding PCI devices");
+            for device in devices {
+                self.db.add_device(device);
+            }
+        }
+
+        if let Some(devices) = usb_devices {
+            debug!(count = devices.len(), "Adding USB devices");
+            for device in devices {
+                self.db.add_device(device);
+            }
+        }
+
         Ok(())
     }
 
-    /// Load PCI IDs, skipping entries that are blacked out.
-    fn load_pci_ids_filtered(&mut self, blackouts: &HashSet<String>) -> Result<()> {
+    /// Find the PCI IDs file path.
+    fn find_pci_ids_path(&self) -> Option<PathBuf> {
         let paths = self
             .config
             .pci_ids_path
@@ -624,41 +657,11 @@ impl Loader {
                 ]
             });
 
-        for path in paths {
-            if path.exists() {
-                info!(path = %path.display(), "Found PCI IDs file");
-                let content = fs::read_to_string(&path)?;
-                let device_entries = parse_hwdata_pci(&content);
-
-                let new_entries: Vec<_> = device_entries
-                    .into_iter()
-                    .filter(|entry| {
-                        !blackouts.contains(&entry.entity_id)
-                            && !self.db.has_device(&entry.entity_id)
-                    })
-                    .collect();
-
-                debug!(entries = new_entries.len(), "New PCI devices to add");
-
-                let devices: Vec<_> = new_entries
-                    .par_iter()
-                    .filter_map(|entry| create_hw_device(entry, HwBusType::Pci).ok())
-                    .collect();
-
-                for device in devices {
-                    self.db.add_device(device);
-                }
-
-                return Ok(());
-            }
-        }
-
-        debug!("No PCI IDs file found");
-        Ok(())
+        paths.into_iter().find(|p| p.exists())
     }
 
-    /// Load USB IDs, skipping entries that are blacked out.
-    fn load_usb_ids_filtered(&mut self, blackouts: &HashSet<String>) -> Result<()> {
+    /// Find the USB IDs file path.
+    fn find_usb_ids_path(&self) -> Option<PathBuf> {
         let paths = self
             .config
             .usb_ids_path
@@ -672,37 +675,7 @@ impl Loader {
                 ]
             });
 
-        for path in paths {
-            if path.exists() {
-                info!(path = %path.display(), "Found USB IDs file");
-                let content = fs::read_to_string(&path)?;
-                let device_entries = parse_hwdata_usb(&content);
-
-                let new_entries: Vec<_> = device_entries
-                    .into_iter()
-                    .filter(|entry| {
-                        !blackouts.contains(&entry.entity_id)
-                            && !self.db.has_device(&entry.entity_id)
-                    })
-                    .collect();
-
-                debug!(entries = new_entries.len(), "New USB devices to add");
-
-                let devices: Vec<_> = new_entries
-                    .par_iter()
-                    .filter_map(|entry| create_hw_device(entry, HwBusType::Usb).ok())
-                    .collect();
-
-                for device in devices {
-                    self.db.add_device(device);
-                }
-
-                return Ok(());
-            }
-        }
-
-        debug!("No USB IDs file found");
-        Ok(())
+        paths.into_iter().find(|p| p.exists())
     }
 
     // ========================================================================
@@ -710,27 +683,67 @@ impl Loader {
     // ========================================================================
 
     /// Phase 3: Load native XML files in proper order.
+    ///
+    /// This uses parallel parsing for performance while maintaining correct
+    /// ordering for augmentation (base files before extensions).
     fn load_native_files(&mut self, gathered: &GatheredDatabase) -> Result<()> {
-        let mut loaded_count = 0;
+        // Collect all files to parse with their metadata
+        let mut files_to_parse: Vec<(&EntityPath, &GatheredFile, bool)> = Vec::new();
         let mut skipped_count = 0;
 
-        // Process each entity
         for (entity_path, entity_files) in &gathered.entities {
-            // Skip blacked-out entities
             if entity_files.is_blacked_out {
                 skipped_count += 1;
                 continue;
             }
 
-            // Load base file first
+            // Base file (not augmenting)
             if let Some(base_file) = &entity_files.base_file {
-                self.load_entity_file(entity_path, base_file, false)?;
-                loaded_count += 1;
+                files_to_parse.push((entity_path, base_file, false));
             }
 
-            // Load extension files in alphabetical order
+            // Extension files (augmenting)
             for ext_file in &entity_files.extension_files {
-                self.load_entity_file(entity_path, ext_file, true)?;
+                files_to_parse.push((entity_path, ext_file, true));
+            }
+        }
+
+        let file_count = files_to_parse.len();
+        debug!(files = file_count, "Parsing XML files in parallel");
+
+        // Parse all files in parallel
+        let parsed_results: Vec<_> = files_to_parse
+            .par_iter()
+            .filter_map(|(entity_path, file, is_augmenting)| {
+                match parse_entity_file(&file.path) {
+                    Some(entries) => Some(((*entity_path).clone(), entries, *is_augmenting)),
+                    None => None,
+                }
+            })
+            .collect();
+
+        debug!(parsed = parsed_results.len(), "Finished parallel parsing");
+
+        // Insert into database sequentially (to maintain augmentation order)
+        // Group by entity path to ensure base files are processed before extensions
+        let mut by_entity: HashMap<EntityPath, Vec<(Vec<Entry>, bool)>> = HashMap::new();
+        for (entity_path, entries, is_augmenting) in parsed_results {
+            by_entity
+                .entry(entity_path)
+                .or_default()
+                .push((entries, is_augmenting));
+        }
+
+        let mut loaded_count = 0;
+        for (entity_path, mut entries_list) in by_entity {
+            // Sort so non-augmenting (base) comes before augmenting (extensions)
+            entries_list.sort_by_key(|(_, is_aug)| *is_aug);
+
+            for (entries, is_augmenting) in entries_list {
+                for entry in entries {
+                    self.process_entry(&entity_path, entry, is_augmenting)?;
+                }
+                loaded_count += 1;
             }
         }
 
@@ -739,58 +752,6 @@ impl Loader {
             skipped = skipped_count,
             "Finished loading native files"
         );
-
-        Ok(())
-    }
-
-    /// Load a single entity file.
-    fn load_entity_file(
-        &mut self,
-        entity_path: &EntityPath,
-        file: &GatheredFile,
-        is_augmenting: bool,
-    ) -> Result<()> {
-        let content = match fs::read_to_string(&file.path) {
-            Ok(content) => content,
-            Err(e) => {
-                warn!(path = %file.path.display(), error = %e, "Failed to read file");
-                return Ok(());
-            }
-        };
-
-        // Skip empty files
-        if content.trim().is_empty() {
-            return Ok(());
-        }
-
-        let doc = match roxmltree::Document::parse(&content) {
-            Ok(doc) => doc,
-            Err(e) => {
-                if self.config.warn_on_invalid {
-                    warn!(path = %file.path.display(), error = %e, "Failed to parse XML");
-                }
-                return Ok(());
-            }
-        };
-
-        let root = doc.root_element();
-        if root.tag_name().name() != "libosinfo" {
-            return Ok(()); // Not an osinfo file
-        }
-
-        let libosinfo = match Libosinfo::from_xml(&root) {
-            Ok(l) => l,
-            Err(e) => {
-                if self.config.warn_on_invalid {
-                    warn!(path = %file.path.display(), error = %e, "Failed to parse libosinfo");
-                }
-                return Ok(());
-            }
-        };
-
-        for entry in libosinfo.entries {
-            self.process_entry(entity_path, entry, is_augmenting)?;
-        }
 
         Ok(())
     }
@@ -1185,10 +1146,66 @@ fn parse_xml_file(path: &Path) -> Result<Vec<Entry>> {
     Ok(libosinfo.entries)
 }
 
+/// Parse an entity file and return entries, or None on error.
+/// This is a standalone function for parallel processing with filter_map.
+fn parse_entity_file(path: &Path) -> Option<Vec<Entry>> {
+    let content = fs::read_to_string(path).ok()?;
+
+    // Skip empty files
+    if content.trim().is_empty() {
+        return None;
+    }
+
+    let doc = roxmltree::Document::parse(&content).ok()?;
+    let root = doc.root_element();
+
+    if root.tag_name().name() != "libosinfo" {
+        return None;
+    }
+
+    let libosinfo = Libosinfo::from_xml(&root).ok()?;
+    if libosinfo.entries.is_empty() {
+        return None;
+    }
+
+    Some(libosinfo.entries)
+}
+
 /// Bus type for device creation.
+#[derive(Clone, Copy)]
 enum HwBusType {
     Pci,
     Usb,
+}
+
+/// Parse a hwdata file (pci.ids or usb.ids) and return Device entities.
+///
+/// This is a standalone function for parallel processing. It:
+/// 1. Reads the file content
+/// 2. Parses device entries
+/// 3. Filters out blacklisted entries
+/// 4. Creates Device objects in parallel
+fn parse_hwdata_file(
+    path: &Path,
+    bus_type: HwBusType,
+    blackouts: &HashSet<String>,
+) -> Option<Vec<osinfo_xml::device::Device>> {
+    let content = fs::read_to_string(path).ok()?;
+
+    // Parse device entries based on bus type
+    let device_entries = match bus_type {
+        HwBusType::Pci => parse_hwdata_pci(&content),
+        HwBusType::Usb => parse_hwdata_usb(&content),
+    };
+
+    // Filter out blacklisted entries and create devices in parallel
+    let devices: Vec<_> = device_entries
+        .into_par_iter()
+        .filter(|entry| !blackouts.contains(&entry.entity_id))
+        .filter_map(|entry| create_hw_device(&entry, bus_type).ok())
+        .collect();
+
+    Some(devices)
 }
 
 /// Create a Device entity from hwdata information.
