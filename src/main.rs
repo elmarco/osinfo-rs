@@ -1,5 +1,6 @@
 //! osinfo-rs CLI tool for querying the osinfo database.
 
+mod download_os_media;
 mod output;
 mod query;
 mod query_os_media;
@@ -24,6 +25,8 @@ enum Commands {
     Query(query::QueryArgs),
     /// Query OS media information (ISOs)
     QueryOsMedia(query_os_media::QueryOsMediaArgs),
+    /// Download OS media (ISOs)
+    DownloadOsMedia(download_os_media::DownloadOsMediaArgs),
 }
 
 fn main() -> anyhow::Result<()> {
@@ -46,6 +49,7 @@ fn main() -> anyhow::Result<()> {
     let result = match cli.command {
         Commands::Query(args) => query::run(args),
         Commands::QueryOsMedia(args) => query_os_media::run(args),
+        Commands::DownloadOsMedia(args) => download_os_media::run(args),
     };
 
     // Flush stdout and ignore broken pipe errors
