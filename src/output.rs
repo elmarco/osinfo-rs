@@ -1,6 +1,8 @@
 //! Output formatting for CLI results.
 
 use std::collections::HashMap;
+use std::io::Write;
+use std::process::{Command, Stdio};
 use std::sync::Arc;
 
 use clap::ValueEnum;
@@ -15,11 +17,50 @@ pub enum OutputFormat {
     Csv,
 }
 
-/// Get terminal width, defaulting to 80 if unavailable.
-fn get_terminal_width() -> usize {
+/// Get terminal size (width, height), defaulting to (80, 24) if unavailable.
+pub fn get_terminal_size() -> (usize, usize) {
     terminal_size::terminal_size()
-        .map(|(w, _)| w.0 as usize)
-        .unwrap_or(80)
+        .map(|(w, h)| (w.0 as usize, h.0 as usize))
+        .unwrap_or((80, 24))
+}
+
+/// Output text, using a pager if it exceeds terminal height.
+pub fn output_with_pager(text: &str) {
+    let (_, height) = get_terminal_size();
+    let line_count = text.lines().count();
+
+    // Use pager if output exceeds terminal height (leave room for prompt)
+    if line_count > height.saturating_sub(2) {
+        if let Err(_) = try_pager(text) {
+            // Fallback to direct output if pager fails
+            print!("{}", text);
+        }
+    } else {
+        print!("{}", text);
+    }
+}
+
+/// Try to run the output through a pager.
+fn try_pager(text: &str) -> std::io::Result<()> {
+    let pager = std::env::var("PAGER").unwrap_or_else(|_| "less".to_string());
+
+    // Handle "less" specifically with useful flags
+    let mut cmd = if pager == "less" {
+        let mut c = Command::new("less");
+        c.args(["-R", "-S", "-F", "-X"]); // Raw colors, chop long lines, quit if one screen, no init
+        c
+    } else {
+        Command::new(&pager)
+    };
+
+    let mut child = cmd.stdin(Stdio::piped()).spawn()?;
+
+    if let Some(mut stdin) = child.stdin.take() {
+        stdin.write_all(text.as_bytes())?;
+    }
+
+    child.wait()?;
+    Ok(())
 }
 
 pub fn output_results<T, F>(
@@ -39,7 +80,8 @@ where
 
     match format {
         OutputFormat::Table => {
-            print_table(results, fields, &get_prop);
+            let table = build_table(results, fields, &get_prop);
+            output_with_pager(&table);
         }
         OutputFormat::Json => {
             let data: Vec<HashMap<&str, String>> = results
@@ -51,10 +93,12 @@ where
                         .collect()
                 })
                 .collect();
-            println!("{}", serde_json::to_string_pretty(&data)?);
+            let json = serde_json::to_string_pretty(&data)?;
+            output_with_pager(&json);
         }
         OutputFormat::Csv => {
-            println!("{}", fields.join(","));
+            let mut output = fields.join(",");
+            output.push('\n');
             for entity in results {
                 let row: Vec<String> = fields
                     .iter()
@@ -67,15 +111,17 @@ where
                         }
                     })
                     .collect();
-                println!("{}", row.join(","));
+                output.push_str(&row.join(","));
+                output.push('\n');
             }
+            output_with_pager(&output);
         }
     }
 
     Ok(())
 }
 
-fn print_table<T, F>(results: &[Arc<T>], fields: &[&str], get_prop: &F)
+fn build_table<T, F>(results: &[Arc<T>], fields: &[&str], get_prop: &F) -> String
 where
     F: Fn(&T, &str) -> Option<String>,
 {
@@ -93,11 +139,10 @@ where
         builder.push_record(row);
     }
 
-    let width = get_terminal_width();
-    let table = builder
+    let (width, _) = get_terminal_size();
+    builder
         .build()
         .with(Style::sharp())
         .with(Width::truncate(width).priority(Priority::max(true)).suffix("…"))
-        .to_string();
-    println!("{}", table);
+        .to_string()
 }

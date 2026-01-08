@@ -9,7 +9,7 @@ use tabled::settings::peaker::Priority;
 use tabled::settings::{Style, Width};
 use tracing::{debug, info, instrument};
 
-use crate::output::OutputFormat;
+use crate::output::{get_terminal_size, output_with_pager, OutputFormat};
 
 #[derive(Args)]
 pub struct QueryOsMediaArgs {
@@ -227,15 +227,13 @@ fn output_media_results(
                 builder.push_record(row);
             }
 
-            let width = terminal_size::terminal_size()
-                .map(|(w, _)| w.0 as usize)
-                .unwrap_or(80);
+            let (width, _) = get_terminal_size();
             let table = builder
                 .build()
                 .with(Style::sharp())
                 .with(Width::truncate(width).priority(Priority::max(true)).suffix("…"))
                 .to_string();
-            println!("{}", table);
+            output_with_pager(&table);
         }
         OutputFormat::Json => {
             let data: Vec<HashMap<&str, String>> = results
@@ -247,10 +245,12 @@ fn output_media_results(
                         .collect()
                 })
                 .collect();
-            println!("{}", serde_json::to_string_pretty(&data)?);
+            let json = serde_json::to_string_pretty(&data)?;
+            output_with_pager(&json);
         }
         OutputFormat::Csv => {
-            println!("{}", fields.join(","));
+            let mut output = fields.join(",");
+            output.push('\n');
             for m in results {
                 let row: Vec<String> = fields
                     .iter()
@@ -263,8 +263,10 @@ fn output_media_results(
                         }
                     })
                     .collect();
-                println!("{}", row.join(","));
+                output.push_str(&row.join(","));
+                output.push('\n');
             }
+            output_with_pager(&output);
         }
     }
 
