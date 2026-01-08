@@ -1245,15 +1245,19 @@ fn create_hw_device(
     };
     let bus_type_elem = BusType::builder().bus_type_choice(bus_type_choice)?.build()?;
 
-    Device::builder()
+    let mut device = Device::builder()
         .id(entry.entity_id.as_str())?
+        // the schema should probably allow no-name, `osinfo-query device` doesn't have
         .name(name_elem)?
         .vendor(vendor_elem)?
         .vendor_id(Some(vendor_id_elem))?
         .product(Some(product_elem))?
         .product_id(Some(product_id_elem))?
         .bus_type(Some(bus_type_elem))?
-        .build()
+        .build()?;
+
+    device.names = vec![];
+    Ok(device)
 }
 
 /// Load database from all default locations.
