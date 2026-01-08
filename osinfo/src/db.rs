@@ -3,10 +3,12 @@
 use std::collections::HashMap;
 use std::sync::Arc;
 
+use osinfo_xml::bool::Bool;
 use osinfo_xml::datamap::Datamap;
 use osinfo_xml::deployment::Deployment;
 use osinfo_xml::device::Device;
 use osinfo_xml::install_script::InstallScript;
+use osinfo_xml::media::Media;
 use osinfo_xml::os::Os;
 use osinfo_xml::platform::Platform;
 
@@ -257,7 +259,14 @@ impl Database {
     // === Mutators (used by Loader) ===
 
     /// Add an OS to the database.
-    pub(crate) fn add_os(&mut self, os: Os) {
+    ///
+    /// Normalizes media entries by applying default values for boolean properties
+    /// to match C libosinfo behavior.
+    pub(crate) fn add_os(&mut self, mut os: Os) {
+        // Normalize media entries with default boolean values
+        for media in &mut os.media {
+            normalize_media(media);
+        }
         self.oses.insert(os.id.as_str().to_string(), Arc::new(os));
     }
 
@@ -365,5 +374,34 @@ fn merge_devices(existing: &Device, new: &Device) -> Device {
         product_id: existing.product_id.clone().or_else(|| new.product_id.clone()),
         // Use new subsystem if present, otherwise keep existing
         subsystem: new.subsystem.clone().or_else(|| existing.subsystem.clone()),
+    }
+}
+
+/// Normalize media entry by applying default values for boolean properties.
+///
+/// This matches C libosinfo behavior where:
+/// - `installer` defaults to `true`
+/// - `live` defaults to `false`
+/// - `installer_script` defaults to `true`
+/// - `eject_after_install` defaults to `true`
+fn normalize_media(media: &mut Media) {
+    // installer defaults to true
+    if media.installer_attr.is_none() {
+        media.installer_attr = "true".parse::<Bool>().ok();
+    }
+
+    // live defaults to false
+    if media.live.is_none() {
+        media.live = "false".parse::<Bool>().ok();
+    }
+
+    // installer_script defaults to true
+    if media.installer_script.is_none() {
+        media.installer_script = "true".parse::<Bool>().ok();
+    }
+
+    // eject_after_install defaults to true
+    if media.eject_after_install.is_none() {
+        media.eject_after_install = "true".parse::<Bool>().ok();
     }
 }
