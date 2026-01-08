@@ -4,9 +4,9 @@ use std::str::FromStr;
 pub mod device;
 use device::Device;
 pub mod file;
-use file::File;
 use crate::archnames::Archnames;
 use crate::bool::Bool;
+use file::File;
 ///`<driver/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Driver {
@@ -19,9 +19,8 @@ pub struct Driver {
     ///Whether the driver is digitally signed
     pub signed: Option<Bool>,
     ///Priority of the driver (higher values preferred)
-    pub priority: Option<
-        crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern6>,
-    >,
+    pub priority:
+        Option<crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern6>>,
     ///Driver file under the location
     pub files: Vec<File>,
     ///Device supported by this driver
@@ -33,64 +32,57 @@ impl ToXml for Driver {
     where
         W: std::io::Write,
     {
-        use quick_xml::events::{Event, BytesStart, BytesEnd, BytesText};
+        use quick_xml::events::{BytesEnd, BytesStart, BytesText, Event};
         let mut xml_start = BytesStart::new("driver");
         {
             let elem = &self.arch;
-            xml_start
-                .push_attribute((
-                    &b"arch"[..],
-                    quick_xml::escape::escape(&elem.to_string()).as_bytes(),
-                ));
+            xml_start.push_attribute((
+                &b"arch"[..],
+                quick_xml::escape::escape(&elem.to_string()).as_bytes(),
+            ));
         }
         {
             let elem = &self.location;
-            xml_start
-                .push_attribute((
-                    &b"location"[..],
-                    quick_xml::escape::escape(&elem.to_string()).as_bytes(),
-                ));
+            xml_start.push_attribute((
+                &b"location"[..],
+                quick_xml::escape::escape(&elem.to_string()).as_bytes(),
+            ));
         }
         {
             let elem = &self.pre_installable;
             if let Some(elem) = elem {
-                xml_start
-                    .push_attribute((
-                        &b"pre-installable"[..],
-                        quick_xml::escape::escape(&elem.to_string()).as_bytes(),
-                    ));
+                xml_start.push_attribute((
+                    &b"pre-installable"[..],
+                    quick_xml::escape::escape(&elem.to_string()).as_bytes(),
+                ));
             }
         }
         {
             let elem = &self.signed;
             if let Some(elem) = elem {
-                xml_start
-                    .push_attribute((
-                        &b"signed"[..],
-                        quick_xml::escape::escape(&elem.to_string()).as_bytes(),
-                    ));
+                xml_start.push_attribute((
+                    &b"signed"[..],
+                    quick_xml::escape::escape(&elem.to_string()).as_bytes(),
+                ));
             }
         }
         {
             let elem = &self.priority;
             if let Some(elem) = elem {
-                xml_start
-                    .push_attribute((
-                        &b"priority"[..],
-                        quick_xml::escape::escape(&elem.to_string()).as_bytes(),
-                    ));
+                xml_start.push_attribute((
+                    &b"priority"[..],
+                    quick_xml::escape::escape(&elem.to_string()).as_bytes(),
+                ));
             }
         }
         let empty = {
-            true
-                && ({
-                    let elem = &self.files;
-                    elem.iter().all(|elem| false)
-                })
-                && ({
-                    let elem = &self.devices;
-                    elem.iter().all(|elem| false)
-                })
+            true && ({
+                let elem = &self.files;
+                elem.iter().all(|elem| false)
+            }) && ({
+                let elem = &self.devices;
+                elem.iter().all(|elem| false)
+            })
         };
         if empty {
             writer.write_event(Event::Empty(xml_start))?;
@@ -129,20 +121,14 @@ impl Driver {
             builder.signed(Some(Bool::from_str(val)?))?;
         }
         if let Some(val) = node.attribute("priority") {
-            builder
-                .priority(
-                    Some(
-                        val
-                            .parse::<
-                                crate::ConstrainedString<
-                                    0usize,
-                                    18446744073709551615usize,
-                                    crate::RegexPattern6,
-                                >,
-                            >()
-                            .map_err(|e| Error::ParseError("priority", Box::new(e)))?,
-                    ),
-                )?;
+            builder.priority(Some(
+                val.parse::<crate::ConstrainedString<
+                    0usize,
+                    18446744073709551615usize,
+                    crate::RegexPattern6,
+                >>()
+                .map_err(|e| Error::ParseError("priority", Box::new(e)))?,
+            ))?;
         }
         for child in node.children() {
             match child.tag_name().name() {
@@ -165,11 +151,8 @@ impl Driver {
 }
 impl core::fmt::Display for Driver {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> std::fmt::Result {
-        let mut writer = quick_xml::Writer::new_with_indent(
-            std::io::Cursor::new(Vec::new()),
-            b' ',
-            2,
-        );
+        let mut writer =
+            quick_xml::Writer::new_with_indent(std::io::Cursor::new(Vec::new()), b' ', 2);
         self.to_xml(&mut writer).expect("Failed to generate XML");
         let res = writer.into_inner().into_inner();
         let str = String::from_utf8(res).expect("Failed to convert bytes to string");
@@ -188,9 +171,8 @@ pub struct DriverBuilder {
     ///Whether the driver is digitally signed
     pub signed: Option<Bool>,
     ///Priority of the driver (higher values preferred)
-    pub priority: Option<
-        crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern6>,
-    >,
+    pub priority:
+        Option<crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern6>>,
     ///Driver file under the location
     pub files: Vec<File>,
     ///Device supported by this driver
@@ -245,19 +227,11 @@ impl DriverBuilder {
     pub fn priority<T>(&mut self, priority: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<
-            crate::ConstrainedString<
-                0usize,
-                18446744073709551615usize,
-                crate::RegexPattern6,
-            >,
+            crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern6>,
         >,
         Error: From<
             <T as TryInto<
-                crate::ConstrainedString<
-                    0usize,
-                    18446744073709551615usize,
-                    crate::RegexPattern6,
-                >,
+                crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern6>,
             >>::Error,
         >,
     {
@@ -287,17 +261,18 @@ impl DriverBuilder {
         Ok(self)
     }
     /**
-            Attempt to build [`Driver`].
+    Attempt to build [`Driver`].
 
-            If the element is not valid, an error is returned.
-            */
+    If the element is not valid, an error is returned.
+    */
     pub fn build(&self) -> Result<Driver> {
         let arch = Clone::clone(
-            self.arch.as_ref().ok_or(Error::BuilderMissingField("driver", "arch"))?,
+            self.arch
+                .as_ref()
+                .ok_or(Error::BuilderMissingField("driver", "arch"))?,
         );
         let location = Clone::clone(
-            self
-                .location
+            self.location
                 .as_ref()
                 .ok_or(Error::BuilderMissingField("driver", "location"))?,
         );

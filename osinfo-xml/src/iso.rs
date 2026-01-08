@@ -10,8 +10,8 @@ use system_id::SystemId;
 pub mod volume_id;
 use volume_id::VolumeId;
 pub mod volume_size;
-use volume_size::VolumeSize;
 use crate::l10n_language::L10nLanguage;
+use volume_size::VolumeSize;
 ///`<iso/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Iso {
@@ -34,34 +34,28 @@ impl ToXml for Iso {
     where
         W: std::io::Write,
     {
-        use quick_xml::events::{Event, BytesStart, BytesEnd, BytesText};
+        use quick_xml::events::{BytesEnd, BytesStart, BytesText, Event};
         let mut xml_start = BytesStart::new("iso");
         let empty = {
-            true
-                && ({
-                    let elem = &self.volume_id;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.publisher_id;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.application_id;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.system_id;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.volume_size;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.l10n_languages;
-                    elem.iter().all(|elem| false)
-                })
+            true && ({
+                let elem = &self.volume_id;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.publisher_id;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.application_id;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.system_id;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.volume_size;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.l10n_languages;
+                elem.iter().all(|elem| false)
+            })
         };
         if empty {
             writer.write_event(Event::Empty(xml_start))?;
@@ -144,11 +138,8 @@ impl Iso {
 }
 impl core::fmt::Display for Iso {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> std::fmt::Result {
-        let mut writer = quick_xml::Writer::new_with_indent(
-            std::io::Cursor::new(Vec::new()),
-            b' ',
-            2,
-        );
+        let mut writer =
+            quick_xml::Writer::new_with_indent(std::io::Cursor::new(Vec::new()), b' ', 2);
         self.to_xml(&mut writer).expect("Failed to generate XML");
         let res = writer.into_inner().into_inner();
         let str = String::from_utf8(res).expect("Failed to convert bytes to string");
@@ -247,10 +238,10 @@ impl IsoBuilder {
         Ok(self)
     }
     /**
-            Attempt to build [`Iso`].
+    Attempt to build [`Iso`].
 
-            If the element is not valid, an error is returned.
-            */
+    If the element is not valid, an error is returned.
+    */
     pub fn build(&self) -> Result<Iso> {
         let volume_id = Clone::clone(&self.volume_id);
         let publisher_id = Clone::clone(&self.publisher_id);

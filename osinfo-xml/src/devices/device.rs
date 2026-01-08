@@ -2,17 +2,13 @@
 use crate::{Error, Result, ToXml};
 use std::str::FromStr;
 pub mod driver;
-use driver::Driver;
 use crate::bool::Bool;
+use driver::Driver;
 ///`<device/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Device {
     ///Reference to the device identifier
-    pub id: crate::ConstrainedString<
-        0usize,
-        18446744073709551615usize,
-        crate::RegexPattern0,
-    >,
+    pub id: crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
     ///Whether the device is supported
     pub supported: Option<Bool>,
     ///Driver name for the device
@@ -24,32 +20,29 @@ impl ToXml for Device {
     where
         W: std::io::Write,
     {
-        use quick_xml::events::{Event, BytesStart, BytesEnd, BytesText};
+        use quick_xml::events::{BytesEnd, BytesStart, BytesText, Event};
         let mut xml_start = BytesStart::new("device");
         {
             let elem = &self.id;
-            xml_start
-                .push_attribute((
-                    &b"id"[..],
-                    quick_xml::escape::escape(&elem.to_string()).as_bytes(),
-                ));
+            xml_start.push_attribute((
+                &b"id"[..],
+                quick_xml::escape::escape(&elem.to_string()).as_bytes(),
+            ));
         }
         {
             let elem = &self.supported;
             if let Some(elem) = elem {
-                xml_start
-                    .push_attribute((
-                        &b"supported"[..],
-                        quick_xml::escape::escape(&elem.to_string()).as_bytes(),
-                    ));
+                xml_start.push_attribute((
+                    &b"supported"[..],
+                    quick_xml::escape::escape(&elem.to_string()).as_bytes(),
+                ));
             }
         }
         let empty = {
-            true
-                && ({
-                    let elem = &self.driver;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
+            true && ({
+                let elem = &self.driver;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            })
         };
         if empty {
             writer.write_event(Event::Empty(xml_start))?;
@@ -70,18 +63,14 @@ impl Device {
     pub fn from_xml(node: &roxmltree::Node) -> Result<Self> {
         let mut builder = Self::builder();
         if let Some(val) = node.attribute("id") {
-            builder
-                .id(
-                    val
-                        .parse::<
-                            crate::ConstrainedString<
-                                0usize,
-                                18446744073709551615usize,
-                                crate::RegexPattern0,
-                            >,
-                        >()
-                        .map_err(|e| Error::ParseError("id", Box::new(e)))?,
-                )?;
+            builder.id(
+                val.parse::<crate::ConstrainedString<
+                    0usize,
+                    18446744073709551615usize,
+                    crate::RegexPattern0,
+                >>()
+                .map_err(|e| Error::ParseError("id", Box::new(e)))?,
+            )?;
         }
         if let Some(val) = node.attribute("supported") {
             builder.supported(Some(Bool::from_str(val)?))?;
@@ -104,11 +93,8 @@ impl Device {
 }
 impl core::fmt::Display for Device {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> std::fmt::Result {
-        let mut writer = quick_xml::Writer::new_with_indent(
-            std::io::Cursor::new(Vec::new()),
-            b' ',
-            2,
-        );
+        let mut writer =
+            quick_xml::Writer::new_with_indent(std::io::Cursor::new(Vec::new()), b' ', 2);
         self.to_xml(&mut writer).expect("Failed to generate XML");
         let res = writer.into_inner().into_inner();
         let str = String::from_utf8(res).expect("Failed to convert bytes to string");
@@ -119,9 +105,8 @@ impl core::fmt::Display for Device {
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct DeviceBuilder {
     ///Reference to the device identifier
-    pub id: Option<
-        crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
-    >,
+    pub id:
+        Option<crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>>,
     ///Whether the device is supported
     pub supported: Option<Bool>,
     ///Driver name for the device
@@ -132,19 +117,11 @@ impl DeviceBuilder {
     pub fn id<T>(&mut self, id: T) -> Result<&mut Self>
     where
         T: TryInto<
-            crate::ConstrainedString<
-                0usize,
-                18446744073709551615usize,
-                crate::RegexPattern0,
-            >,
+            crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
         >,
         Error: From<
             <T as TryInto<
-                crate::ConstrainedString<
-                    0usize,
-                    18446744073709551615usize,
-                    crate::RegexPattern0,
-                >,
+                crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
             >>::Error,
         >,
     {
@@ -178,16 +155,22 @@ impl DeviceBuilder {
         Ok(self)
     }
     /**
-            Attempt to build [`Device`].
+    Attempt to build [`Device`].
 
-            If the element is not valid, an error is returned.
-            */
+    If the element is not valid, an error is returned.
+    */
     pub fn build(&self) -> Result<Device> {
         let id = Clone::clone(
-            self.id.as_ref().ok_or(Error::BuilderMissingField("device", "id"))?,
+            self.id
+                .as_ref()
+                .ok_or(Error::BuilderMissingField("device", "id"))?,
         );
         let supported = Clone::clone(&self.supported);
         let driver = Clone::clone(&self.driver);
-        Ok(Device { id, supported, driver })
+        Ok(Device {
+            id,
+            supported,
+            driver,
+        })
     }
 }

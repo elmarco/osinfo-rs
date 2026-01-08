@@ -4,13 +4,13 @@ use std::collections::HashMap;
 use std::io::IsTerminal;
 
 use clap::Args;
-use osinfo::{load_default, MediaMatch, MediaQuery};
+use osinfo::{MediaMatch, MediaQuery, load_default};
 use tabled::builder::Builder;
 use tabled::settings::peaker::Priority;
 use tabled::settings::{Style, Width};
 use tracing::{debug, info, instrument};
 
-use crate::output::{get_terminal_size, output_with_pager, OutputFormat};
+use crate::output::{OutputFormat, get_terminal_size, output_with_pager};
 
 /// Format a URL as a clickable hyperlink using OSC 8 escape sequences.
 /// Only applies the escape sequence if stdout is a terminal.
@@ -115,10 +115,7 @@ fn get_media_match_property(m: &MediaMatch, prop: &str) -> Option<String> {
 pub fn run(args: QueryOsMediaArgs) -> anyhow::Result<()> {
     info!("Loading database from default locations...");
     let db = load_default()?;
-    info!(
-        os_count = db.os_count(),
-        "Database loaded"
-    );
+    info!(os_count = db.os_count(), "Database loaded");
 
     // Separate conditions into media query conditions and OS filter conditions
     let mut media_query = MediaQuery::new();
@@ -153,8 +150,8 @@ pub fn run(args: QueryOsMediaArgs) -> anyhow::Result<()> {
                 }
             }
             // OS filter conditions
-            "id" | "short-id" | "os-name" | "os-version" | "os-family" | "os-distro" |
-            "arch" | "live" | "installer" | "url" | "variant" => {
+            "id" | "short-id" | "os-name" | "os-version" | "os-family" | "os-distro" | "arch"
+            | "live" | "installer" | "url" | "variant" => {
                 os_filters.push((key.as_str(), value.as_str()));
             }
             _ => anyhow::bail!(
@@ -197,14 +194,7 @@ pub fn run(args: QueryOsMediaArgs) -> anyhow::Result<()> {
     }
     info!(matches = results.len(), "Media query complete");
 
-    let default_fields = vec![
-        "os-short-id",
-        "os-name",
-        "arch",
-        "url",
-        "live",
-        "installer",
-    ];
+    let default_fields = vec!["os-short-id", "os-name", "arch", "url", "live", "installer"];
     let all_fields = vec![
         "os-id",
         "os-short-id",
@@ -281,7 +271,11 @@ fn output_media_results(
             // Only truncate to terminal width when outputting to a terminal
             if std::io::stdout().is_terminal() {
                 let (width, _) = get_terminal_size();
-                table.with(Width::truncate(width).priority(Priority::max(true)).suffix("…"));
+                table.with(
+                    Width::truncate(width)
+                        .priority(Priority::max(true))
+                        .suffix("…"),
+                );
             }
 
             output_with_pager(&table.to_string());

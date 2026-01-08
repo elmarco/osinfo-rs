@@ -15,18 +15,17 @@ impl ToXml for BusType {
     where
         W: std::io::Write,
     {
-        use quick_xml::events::{Event, BytesStart, BytesEnd, BytesText};
+        use quick_xml::events::{BytesEnd, BytesStart, BytesText, Event};
         let mut xml_start = BytesStart::new("bus-type");
         {
             let elem = &self.bus_type_choice;
             elem.to_xml_attr(&mut xml_start)?;
         }
         let empty = {
-            true
-                && ({
-                    let elem = &self.bus_type_choice;
-                    elem.is_empty()
-                })
+            true && ({
+                let elem = &self.bus_type_choice;
+                elem.is_empty()
+            })
         };
         if empty {
             writer.write_event(Event::Empty(xml_start))?;
@@ -63,11 +62,8 @@ impl BusType {
 }
 impl core::fmt::Display for BusType {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> std::fmt::Result {
-        let mut writer = quick_xml::Writer::new_with_indent(
-            std::io::Cursor::new(Vec::new()),
-            b' ',
-            2,
-        );
+        let mut writer =
+            quick_xml::Writer::new_with_indent(std::io::Cursor::new(Vec::new()), b' ', 2);
         self.to_xml(&mut writer).expect("Failed to generate XML");
         let res = writer.into_inner().into_inner();
         let str = String::from_utf8(res).expect("Failed to convert bytes to string");
@@ -91,14 +87,13 @@ impl BusTypeBuilder {
         Ok(self)
     }
     /**
-            Attempt to build [`BusType`].
+    Attempt to build [`BusType`].
 
-            If the element is not valid, an error is returned.
-            */
+    If the element is not valid, an error is returned.
+    */
     pub fn build(&self) -> Result<BusType> {
         let bus_type_choice = Clone::clone(
-            self
-                .bus_type_choice
+            self.bus_type_choice
                 .as_ref()
                 .ok_or(Error::BuilderMissingField("bus-type", "bus_type_choice"))?,
         );

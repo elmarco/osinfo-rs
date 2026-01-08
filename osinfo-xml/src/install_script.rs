@@ -22,12 +22,12 @@ use product_key_format::ProductKeyFormat;
 pub mod profile;
 use profile::Profile;
 pub mod template;
-use template::Template;
 use crate::avatar_format::AvatarFormat;
 use crate::clones::Clones;
 use crate::derives_from::DerivesFrom;
 use crate::injection_method::InjectionMethod;
 use crate::upgrades::Upgrades;
+use template::Template;
 ///`<install-script/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct InstallScript {
@@ -58,11 +58,7 @@ pub struct InstallScript {
     ///The installation script template
     pub template: Template,
     ///Unique identifier for the product
-    pub id: crate::ConstrainedString<
-        0usize,
-        18446744073709551615usize,
-        crate::RegexPattern0,
-    >,
+    pub id: crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
     ///This product is an upgrade of another (e.g. RHEL 7 upgrades RHEL 6)
     pub upgrades: Vec<Upgrades>,
     ///This product derives from another (e.g. RHEL derives from Fedora)
@@ -76,82 +72,65 @@ impl ToXml for InstallScript {
     where
         W: std::io::Write,
     {
-        use quick_xml::events::{Event, BytesStart, BytesEnd, BytesText};
+        use quick_xml::events::{BytesEnd, BytesStart, BytesText, Event};
         let mut xml_start = BytesStart::new("install-script");
         {
             let elem = &self.id;
-            xml_start
-                .push_attribute((
-                    &b"id"[..],
-                    quick_xml::escape::escape(&elem.to_string()).as_bytes(),
-                ));
+            xml_start.push_attribute((
+                &b"id"[..],
+                quick_xml::escape::escape(&elem.to_string()).as_bytes(),
+            ));
         }
         let empty = {
-            true
-                && ({
-                    let elem = &self.profile;
-                    false
-                })
-                && ({
-                    let elem = &self.path_format;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.expected_filename;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.avatar_format;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.config;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.product_key_format;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.needs_internet;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.can_pre_install_drivers;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.pre_install_drivers_signing_req;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.can_post_install_drivers;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.post_install_drivers_signing_req;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.injection_methods;
-                    elem.iter().all(|elem| false)
-                })
-                && ({
-                    let elem = &self.template;
-                    false
-                })
-                && ({
-                    let elem = &self.upgrades;
-                    elem.iter().all(|elem| false)
-                })
-                && ({
-                    let elem = &self.derives_froms;
-                    elem.iter().all(|elem| false)
-                })
-                && ({
-                    let elem = &self.clones;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
+            true && ({
+                let elem = &self.profile;
+                false
+            }) && ({
+                let elem = &self.path_format;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.expected_filename;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.avatar_format;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.config;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.product_key_format;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.needs_internet;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.can_pre_install_drivers;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.pre_install_drivers_signing_req;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.can_post_install_drivers;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.post_install_drivers_signing_req;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.injection_methods;
+                elem.iter().all(|elem| false)
+            }) && ({
+                let elem = &self.template;
+                false
+            }) && ({
+                let elem = &self.upgrades;
+                elem.iter().all(|elem| false)
+            }) && ({
+                let elem = &self.derives_froms;
+                elem.iter().all(|elem| false)
+            }) && ({
+                let elem = &self.clones;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            })
         };
         if empty {
             writer.write_event(Event::Empty(xml_start))?;
@@ -258,18 +237,14 @@ impl InstallScript {
     pub fn from_xml(node: &roxmltree::Node) -> Result<Self> {
         let mut builder = Self::builder();
         if let Some(val) = node.attribute("id") {
-            builder
-                .id(
-                    val
-                        .parse::<
-                            crate::ConstrainedString<
-                                0usize,
-                                18446744073709551615usize,
-                                crate::RegexPattern0,
-                            >,
-                        >()
-                        .map_err(|e| Error::ParseError("id", Box::new(e)))?,
-                )?;
+            builder.id(
+                val.parse::<crate::ConstrainedString<
+                    0usize,
+                    18446744073709551615usize,
+                    crate::RegexPattern0,
+                >>()
+                .map_err(|e| Error::ParseError("id", Box::new(e)))?,
+            )?;
         }
         for child in node.children() {
             match child.tag_name().name() {
@@ -280,8 +255,7 @@ impl InstallScript {
                     builder.path_format(Some(PathFormat::from_xml(&child)?))?;
                 }
                 "expected-filename" if ExpectedFilename::from_xml(&child).is_ok() => {
-                    builder
-                        .expected_filename(Some(ExpectedFilename::from_xml(&child)?))?;
+                    builder.expected_filename(Some(ExpectedFilename::from_xml(&child)?))?;
                 }
                 "avatar-format" if AvatarFormat::from_xml(&child).is_ok() => {
                     builder.avatar_format(Some(AvatarFormat::from_xml(&child)?))?;
@@ -290,43 +264,32 @@ impl InstallScript {
                     builder.config(Some(Config::from_xml(&child)?))?;
                 }
                 "product-key-format" if ProductKeyFormat::from_xml(&child).is_ok() => {
-                    builder
-                        .product_key_format(Some(ProductKeyFormat::from_xml(&child)?))?;
+                    builder.product_key_format(Some(ProductKeyFormat::from_xml(&child)?))?;
                 }
                 "needs-internet" if NeedsInternet::from_xml(&child).is_ok() => {
                     builder.needs_internet(Some(NeedsInternet::from_xml(&child)?))?;
                 }
-                "can-pre-install-drivers" if CanPreInstallDrivers::from_xml(&child)
-                    .is_ok() => {
+                "can-pre-install-drivers" if CanPreInstallDrivers::from_xml(&child).is_ok() => {
                     builder
-                        .can_pre_install_drivers(
-                            Some(CanPreInstallDrivers::from_xml(&child)?),
-                        )?;
+                        .can_pre_install_drivers(Some(CanPreInstallDrivers::from_xml(&child)?))?;
                 }
-                "pre-install-drivers-signing-req" if PreInstallDriversSigningReq::from_xml(
-                        &child,
-                    )
-                    .is_ok() => {
-                    builder
-                        .pre_install_drivers_signing_req(
-                            Some(PreInstallDriversSigningReq::from_xml(&child)?),
-                        )?;
+                "pre-install-drivers-signing-req"
+                    if PreInstallDriversSigningReq::from_xml(&child).is_ok() =>
+                {
+                    builder.pre_install_drivers_signing_req(Some(
+                        PreInstallDriversSigningReq::from_xml(&child)?,
+                    ))?;
                 }
-                "can-post-install-drivers" if CanPostInstallDrivers::from_xml(&child)
-                    .is_ok() => {
+                "can-post-install-drivers" if CanPostInstallDrivers::from_xml(&child).is_ok() => {
                     builder
-                        .can_post_install_drivers(
-                            Some(CanPostInstallDrivers::from_xml(&child)?),
-                        )?;
+                        .can_post_install_drivers(Some(CanPostInstallDrivers::from_xml(&child)?))?;
                 }
-                "post-install-drivers-signing-req" if PostInstallDriversSigningReq::from_xml(
-                        &child,
-                    )
-                    .is_ok() => {
-                    builder
-                        .post_install_drivers_signing_req(
-                            Some(PostInstallDriversSigningReq::from_xml(&child)?),
-                        )?;
+                "post-install-drivers-signing-req"
+                    if PostInstallDriversSigningReq::from_xml(&child).is_ok() =>
+                {
+                    builder.post_install_drivers_signing_req(Some(
+                        PostInstallDriversSigningReq::from_xml(&child)?,
+                    ))?;
                 }
                 "injection-method" if InjectionMethod::from_xml(&child).is_ok() => {
                     builder.injection_method(InjectionMethod::from_xml(&child)?)?;
@@ -356,11 +319,8 @@ impl InstallScript {
 }
 impl core::fmt::Display for InstallScript {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> std::fmt::Result {
-        let mut writer = quick_xml::Writer::new_with_indent(
-            std::io::Cursor::new(Vec::new()),
-            b' ',
-            2,
-        );
+        let mut writer =
+            quick_xml::Writer::new_with_indent(std::io::Cursor::new(Vec::new()), b' ', 2);
         self.to_xml(&mut writer).expect("Failed to generate XML");
         let res = writer.into_inner().into_inner();
         let str = String::from_utf8(res).expect("Failed to convert bytes to string");
@@ -397,9 +357,8 @@ pub struct InstallScriptBuilder {
     ///The installation script template
     pub template: Option<Template>,
     ///Unique identifier for the product
-    pub id: Option<
-        crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
-    >,
+    pub id:
+        Option<crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>>,
     ///This product is an upgrade of another (e.g. RHEL 7 upgrades RHEL 6)
     pub upgrades: Vec<Upgrades>,
     ///This product derives from another (e.g. RHEL derives from Fedora)
@@ -431,10 +390,7 @@ impl InstallScriptBuilder {
         Ok(self)
     }
     ///Expected filename for the generated script
-    pub fn expected_filename<T>(
-        &mut self,
-        expected_filename: Option<T>,
-    ) -> Result<&mut Self>
+    pub fn expected_filename<T>(&mut self, expected_filename: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<ExpectedFilename>,
         Error: From<<T as TryInto<ExpectedFilename>>::Error>,
@@ -473,10 +429,7 @@ impl InstallScriptBuilder {
         Ok(self)
     }
     ///Product key format mask
-    pub fn product_key_format<T>(
-        &mut self,
-        product_key_format: Option<T>,
-    ) -> Result<&mut Self>
+    pub fn product_key_format<T>(&mut self, product_key_format: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<ProductKeyFormat>,
         Error: From<<T as TryInto<ProductKeyFormat>>::Error>,
@@ -510,11 +463,12 @@ impl InstallScriptBuilder {
         T: TryInto<CanPreInstallDrivers>,
         Error: From<<T as TryInto<CanPreInstallDrivers>>::Error>,
     {
-        self.can_pre_install_drivers = if let Some(can_pre_install_drivers) = can_pre_install_drivers {
-            Some(can_pre_install_drivers.try_into()?)
-        } else {
-            None
-        };
+        self.can_pre_install_drivers =
+            if let Some(can_pre_install_drivers) = can_pre_install_drivers {
+                Some(can_pre_install_drivers.try_into()?)
+            } else {
+                None
+            };
         Ok(self)
     }
     ///Signing requirement for pre-install drivers
@@ -526,13 +480,12 @@ impl InstallScriptBuilder {
         T: TryInto<PreInstallDriversSigningReq>,
         Error: From<<T as TryInto<PreInstallDriversSigningReq>>::Error>,
     {
-        self.pre_install_drivers_signing_req = if let Some(
-            pre_install_drivers_signing_req,
-        ) = pre_install_drivers_signing_req {
-            Some(pre_install_drivers_signing_req.try_into()?)
-        } else {
-            None
-        };
+        self.pre_install_drivers_signing_req =
+            if let Some(pre_install_drivers_signing_req) = pre_install_drivers_signing_req {
+                Some(pre_install_drivers_signing_req.try_into()?)
+            } else {
+                None
+            };
         Ok(self)
     }
     ///Whether drivers can be installed after OS installation
@@ -544,11 +497,12 @@ impl InstallScriptBuilder {
         T: TryInto<CanPostInstallDrivers>,
         Error: From<<T as TryInto<CanPostInstallDrivers>>::Error>,
     {
-        self.can_post_install_drivers = if let Some(can_post_install_drivers) = can_post_install_drivers {
-            Some(can_post_install_drivers.try_into()?)
-        } else {
-            None
-        };
+        self.can_post_install_drivers =
+            if let Some(can_post_install_drivers) = can_post_install_drivers {
+                Some(can_post_install_drivers.try_into()?)
+            } else {
+                None
+            };
         Ok(self)
     }
     ///Signing requirement for post-install drivers
@@ -560,13 +514,12 @@ impl InstallScriptBuilder {
         T: TryInto<PostInstallDriversSigningReq>,
         Error: From<<T as TryInto<PostInstallDriversSigningReq>>::Error>,
     {
-        self.post_install_drivers_signing_req = if let Some(
-            post_install_drivers_signing_req,
-        ) = post_install_drivers_signing_req {
-            Some(post_install_drivers_signing_req.try_into()?)
-        } else {
-            None
-        };
+        self.post_install_drivers_signing_req =
+            if let Some(post_install_drivers_signing_req) = post_install_drivers_signing_req {
+                Some(post_install_drivers_signing_req.try_into()?)
+            } else {
+                None
+            };
         Ok(self)
     }
     ///Method for injecting installation script
@@ -591,19 +544,11 @@ impl InstallScriptBuilder {
     pub fn id<T>(&mut self, id: T) -> Result<&mut Self>
     where
         T: TryInto<
-            crate::ConstrainedString<
-                0usize,
-                18446744073709551615usize,
-                crate::RegexPattern0,
-            >,
+            crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
         >,
         Error: From<
             <T as TryInto<
-                crate::ConstrainedString<
-                    0usize,
-                    18446744073709551615usize,
-                    crate::RegexPattern0,
-                >,
+                crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
             >>::Error,
         >,
     {
@@ -642,14 +587,13 @@ impl InstallScriptBuilder {
         Ok(self)
     }
     /**
-            Attempt to build [`InstallScript`].
+    Attempt to build [`InstallScript`].
 
-            If the element is not valid, an error is returned.
-            */
+    If the element is not valid, an error is returned.
+    */
     pub fn build(&self) -> Result<InstallScript> {
         let profile = Clone::clone(
-            self
-                .profile
+            self.profile
                 .as_ref()
                 .ok_or(Error::BuilderMissingField("install-script", "profile"))?,
         );
@@ -660,22 +604,19 @@ impl InstallScriptBuilder {
         let product_key_format = Clone::clone(&self.product_key_format);
         let needs_internet = Clone::clone(&self.needs_internet);
         let can_pre_install_drivers = Clone::clone(&self.can_pre_install_drivers);
-        let pre_install_drivers_signing_req = Clone::clone(
-            &self.pre_install_drivers_signing_req,
-        );
+        let pre_install_drivers_signing_req = Clone::clone(&self.pre_install_drivers_signing_req);
         let can_post_install_drivers = Clone::clone(&self.can_post_install_drivers);
-        let post_install_drivers_signing_req = Clone::clone(
-            &self.post_install_drivers_signing_req,
-        );
+        let post_install_drivers_signing_req = Clone::clone(&self.post_install_drivers_signing_req);
         let injection_methods = Clone::clone(&self.injection_methods);
         let template = Clone::clone(
-            self
-                .template
+            self.template
                 .as_ref()
                 .ok_or(Error::BuilderMissingField("install-script", "template"))?,
         );
         let id = Clone::clone(
-            self.id.as_ref().ok_or(Error::BuilderMissingField("install-script", "id"))?,
+            self.id
+                .as_ref()
+                .ok_or(Error::BuilderMissingField("install-script", "id"))?,
         );
         let upgrades = Clone::clone(&self.upgrades);
         let derives_froms = Clone::clone(&self.derives_froms);

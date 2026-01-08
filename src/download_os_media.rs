@@ -4,11 +4,11 @@ use std::fs::{self, File, OpenOptions};
 use std::io::{IsTerminal, Read, Write};
 use std::path::PathBuf;
 
-use anyhow::{bail, Context};
+use anyhow::{Context, bail};
 use clap::Args;
-use dialoguer::{theme::ColorfulTheme, Select};
+use dialoguer::{Select, theme::ColorfulTheme};
 use indicatif::{ProgressBar, ProgressStyle};
-use osinfo::{load_default, MediaMatch, MediaQuery};
+use osinfo::{MediaMatch, MediaQuery, load_default};
 use reqwest::blocking::Client;
 use reqwest::header::RANGE;
 use tracing::{debug, info, instrument};
@@ -189,7 +189,7 @@ fn select_media(results: &[MediaMatch]) -> anyhow::Result<usize> {
             let live = get_media_match_property(m, "live")
                 .map(|l| if l == "true" { " [Live]" } else { "" })
                 .unwrap_or("");
-            format!("{} - {} ({}){}",  short_id, name, arch, live)
+            format!("{} - {} ({}){}", short_id, name, arch, live)
         })
         .collect();
 

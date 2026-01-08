@@ -1,6 +1,4 @@
 //!A virtualization platform with supported devices
-use crate::{Error, Result, ToXml};
-use std::str::FromStr;
 use crate::clones::Clones;
 use crate::codename::Codename;
 use crate::derives_from::DerivesFrom;
@@ -14,15 +12,13 @@ use crate::short_id::ShortId;
 use crate::upgrades::Upgrades;
 use crate::vendor::Vendor;
 use crate::version::Version;
+use crate::{Error, Result, ToXml};
+use std::str::FromStr;
 ///`<platform/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Platform {
     ///Unique identifier for the product
-    pub id: crate::ConstrainedString<
-        0usize,
-        18446744073709551615usize,
-        crate::RegexPattern0,
-    >,
+    pub id: crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
     ///The vendor of this product
     pub vendors: Vec<Vendor>,
     ///The name of this product
@@ -56,70 +52,56 @@ impl ToXml for Platform {
     where
         W: std::io::Write,
     {
-        use quick_xml::events::{Event, BytesStart, BytesEnd, BytesText};
+        use quick_xml::events::{BytesEnd, BytesStart, BytesText, Event};
         let mut xml_start = BytesStart::new("platform");
         {
             let elem = &self.id;
-            xml_start
-                .push_attribute((
-                    &b"id"[..],
-                    quick_xml::escape::escape(&elem.to_string()).as_bytes(),
-                ));
+            xml_start.push_attribute((
+                &b"id"[..],
+                quick_xml::escape::escape(&elem.to_string()).as_bytes(),
+            ));
         }
         let empty = {
-            true
-                && ({
-                    let elem = &self.vendors;
-                    elem.iter().all(|elem| false)
-                })
-                && ({
-                    let elem = &self.names;
-                    elem.iter().all(|elem| false)
-                })
-                && ({
-                    let elem = &self.short_ids;
-                    elem.iter().all(|elem| false)
-                })
-                && ({
-                    let elem = &self.version;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.codename;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.family;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.distro;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.release_date;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.eol_date;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.upgrades;
-                    elem.iter().all(|elem| false)
-                })
-                && ({
-                    let elem = &self.derives_froms;
-                    elem.iter().all(|elem| false)
-                })
-                && ({
-                    let elem = &self.clones;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.devices;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
+            true && ({
+                let elem = &self.vendors;
+                elem.iter().all(|elem| false)
+            }) && ({
+                let elem = &self.names;
+                elem.iter().all(|elem| false)
+            }) && ({
+                let elem = &self.short_ids;
+                elem.iter().all(|elem| false)
+            }) && ({
+                let elem = &self.version;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.codename;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.family;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.distro;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.release_date;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.eol_date;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.upgrades;
+                elem.iter().all(|elem| false)
+            }) && ({
+                let elem = &self.derives_froms;
+                elem.iter().all(|elem| false)
+            }) && ({
+                let elem = &self.clones;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.devices;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            })
         };
         if empty {
             writer.write_event(Event::Empty(xml_start))?;
@@ -212,18 +194,14 @@ impl Platform {
     pub fn from_xml(node: &roxmltree::Node) -> Result<Self> {
         let mut builder = Self::builder();
         if let Some(val) = node.attribute("id") {
-            builder
-                .id(
-                    val
-                        .parse::<
-                            crate::ConstrainedString<
-                                0usize,
-                                18446744073709551615usize,
-                                crate::RegexPattern0,
-                            >,
-                        >()
-                        .map_err(|e| Error::ParseError("id", Box::new(e)))?,
-                )?;
+            builder.id(
+                val.parse::<crate::ConstrainedString<
+                    0usize,
+                    18446744073709551615usize,
+                    crate::RegexPattern0,
+                >>()
+                .map_err(|e| Error::ParseError("id", Box::new(e)))?,
+            )?;
         }
         for child in node.children() {
             match child.tag_name().name() {
@@ -279,11 +257,8 @@ impl Platform {
 }
 impl core::fmt::Display for Platform {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> std::fmt::Result {
-        let mut writer = quick_xml::Writer::new_with_indent(
-            std::io::Cursor::new(Vec::new()),
-            b' ',
-            2,
-        );
+        let mut writer =
+            quick_xml::Writer::new_with_indent(std::io::Cursor::new(Vec::new()), b' ', 2);
         self.to_xml(&mut writer).expect("Failed to generate XML");
         let res = writer.into_inner().into_inner();
         let str = String::from_utf8(res).expect("Failed to convert bytes to string");
@@ -294,9 +269,8 @@ impl core::fmt::Display for Platform {
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct PlatformBuilder {
     ///Unique identifier for the product
-    pub id: Option<
-        crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
-    >,
+    pub id:
+        Option<crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>>,
     ///The vendor of this product
     pub vendors: Vec<Vendor>,
     ///The name of this product
@@ -329,19 +303,11 @@ impl PlatformBuilder {
     pub fn id<T>(&mut self, id: T) -> Result<&mut Self>
     where
         T: TryInto<
-            crate::ConstrainedString<
-                0usize,
-                18446744073709551615usize,
-                crate::RegexPattern0,
-            >,
+            crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
         >,
         Error: From<
             <T as TryInto<
-                crate::ConstrainedString<
-                    0usize,
-                    18446744073709551615usize,
-                    crate::RegexPattern0,
-                >,
+                crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
             >>::Error,
         >,
     {
@@ -498,13 +464,15 @@ impl PlatformBuilder {
         Ok(self)
     }
     /**
-            Attempt to build [`Platform`].
+    Attempt to build [`Platform`].
 
-            If the element is not valid, an error is returned.
-            */
+    If the element is not valid, an error is returned.
+    */
     pub fn build(&self) -> Result<Platform> {
         let id = Clone::clone(
-            self.id.as_ref().ok_or(Error::BuilderMissingField("platform", "id"))?,
+            self.id
+                .as_ref()
+                .ok_or(Error::BuilderMissingField("platform", "id"))?,
         );
         let vendors = if self.vendors.is_empty() {
             return Err(Error::BuilderMissingField("platform", "vendors"));

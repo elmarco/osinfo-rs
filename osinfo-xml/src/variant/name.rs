@@ -15,24 +15,22 @@ impl ToXml for Name {
     where
         W: std::io::Write,
     {
-        use quick_xml::events::{Event, BytesStart, BytesEnd, BytesText};
+        use quick_xml::events::{BytesEnd, BytesStart, BytesText, Event};
         let mut xml_start = BytesStart::new("name");
         {
             let elem = &self.lang;
             if let Some(elem) = elem {
-                xml_start
-                    .push_attribute((
-                        &b"lang"[..],
-                        quick_xml::escape::escape(&elem.to_string()).as_bytes(),
-                    ));
+                xml_start.push_attribute((
+                    &b"lang"[..],
+                    quick_xml::escape::escape(&elem.to_string()).as_bytes(),
+                ));
             }
         }
         let empty = {
-            true
-                && ({
-                    let elem = &self.value;
-                    false
-                })
+            true && ({
+                let elem = &self.value;
+                false
+            })
         };
         if empty {
             writer.write_event(Event::Empty(xml_start))?;
@@ -70,11 +68,8 @@ impl Name {
 }
 impl core::fmt::Display for Name {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> std::fmt::Result {
-        let mut writer = quick_xml::Writer::new_with_indent(
-            std::io::Cursor::new(Vec::new()),
-            b' ',
-            2,
-        );
+        let mut writer =
+            quick_xml::Writer::new_with_indent(std::io::Cursor::new(Vec::new()), b' ', 2);
         self.to_xml(&mut writer).expect("Failed to generate XML");
         let res = writer.into_inner().into_inner();
         let str = String::from_utf8(res).expect("Failed to convert bytes to string");
@@ -96,7 +91,11 @@ impl NameBuilder {
         T: TryInto<String>,
         Error: From<<T as TryInto<String>>::Error>,
     {
-        self.lang = if let Some(lang) = lang { Some(lang.try_into()?) } else { None };
+        self.lang = if let Some(lang) = lang {
+            Some(lang.try_into()?)
+        } else {
+            None
+        };
         Ok(self)
     }
     ///Variant name string
@@ -109,14 +108,16 @@ impl NameBuilder {
         Ok(self)
     }
     /**
-            Attempt to build [`Name`].
+    Attempt to build [`Name`].
 
-            If the element is not valid, an error is returned.
-            */
+    If the element is not valid, an error is returned.
+    */
     pub fn build(&self) -> Result<Name> {
         let lang = Clone::clone(&self.lang);
         let value = Clone::clone(
-            self.value.as_ref().ok_or(Error::BuilderMissingField("name", "value"))?,
+            self.value
+                .as_ref()
+                .ok_or(Error::BuilderMissingField("name", "value"))?,
         );
         Ok(Name { lang, value })
     }

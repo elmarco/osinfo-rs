@@ -15,14 +15,13 @@ impl ToXml for Devices {
     where
         W: std::io::Write,
     {
-        use quick_xml::events::{Event, BytesStart, BytesEnd, BytesText};
+        use quick_xml::events::{BytesEnd, BytesStart, BytesText, Event};
         let mut xml_start = BytesStart::new("devices");
         let empty = {
-            true
-                && ({
-                    let elem = &self.devices;
-                    elem.iter().all(|elem| false)
-                })
+            true && ({
+                let elem = &self.devices;
+                elem.iter().all(|elem| false)
+            })
         };
         if empty {
             writer.write_event(Event::Empty(xml_start))?;
@@ -60,11 +59,8 @@ impl Devices {
 }
 impl core::fmt::Display for Devices {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> std::fmt::Result {
-        let mut writer = quick_xml::Writer::new_with_indent(
-            std::io::Cursor::new(Vec::new()),
-            b' ',
-            2,
-        );
+        let mut writer =
+            quick_xml::Writer::new_with_indent(std::io::Cursor::new(Vec::new()), b' ', 2);
         self.to_xml(&mut writer).expect("Failed to generate XML");
         let res = writer.into_inner().into_inner();
         let str = String::from_utf8(res).expect("Failed to convert bytes to string");
@@ -88,10 +84,10 @@ impl DevicesBuilder {
         Ok(self)
     }
     /**
-            Attempt to build [`Devices`].
+    Attempt to build [`Devices`].
 
-            If the element is not valid, an error is returned.
-            */
+    If the element is not valid, an error is returned.
+    */
     pub fn build(&self) -> Result<Devices> {
         let devices = Clone::clone(&self.devices);
         Ok(Devices { devices })

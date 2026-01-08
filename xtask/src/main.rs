@@ -25,12 +25,13 @@ fn project_root() -> PathBuf {
 }
 
 fn update_rng() {
-    const URL: &str =
-        "https://gitlab.com/libosinfo/osinfo-db/-/raw/main/data/schema/osinfo.rng.in";
+    const URL: &str = "https://gitlab.com/libosinfo/osinfo-db/-/raw/main/data/schema/osinfo.rng.in";
 
     println!("Downloading {URL}...");
 
-    let body = ureq::get(URL).call().expect("Failed to fetch osinfo.rng.in");
+    let body = ureq::get(URL)
+        .call()
+        .expect("Failed to fetch osinfo.rng.in");
     let content = body
         .into_body()
         .read_to_string()

@@ -438,7 +438,10 @@ fn merge_devices(existing: &Device, new: &Device) -> Device {
         // Prefer existing product (from pci.ids)
         product: existing.product.clone().or_else(|| new.product.clone()),
         // Prefer existing product_id (from pci.ids)
-        product_id: existing.product_id.clone().or_else(|| new.product_id.clone()),
+        product_id: existing
+            .product_id
+            .clone()
+            .or_else(|| new.product_id.clone()),
         // Use new subsystem if present, otherwise keep existing
         subsystem: new.subsystem.clone().or_else(|| existing.subsystem.clone()),
     }
@@ -486,7 +489,9 @@ fn merge_os(existing: &mut Os, other: &Os) {
     existing.names.extend(other.names.iter().cloned());
     existing.short_ids.extend(other.short_ids.iter().cloned());
     existing.upgrades.extend(other.upgrades.iter().cloned());
-    existing.derives_froms.extend(other.derives_froms.iter().cloned());
+    existing
+        .derives_froms
+        .extend(other.derives_froms.iter().cloned());
     existing.variants.extend(other.variants.iter().cloned());
     existing.resources.extend(other.resources.iter().cloned());
     existing.media.extend(other.media.iter().cloned());
@@ -547,7 +552,9 @@ fn merge_platform(existing: &mut Platform, other: &Platform) {
     existing.names.extend(other.names.iter().cloned());
     existing.short_ids.extend(other.short_ids.iter().cloned());
     existing.upgrades.extend(other.upgrades.iter().cloned());
-    existing.derives_froms.extend(other.derives_froms.iter().cloned());
+    existing
+        .derives_froms
+        .extend(other.derives_froms.iter().cloned());
 
     // Optional fields: other takes precedence if present
     if other.version.is_some() {

@@ -4,7 +4,6 @@ use std::str::FromStr;
 pub mod cloud_image_username;
 use cloud_image_username::CloudImageUsername;
 pub mod kernel_url_argument;
-use kernel_url_argument::KernelUrlArgument;
 use crate::clones::Clones;
 use crate::codename::Codename;
 use crate::derives_from::DerivesFrom;
@@ -27,15 +26,12 @@ use crate::upgrades::Upgrades;
 use crate::variant::Variant;
 use crate::vendor::Vendor;
 use crate::version::Version;
+use kernel_url_argument::KernelUrlArgument;
 ///`<os/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Os {
     ///Unique identifier for the product
-    pub id: crate::ConstrainedString<
-        0usize,
-        18446744073709551615usize,
-        crate::RegexPattern0,
-    >,
+    pub id: crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
     ///The vendor of this product
     pub vendors: Vec<Vendor>,
     ///The name of this product
@@ -91,114 +87,89 @@ impl ToXml for Os {
     where
         W: std::io::Write,
     {
-        use quick_xml::events::{Event, BytesStart, BytesEnd, BytesText};
+        use quick_xml::events::{BytesEnd, BytesStart, BytesText, Event};
         let mut xml_start = BytesStart::new("os");
         {
             let elem = &self.id;
-            xml_start
-                .push_attribute((
-                    &b"id"[..],
-                    quick_xml::escape::escape(&elem.to_string()).as_bytes(),
-                ));
+            xml_start.push_attribute((
+                &b"id"[..],
+                quick_xml::escape::escape(&elem.to_string()).as_bytes(),
+            ));
         }
         let empty = {
-            true
-                && ({
-                    let elem = &self.vendors;
-                    elem.iter().all(|elem| false)
-                })
-                && ({
-                    let elem = &self.names;
-                    elem.iter().all(|elem| false)
-                })
-                && ({
-                    let elem = &self.short_ids;
-                    elem.iter().all(|elem| false)
-                })
-                && ({
-                    let elem = &self.version;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.codename;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.family;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.distro;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.release_date;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.eol_date;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.upgrades;
-                    elem.iter().all(|elem| false)
-                })
-                && ({
-                    let elem = &self.derives_froms;
-                    elem.iter().all(|elem| false)
-                })
-                && ({
-                    let elem = &self.clones;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.devices;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.release_status;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.variants;
-                    elem.iter().all(|elem| false)
-                })
-                && ({
-                    let elem = &self.resources;
-                    elem.iter().all(|elem| false)
-                })
-                && ({
-                    let elem = &self.media;
-                    elem.iter().all(|elem| false)
-                })
-                && ({
-                    let elem = &self.trees;
-                    elem.iter().all(|elem| false)
-                })
-                && ({
-                    let elem = &self.images;
-                    elem.iter().all(|elem| false)
-                })
-                && ({
-                    let elem = &self.installers;
-                    elem.iter().all(|elem| false)
-                })
-                && ({
-                    let elem = &self.drivers;
-                    elem.iter().all(|elem| false)
-                })
-                && ({
-                    let elem = &self.firmware;
-                    elem.iter().all(|elem| false)
-                })
-                && ({
-                    let elem = &self.kernel_url_argument;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.cloud_image_username;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
+            true && ({
+                let elem = &self.vendors;
+                elem.iter().all(|elem| false)
+            }) && ({
+                let elem = &self.names;
+                elem.iter().all(|elem| false)
+            }) && ({
+                let elem = &self.short_ids;
+                elem.iter().all(|elem| false)
+            }) && ({
+                let elem = &self.version;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.codename;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.family;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.distro;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.release_date;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.eol_date;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.upgrades;
+                elem.iter().all(|elem| false)
+            }) && ({
+                let elem = &self.derives_froms;
+                elem.iter().all(|elem| false)
+            }) && ({
+                let elem = &self.clones;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.devices;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.release_status;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.variants;
+                elem.iter().all(|elem| false)
+            }) && ({
+                let elem = &self.resources;
+                elem.iter().all(|elem| false)
+            }) && ({
+                let elem = &self.media;
+                elem.iter().all(|elem| false)
+            }) && ({
+                let elem = &self.trees;
+                elem.iter().all(|elem| false)
+            }) && ({
+                let elem = &self.images;
+                elem.iter().all(|elem| false)
+            }) && ({
+                let elem = &self.installers;
+                elem.iter().all(|elem| false)
+            }) && ({
+                let elem = &self.drivers;
+                elem.iter().all(|elem| false)
+            }) && ({
+                let elem = &self.firmware;
+                elem.iter().all(|elem| false)
+            }) && ({
+                let elem = &self.kernel_url_argument;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.cloud_image_username;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            })
         };
         if empty {
             writer.write_event(Event::Empty(xml_start))?;
@@ -357,18 +328,14 @@ impl Os {
     pub fn from_xml(node: &roxmltree::Node) -> Result<Self> {
         let mut builder = Self::builder();
         if let Some(val) = node.attribute("id") {
-            builder
-                .id(
-                    val
-                        .parse::<
-                            crate::ConstrainedString<
-                                0usize,
-                                18446744073709551615usize,
-                                crate::RegexPattern0,
-                            >,
-                        >()
-                        .map_err(|e| Error::ParseError("id", Box::new(e)))?,
-                )?;
+            builder.id(
+                val.parse::<crate::ConstrainedString<
+                    0usize,
+                    18446744073709551615usize,
+                    crate::RegexPattern0,
+                >>()
+                .map_err(|e| Error::ParseError("id", Box::new(e)))?,
+            )?;
         }
         for child in node.children() {
             match child.tag_name().name() {
@@ -439,17 +406,10 @@ impl Os {
                     builder.firmware(Firmware::from_xml(&child)?)?;
                 }
                 "kernel-url-argument" if KernelUrlArgument::from_xml(&child).is_ok() => {
-                    builder
-                        .kernel_url_argument(
-                            Some(KernelUrlArgument::from_xml(&child)?),
-                        )?;
+                    builder.kernel_url_argument(Some(KernelUrlArgument::from_xml(&child)?))?;
                 }
-                "cloud-image-username" if CloudImageUsername::from_xml(&child)
-                    .is_ok() => {
-                    builder
-                        .cloud_image_username(
-                            Some(CloudImageUsername::from_xml(&child)?),
-                        )?;
+                "cloud-image-username" if CloudImageUsername::from_xml(&child).is_ok() => {
+                    builder.cloud_image_username(Some(CloudImageUsername::from_xml(&child)?))?;
                 }
                 _ => continue,
             }
@@ -464,11 +424,8 @@ impl Os {
 }
 impl core::fmt::Display for Os {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> std::fmt::Result {
-        let mut writer = quick_xml::Writer::new_with_indent(
-            std::io::Cursor::new(Vec::new()),
-            b' ',
-            2,
-        );
+        let mut writer =
+            quick_xml::Writer::new_with_indent(std::io::Cursor::new(Vec::new()), b' ', 2);
         self.to_xml(&mut writer).expect("Failed to generate XML");
         let res = writer.into_inner().into_inner();
         let str = String::from_utf8(res).expect("Failed to convert bytes to string");
@@ -479,9 +436,8 @@ impl core::fmt::Display for Os {
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct OsBuilder {
     ///Unique identifier for the product
-    pub id: Option<
-        crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
-    >,
+    pub id:
+        Option<crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>>,
     ///The vendor of this product
     pub vendors: Vec<Vendor>,
     ///The name of this product
@@ -536,19 +492,11 @@ impl OsBuilder {
     pub fn id<T>(&mut self, id: T) -> Result<&mut Self>
     where
         T: TryInto<
-            crate::ConstrainedString<
-                0usize,
-                18446744073709551615usize,
-                crate::RegexPattern0,
-            >,
+            crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
         >,
         Error: From<
             <T as TryInto<
-                crate::ConstrainedString<
-                    0usize,
-                    18446744073709551615usize,
-                    crate::RegexPattern0,
-                >,
+                crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
             >>::Error,
         >,
     {
@@ -790,10 +738,7 @@ impl OsBuilder {
         Ok(self)
     }
     ///The argument to pass to kernel command line for tree-based installation
-    pub fn kernel_url_argument<T>(
-        &mut self,
-        kernel_url_argument: Option<T>,
-    ) -> Result<&mut Self>
+    pub fn kernel_url_argument<T>(&mut self, kernel_url_argument: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<KernelUrlArgument>,
         Error: From<<T as TryInto<KernelUrlArgument>>::Error>,
@@ -806,10 +751,7 @@ impl OsBuilder {
         Ok(self)
     }
     ///The username to pass to cloud-init
-    pub fn cloud_image_username<T>(
-        &mut self,
-        cloud_image_username: Option<T>,
-    ) -> Result<&mut Self>
+    pub fn cloud_image_username<T>(&mut self, cloud_image_username: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<CloudImageUsername>,
         Error: From<<T as TryInto<CloudImageUsername>>::Error>,
@@ -822,13 +764,15 @@ impl OsBuilder {
         Ok(self)
     }
     /**
-            Attempt to build [`Os`].
+    Attempt to build [`Os`].
 
-            If the element is not valid, an error is returned.
-            */
+    If the element is not valid, an error is returned.
+    */
     pub fn build(&self) -> Result<Os> {
         let id = Clone::clone(
-            self.id.as_ref().ok_or(Error::BuilderMissingField("os", "id"))?,
+            self.id
+                .as_ref()
+                .ok_or(Error::BuilderMissingField("os", "id"))?,
         );
         let vendors = if self.vendors.is_empty() {
             return Err(Error::BuilderMissingField("os", "vendors"));

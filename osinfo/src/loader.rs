@@ -4,8 +4,8 @@ use std::collections::{HashMap, HashSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use osinfo_xml::libosinfo::entry::Entry;
 use osinfo_xml::Libosinfo;
+use osinfo_xml::libosinfo::entry::Entry;
 use rayon::prelude::*;
 use tracing::{debug, info, instrument, trace, warn};
 use walkdir::WalkDir;
@@ -266,15 +266,14 @@ impl Loader {
 
     /// Load from system location ($OSINFO_SYSTEM_DIR or /usr/share/osinfo).
     pub fn load_system(&mut self) -> Result<()> {
-        let path = std::env::var("OSINFO_SYSTEM_DIR")
-            .unwrap_or_else(|_| "/usr/share/osinfo".to_string());
+        let path =
+            std::env::var("OSINFO_SYSTEM_DIR").unwrap_or_else(|_| "/usr/share/osinfo".to_string());
         self.load_path(path)
     }
 
     /// Load from local location ($OSINFO_LOCAL_DIR or /etc/osinfo).
     pub fn load_local(&mut self) -> Result<()> {
-        let path =
-            std::env::var("OSINFO_LOCAL_DIR").unwrap_or_else(|_| "/etc/osinfo".to_string());
+        let path = std::env::var("OSINFO_LOCAL_DIR").unwrap_or_else(|_| "/etc/osinfo".to_string());
         self.load_path(path)
     }
 
@@ -714,12 +713,12 @@ impl Loader {
         // Parse all files in parallel
         let parsed_results: Vec<_> = files_to_parse
             .par_iter()
-            .filter_map(|(entity_path, file, is_augmenting)| {
-                match parse_entity_file(&file.path) {
+            .filter_map(
+                |(entity_path, file, is_augmenting)| match parse_entity_file(&file.path) {
                     Some(entries) => Some(((*entity_path).clone(), entries, *is_augmenting)),
                     None => None,
-                }
-            })
+                },
+            )
             .collect();
 
         debug!(parsed = parsed_results.len(), "Finished parallel parsing");
@@ -1044,7 +1043,8 @@ fn parse_hwdata_pci(content: &str) -> Vec<HwDeviceEntry> {
                 if let Some((device_id, device_name)) = line.split_once("  ") {
                     let device_id = device_id.trim();
                     if device_id.len() == 4 && device_id.chars().all(|c| c.is_ascii_hexdigit()) {
-                        let entity_id = format!("http://pcisig.com/pci/{}/{}", vendor_id, device_id);
+                        let entity_id =
+                            format!("http://pcisig.com/pci/{}/{}", vendor_id, device_id);
                         entries.push(HwDeviceEntry {
                             entity_id,
                             device_name: device_name.trim().to_string(),
@@ -1213,25 +1213,31 @@ fn create_hw_device(
     entry: &HwDeviceEntry,
     bus_type: HwBusType,
 ) -> std::result::Result<osinfo_xml::device::Device, osinfo_xml::Error> {
-    use osinfo_xml::device::bus_type::bus_type_choice::BusTypeChoice;
+    use osinfo_xml::ToXml;
+    use osinfo_xml::device::Device;
     use osinfo_xml::device::bus_type::BusType;
+    use osinfo_xml::device::bus_type::bus_type_choice::BusTypeChoice;
     use osinfo_xml::device::name::Name;
     use osinfo_xml::device::product::Product;
-    use osinfo_xml::device::product_id::product_id_choice::ProductIdChoice;
     use osinfo_xml::device::product_id::ProductId;
+    use osinfo_xml::device::product_id::product_id_choice::ProductIdChoice;
     use osinfo_xml::device::vendor::Vendor;
     use osinfo_xml::device::vendor_id::VendorId;
-    use osinfo_xml::device::Device;
-    use osinfo_xml::ToXml;
 
     let name_elem = Name::builder().value(entry.device_name.trim())?.build()?;
-    let vendor_elem = Vendor::builder().value(entry.vendor_name.as_str())?.build()?;
+    let vendor_elem = Vendor::builder()
+        .value(entry.vendor_name.as_str())?
+        .build()?;
 
     // Create vendor_id element
-    let vendor_id_elem = VendorId::builder().value(entry.vendor_id.as_str())?.build()?;
+    let vendor_id_elem = VendorId::builder()
+        .value(entry.vendor_id.as_str())?
+        .build()?;
 
     // Create product element (same as device name from pci.ids/usb.ids)
-    let product_elem = Product::builder().value(entry.device_name.trim())?.build()?;
+    let product_elem = Product::builder()
+        .value(entry.device_name.trim())?
+        .build()?;
 
     // Create product_id element
     let product_id_elem = ProductId::builder()
@@ -1243,7 +1249,9 @@ fn create_hw_device(
         HwBusType::Pci => BusTypeChoice::Pci,
         HwBusType::Usb => BusTypeChoice::Usb,
     };
-    let bus_type_elem = BusType::builder().bus_type_choice(bus_type_choice)?.build()?;
+    let bus_type_elem = BusType::builder()
+        .bus_type_choice(bus_type_choice)?
+        .build()?;
 
     let mut device = Device::builder()
         .id(entry.entity_id.as_str())?

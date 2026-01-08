@@ -15,23 +15,21 @@ impl ToXml for Entry {
     where
         W: std::io::Write,
     {
-        use quick_xml::events::{Event, BytesStart, BytesEnd, BytesText};
+        use quick_xml::events::{BytesEnd, BytesStart, BytesText, Event};
         let mut xml_start = BytesStart::new("entry");
         {
             let elem = &self.inval;
-            xml_start
-                .push_attribute((
-                    &b"inval"[..],
-                    quick_xml::escape::escape(&elem.to_string()).as_bytes(),
-                ));
+            xml_start.push_attribute((
+                &b"inval"[..],
+                quick_xml::escape::escape(&elem.to_string()).as_bytes(),
+            ));
         }
         {
             let elem = &self.outval;
-            xml_start
-                .push_attribute((
-                    &b"outval"[..],
-                    quick_xml::escape::escape(&elem.to_string()).as_bytes(),
-                ));
+            xml_start.push_attribute((
+                &b"outval"[..],
+                quick_xml::escape::escape(&elem.to_string()).as_bytes(),
+            ));
         }
         let empty = { true };
         if empty {
@@ -67,11 +65,8 @@ impl Entry {
 }
 impl core::fmt::Display for Entry {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> std::fmt::Result {
-        let mut writer = quick_xml::Writer::new_with_indent(
-            std::io::Cursor::new(Vec::new()),
-            b' ',
-            2,
-        );
+        let mut writer =
+            quick_xml::Writer::new_with_indent(std::io::Cursor::new(Vec::new()), b' ', 2);
         self.to_xml(&mut writer).expect("Failed to generate XML");
         let res = writer.into_inner().into_inner();
         let str = String::from_utf8(res).expect("Failed to convert bytes to string");
@@ -106,16 +101,20 @@ impl EntryBuilder {
         Ok(self)
     }
     /**
-            Attempt to build [`Entry`].
+    Attempt to build [`Entry`].
 
-            If the element is not valid, an error is returned.
-            */
+    If the element is not valid, an error is returned.
+    */
     pub fn build(&self) -> Result<Entry> {
         let inval = Clone::clone(
-            self.inval.as_ref().ok_or(Error::BuilderMissingField("entry", "inval"))?,
+            self.inval
+                .as_ref()
+                .ok_or(Error::BuilderMissingField("entry", "inval"))?,
         );
         let outval = Clone::clone(
-            self.outval.as_ref().ok_or(Error::BuilderMissingField("entry", "outval"))?,
+            self.outval
+                .as_ref()
+                .ok_or(Error::BuilderMissingField("entry", "outval"))?,
         );
         Ok(Entry { inval, outval })
     }

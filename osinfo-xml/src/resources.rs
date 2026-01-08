@@ -8,9 +8,9 @@ use minimum::Minimum;
 pub mod network_install;
 use network_install::NetworkInstall;
 pub mod recommended;
-use recommended::Recommended;
 use crate::archnamesorall::Archnamesorall;
 use crate::bool::Bool;
+use recommended::Recommended;
 ///`<resources/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Resources {
@@ -33,44 +33,38 @@ impl ToXml for Resources {
     where
         W: std::io::Write,
     {
-        use quick_xml::events::{Event, BytesStart, BytesEnd, BytesText};
+        use quick_xml::events::{BytesEnd, BytesStart, BytesText, Event};
         let mut xml_start = BytesStart::new("resources");
         {
             let elem = &self.arch;
-            xml_start
-                .push_attribute((
-                    &b"arch"[..],
-                    quick_xml::escape::escape(&elem.to_string()).as_bytes(),
-                ));
+            xml_start.push_attribute((
+                &b"arch"[..],
+                quick_xml::escape::escape(&elem.to_string()).as_bytes(),
+            ));
         }
         {
             let elem = &self.inherit;
             if let Some(elem) = elem {
-                xml_start
-                    .push_attribute((
-                        &b"inherit"[..],
-                        quick_xml::escape::escape(&elem.to_string()).as_bytes(),
-                    ));
+                xml_start.push_attribute((
+                    &b"inherit"[..],
+                    quick_xml::escape::escape(&elem.to_string()).as_bytes(),
+                ));
             }
         }
         let empty = {
-            true
-                && ({
-                    let elem = &self.network_install;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.minimum;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.recommended;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.maximum;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
+            true && ({
+                let elem = &self.network_install;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.minimum;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.recommended;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.maximum;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            })
         };
         if empty {
             writer.write_event(Event::Empty(xml_start))?;
@@ -141,11 +135,8 @@ impl Resources {
 }
 impl core::fmt::Display for Resources {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> std::fmt::Result {
-        let mut writer = quick_xml::Writer::new_with_indent(
-            std::io::Cursor::new(Vec::new()),
-            b' ',
-            2,
-        );
+        let mut writer =
+            quick_xml::Writer::new_with_indent(std::io::Cursor::new(Vec::new()), b' ', 2);
         self.to_xml(&mut writer).expect("Failed to generate XML");
         let res = writer.into_inner().into_inner();
         let str = String::from_utf8(res).expect("Failed to convert bytes to string");
@@ -244,13 +235,15 @@ impl ResourcesBuilder {
         Ok(self)
     }
     /**
-            Attempt to build [`Resources`].
+    Attempt to build [`Resources`].
 
-            If the element is not valid, an error is returned.
-            */
+    If the element is not valid, an error is returned.
+    */
     pub fn build(&self) -> Result<Resources> {
         let arch = Clone::clone(
-            self.arch.as_ref().ok_or(Error::BuilderMissingField("resources", "arch"))?,
+            self.arch
+                .as_ref()
+                .ok_or(Error::BuilderMissingField("resources", "arch"))?,
         );
         let inherit = Clone::clone(&self.inherit);
         let network_install = Clone::clone(&self.network_install);

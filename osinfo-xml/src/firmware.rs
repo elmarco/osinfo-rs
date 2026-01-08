@@ -1,9 +1,9 @@
 //!A firmware representation used to boot a guest operating system
-use crate::{Error, Result, ToXml};
-use std::str::FromStr;
 use crate::archnames::Archnames;
 use crate::bool::Bool;
 use crate::firmware_types::FirmwareTypes;
+use crate::{Error, Result, ToXml};
+use std::str::FromStr;
 ///`<firmware/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Firmware {
@@ -20,32 +20,29 @@ impl ToXml for Firmware {
     where
         W: std::io::Write,
     {
-        use quick_xml::events::{Event, BytesStart, BytesEnd, BytesText};
+        use quick_xml::events::{BytesEnd, BytesStart, BytesText, Event};
         let mut xml_start = BytesStart::new("firmware");
         {
             let elem = &self.arch;
-            xml_start
-                .push_attribute((
-                    &b"arch"[..],
-                    quick_xml::escape::escape(&elem.to_string()).as_bytes(),
-                ));
+            xml_start.push_attribute((
+                &b"arch"[..],
+                quick_xml::escape::escape(&elem.to_string()).as_bytes(),
+            ));
         }
         {
             let elem = &self.r#type;
-            xml_start
-                .push_attribute((
-                    &b"type"[..],
-                    quick_xml::escape::escape(&elem.to_string()).as_bytes(),
-                ));
+            xml_start.push_attribute((
+                &b"type"[..],
+                quick_xml::escape::escape(&elem.to_string()).as_bytes(),
+            ));
         }
         {
             let elem = &self.supported;
             if let Some(elem) = elem {
-                xml_start
-                    .push_attribute((
-                        &b"supported"[..],
-                        quick_xml::escape::escape(&elem.to_string()).as_bytes(),
-                    ));
+                xml_start.push_attribute((
+                    &b"supported"[..],
+                    quick_xml::escape::escape(&elem.to_string()).as_bytes(),
+                ));
             }
         }
         let empty = { true };
@@ -85,11 +82,8 @@ impl Firmware {
 }
 impl core::fmt::Display for Firmware {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> std::fmt::Result {
-        let mut writer = quick_xml::Writer::new_with_indent(
-            std::io::Cursor::new(Vec::new()),
-            b' ',
-            2,
-        );
+        let mut writer =
+            quick_xml::Writer::new_with_indent(std::io::Cursor::new(Vec::new()), b' ', 2);
         self.to_xml(&mut writer).expect("Failed to generate XML");
         let res = writer.into_inner().into_inner();
         let str = String::from_utf8(res).expect("Failed to convert bytes to string");
@@ -139,16 +133,20 @@ impl FirmwareBuilder {
         Ok(self)
     }
     /**
-            Attempt to build [`Firmware`].
+    Attempt to build [`Firmware`].
 
-            If the element is not valid, an error is returned.
-            */
+    If the element is not valid, an error is returned.
+    */
     pub fn build(&self) -> Result<Firmware> {
         let arch = Clone::clone(
-            self.arch.as_ref().ok_or(Error::BuilderMissingField("firmware", "arch"))?,
+            self.arch
+                .as_ref()
+                .ok_or(Error::BuilderMissingField("firmware", "arch"))?,
         );
         let r#type = Clone::clone(
-            self.r#type.as_ref().ok_or(Error::BuilderMissingField("firmware", "r#type"))?,
+            self.r#type
+                .as_ref()
+                .ok_or(Error::BuilderMissingField("firmware", "r#type"))?,
         );
         let supported = Clone::clone(&self.supported);
         Ok(Firmware {

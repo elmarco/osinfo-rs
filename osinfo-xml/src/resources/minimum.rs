@@ -1,10 +1,10 @@
 //!Minimum resources required to run the OS
-use crate::{Error, Result, ToXml};
-use std::str::FromStr;
 use crate::cpu::Cpu;
 use crate::n_cpus::NCpus;
 use crate::ram::Ram;
 use crate::storage::Storage;
+use crate::{Error, Result, ToXml};
+use std::str::FromStr;
 ///`<minimum/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Minimum {
@@ -23,26 +23,22 @@ impl ToXml for Minimum {
     where
         W: std::io::Write,
     {
-        use quick_xml::events::{Event, BytesStart, BytesEnd, BytesText};
+        use quick_xml::events::{BytesEnd, BytesStart, BytesText, Event};
         let mut xml_start = BytesStart::new("minimum");
         let empty = {
-            true
-                && ({
-                    let elem = &self.cpu;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.n_cpus;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.ram;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.storage;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
+            true && ({
+                let elem = &self.cpu;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.n_cpus;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.ram;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.storage;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            })
         };
         if empty {
             writer.write_event(Event::Empty(xml_start))?;
@@ -107,11 +103,8 @@ impl Minimum {
 }
 impl core::fmt::Display for Minimum {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> std::fmt::Result {
-        let mut writer = quick_xml::Writer::new_with_indent(
-            std::io::Cursor::new(Vec::new()),
-            b' ',
-            2,
-        );
+        let mut writer =
+            quick_xml::Writer::new_with_indent(std::io::Cursor::new(Vec::new()), b' ', 2);
         self.to_xml(&mut writer).expect("Failed to generate XML");
         let res = writer.into_inner().into_inner();
         let str = String::from_utf8(res).expect("Failed to convert bytes to string");
@@ -137,7 +130,11 @@ impl MinimumBuilder {
         T: TryInto<Cpu>,
         Error: From<<T as TryInto<Cpu>>::Error>,
     {
-        self.cpu = if let Some(cpu) = cpu { Some(cpu.try_into()?) } else { None };
+        self.cpu = if let Some(cpu) = cpu {
+            Some(cpu.try_into()?)
+        } else {
+            None
+        };
         Ok(self)
     }
     ///The number of CPUs
@@ -159,7 +156,11 @@ impl MinimumBuilder {
         T: TryInto<Ram>,
         Error: From<<T as TryInto<Ram>>::Error>,
     {
-        self.ram = if let Some(ram) = ram { Some(ram.try_into()?) } else { None };
+        self.ram = if let Some(ram) = ram {
+            Some(ram.try_into()?)
+        } else {
+            None
+        };
         Ok(self)
     }
     ///The amount of storage in bytes
@@ -176,10 +177,10 @@ impl MinimumBuilder {
         Ok(self)
     }
     /**
-            Attempt to build [`Minimum`].
+    Attempt to build [`Minimum`].
 
-            If the element is not valid, an error is returned.
-            */
+    If the element is not valid, an error is returned.
+    */
     pub fn build(&self) -> Result<Minimum> {
         let cpu = Clone::clone(&self.cpu);
         let n_cpus = Clone::clone(&self.n_cpus);

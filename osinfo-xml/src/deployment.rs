@@ -4,17 +4,13 @@ use std::str::FromStr;
 pub mod os;
 use os::Os;
 pub mod platform;
-use platform::Platform;
 use crate::devices::Devices;
+use platform::Platform;
 ///`<deployment/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Deployment {
     ///Unique identifier for the deployment
-    pub id: crate::ConstrainedString<
-        0usize,
-        18446744073709551615usize,
-        crate::RegexPattern0,
-    >,
+    pub id: crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
     ///The operating system to be deployed
     pub os: Os,
     ///The platform to deploy on
@@ -28,30 +24,26 @@ impl ToXml for Deployment {
     where
         W: std::io::Write,
     {
-        use quick_xml::events::{Event, BytesStart, BytesEnd, BytesText};
+        use quick_xml::events::{BytesEnd, BytesStart, BytesText, Event};
         let mut xml_start = BytesStart::new("deployment");
         {
             let elem = &self.id;
-            xml_start
-                .push_attribute((
-                    &b"id"[..],
-                    quick_xml::escape::escape(&elem.to_string()).as_bytes(),
-                ));
+            xml_start.push_attribute((
+                &b"id"[..],
+                quick_xml::escape::escape(&elem.to_string()).as_bytes(),
+            ));
         }
         let empty = {
-            true
-                && ({
-                    let elem = &self.os;
-                    false
-                })
-                && ({
-                    let elem = &self.platform;
-                    false
-                })
-                && ({
-                    let elem = &self.devices;
-                    false
-                })
+            true && ({
+                let elem = &self.os;
+                false
+            }) && ({
+                let elem = &self.platform;
+                false
+            }) && ({
+                let elem = &self.devices;
+                false
+            })
         };
         if empty {
             writer.write_event(Event::Empty(xml_start))?;
@@ -78,18 +70,14 @@ impl Deployment {
     pub fn from_xml(node: &roxmltree::Node) -> Result<Self> {
         let mut builder = Self::builder();
         if let Some(val) = node.attribute("id") {
-            builder
-                .id(
-                    val
-                        .parse::<
-                            crate::ConstrainedString<
-                                0usize,
-                                18446744073709551615usize,
-                                crate::RegexPattern0,
-                            >,
-                        >()
-                        .map_err(|e| Error::ParseError("id", Box::new(e)))?,
-                )?;
+            builder.id(
+                val.parse::<crate::ConstrainedString<
+                    0usize,
+                    18446744073709551615usize,
+                    crate::RegexPattern0,
+                >>()
+                .map_err(|e| Error::ParseError("id", Box::new(e)))?,
+            )?;
         }
         for child in node.children() {
             match child.tag_name().name() {
@@ -115,11 +103,8 @@ impl Deployment {
 }
 impl core::fmt::Display for Deployment {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> std::fmt::Result {
-        let mut writer = quick_xml::Writer::new_with_indent(
-            std::io::Cursor::new(Vec::new()),
-            b' ',
-            2,
-        );
+        let mut writer =
+            quick_xml::Writer::new_with_indent(std::io::Cursor::new(Vec::new()), b' ', 2);
         self.to_xml(&mut writer).expect("Failed to generate XML");
         let res = writer.into_inner().into_inner();
         let str = String::from_utf8(res).expect("Failed to convert bytes to string");
@@ -130,9 +115,8 @@ impl core::fmt::Display for Deployment {
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct DeploymentBuilder {
     ///Unique identifier for the deployment
-    pub id: Option<
-        crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
-    >,
+    pub id:
+        Option<crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>>,
     ///The operating system to be deployed
     pub os: Option<Os>,
     ///The platform to deploy on
@@ -145,19 +129,11 @@ impl DeploymentBuilder {
     pub fn id<T>(&mut self, id: T) -> Result<&mut Self>
     where
         T: TryInto<
-            crate::ConstrainedString<
-                0usize,
-                18446744073709551615usize,
-                crate::RegexPattern0,
-            >,
+            crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
         >,
         Error: From<
             <T as TryInto<
-                crate::ConstrainedString<
-                    0usize,
-                    18446744073709551615usize,
-                    crate::RegexPattern0,
-                >,
+                crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern0>,
             >>::Error,
         >,
     {
@@ -192,26 +168,28 @@ impl DeploymentBuilder {
         Ok(self)
     }
     /**
-            Attempt to build [`Deployment`].
+    Attempt to build [`Deployment`].
 
-            If the element is not valid, an error is returned.
-            */
+    If the element is not valid, an error is returned.
+    */
     pub fn build(&self) -> Result<Deployment> {
         let id = Clone::clone(
-            self.id.as_ref().ok_or(Error::BuilderMissingField("deployment", "id"))?,
+            self.id
+                .as_ref()
+                .ok_or(Error::BuilderMissingField("deployment", "id"))?,
         );
         let os = Clone::clone(
-            self.os.as_ref().ok_or(Error::BuilderMissingField("deployment", "os"))?,
+            self.os
+                .as_ref()
+                .ok_or(Error::BuilderMissingField("deployment", "os"))?,
         );
         let platform = Clone::clone(
-            self
-                .platform
+            self.platform
                 .as_ref()
                 .ok_or(Error::BuilderMissingField("deployment", "platform"))?,
         );
         let devices = Clone::clone(
-            self
-                .devices
+            self.devices
                 .as_ref()
                 .ok_or(Error::BuilderMissingField("deployment", "devices"))?,
         );

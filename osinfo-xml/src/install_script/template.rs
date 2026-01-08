@@ -15,18 +15,17 @@ impl ToXml for Template {
     where
         W: std::io::Write,
     {
-        use quick_xml::events::{Event, BytesStart, BytesEnd, BytesText};
+        use quick_xml::events::{BytesEnd, BytesStart, BytesText, Event};
         let mut xml_start = BytesStart::new("template");
         {
             let elem = &self.template_choice;
             elem.to_xml_attr(&mut xml_start)?;
         }
         let empty = {
-            true
-                && ({
-                    let elem = &self.template_choice;
-                    elem.is_empty()
-                })
+            true && ({
+                let elem = &self.template_choice;
+                elem.is_empty()
+            })
         };
         if empty {
             writer.write_event(Event::Empty(xml_start))?;
@@ -63,11 +62,8 @@ impl Template {
 }
 impl core::fmt::Display for Template {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> std::fmt::Result {
-        let mut writer = quick_xml::Writer::new_with_indent(
-            std::io::Cursor::new(Vec::new()),
-            b' ',
-            2,
-        );
+        let mut writer =
+            quick_xml::Writer::new_with_indent(std::io::Cursor::new(Vec::new()), b' ', 2);
         self.to_xml(&mut writer).expect("Failed to generate XML");
         let res = writer.into_inner().into_inner();
         let str = String::from_utf8(res).expect("Failed to convert bytes to string");
@@ -91,14 +87,13 @@ impl TemplateBuilder {
         Ok(self)
     }
     /**
-            Attempt to build [`Template`].
+    Attempt to build [`Template`].
 
-            If the element is not valid, an error is returned.
-            */
+    If the element is not valid, an error is returned.
+    */
     pub fn build(&self) -> Result<Template> {
         let template_choice = Clone::clone(
-            self
-                .template_choice
+            self.template_choice
                 .as_ref()
                 .ok_or(Error::BuilderMissingField("template", "template_choice"))?,
         );

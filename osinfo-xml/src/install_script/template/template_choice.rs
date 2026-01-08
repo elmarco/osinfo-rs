@@ -32,11 +32,8 @@ impl ToXml for TemplateChoice {
 }
 impl core::fmt::Display for TemplateChoice {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> std::fmt::Result {
-        let mut writer = quick_xml::Writer::new_with_indent(
-            std::io::Cursor::new(Vec::new()),
-            b' ',
-            2,
-        );
+        let mut writer =
+            quick_xml::Writer::new_with_indent(std::io::Cursor::new(Vec::new()), b' ', 2);
         self.to_xml(&mut writer).expect("Failed to generate XML");
         let res = writer.into_inner().into_inner();
         let str = String::from_utf8(res).expect("Failed to convert bytes to string");
@@ -57,14 +54,12 @@ impl TemplateChoice {
                 break;
             };
             match child.node_type() {
-                roxmltree::NodeType::Element => {
-                    match child.tag_name().name() {
-                        _ if child.is_element() => {
-                            builder.any_element(crate::AnyElement::from_xml(&child)?)?;
-                        }
-                        _ => {}
+                roxmltree::NodeType::Element => match child.tag_name().name() {
+                    _ if child.is_element() => {
+                        builder.any_element(crate::AnyElement::from_xml(&child)?)?;
                     }
-                }
+                    _ => {}
+                },
                 roxmltree::NodeType::Text => {
                     if let Some(val) = child.text() {
                         match val {
@@ -78,10 +73,7 @@ impl TemplateChoice {
         }
         builder.build()
     }
-    pub fn to_xml_attr(
-        &self,
-        xml_start: &mut quick_xml::events::BytesStart<'_>,
-    ) -> Result<()> {
+    pub fn to_xml_attr(&self, xml_start: &mut quick_xml::events::BytesStart<'_>) -> Result<()> {
         match self {
             Self::AnyElement(any_element) => {
                 let elem = any_element;
@@ -90,11 +82,10 @@ impl TemplateChoice {
                 let elem = uri;
                 {
                     let elem = uri;
-                    xml_start
-                        .push_attribute((
-                            &b"uri"[..],
-                            quick_xml::escape::escape(&elem.to_string()).as_bytes(),
-                        ));
+                    xml_start.push_attribute((
+                        &b"uri"[..],
+                        quick_xml::escape::escape(&elem.to_string()).as_bytes(),
+                    ));
                 }
             }
         }
@@ -140,11 +131,9 @@ impl TemplateChoiceBuilder {
             });
         }
         if self.any_element.is_some() {
-            return Ok(
-                TemplateChoice::AnyElement(
-                    Clone::clone(&self.any_element.as_ref().unwrap()),
-                ),
-            );
+            return Ok(TemplateChoice::AnyElement(Clone::clone(
+                &self.any_element.as_ref().unwrap(),
+            )));
         }
         Err(Error::BuilderVariant("TemplateChoice"))
     }

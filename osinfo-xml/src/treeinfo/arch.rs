@@ -13,14 +13,13 @@ impl ToXml for Arch {
     where
         W: std::io::Write,
     {
-        use quick_xml::events::{Event, BytesStart, BytesEnd, BytesText};
+        use quick_xml::events::{BytesEnd, BytesStart, BytesText, Event};
         let mut xml_start = BytesStart::new("arch");
         let empty = {
-            true
-                && ({
-                    let elem = &self.value;
-                    false
-                })
+            true && ({
+                let elem = &self.value;
+                false
+            })
         };
         if empty {
             writer.write_event(Event::Empty(xml_start))?;
@@ -55,11 +54,8 @@ impl Arch {
 }
 impl core::fmt::Display for Arch {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> std::fmt::Result {
-        let mut writer = quick_xml::Writer::new_with_indent(
-            std::io::Cursor::new(Vec::new()),
-            b' ',
-            2,
-        );
+        let mut writer =
+            quick_xml::Writer::new_with_indent(std::io::Cursor::new(Vec::new()), b' ', 2);
         self.to_xml(&mut writer).expect("Failed to generate XML");
         let res = writer.into_inner().into_inner();
         let str = String::from_utf8(res).expect("Failed to convert bytes to string");
@@ -83,13 +79,15 @@ impl ArchBuilder {
         Ok(self)
     }
     /**
-            Attempt to build [`Arch`].
+    Attempt to build [`Arch`].
 
-            If the element is not valid, an error is returned.
-            */
+    If the element is not valid, an error is returned.
+    */
     pub fn build(&self) -> Result<Arch> {
         let value = Clone::clone(
-            self.value.as_ref().ok_or(Error::BuilderMissingField("arch", "value"))?,
+            self.value
+                .as_ref()
+                .ok_or(Error::BuilderMissingField("arch", "value"))?,
         );
         Ok(Arch { value })
     }

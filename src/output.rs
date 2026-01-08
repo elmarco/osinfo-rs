@@ -151,7 +151,11 @@ where
     // Only truncate to terminal width when outputting to a terminal
     if std::io::stdout().is_terminal() {
         let (width, _) = get_terminal_size();
-        table.with(Width::truncate(width).priority(Priority::max(true)).suffix("…"));
+        table.with(
+            Width::truncate(width)
+                .priority(Priority::max(true))
+                .suffix("…"),
+        );
     }
 
     table.to_string()

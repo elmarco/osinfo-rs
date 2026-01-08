@@ -3,7 +3,7 @@
 use std::sync::Arc;
 
 use clap::{Args, ValueEnum};
-use osinfo::{load_default, Database, Datamap, Deployment, Device, InstallScript, Os, Platform};
+use osinfo::{Database, Datamap, Deployment, Device, InstallScript, Os, Platform, load_default};
 use tracing::{debug, info, instrument};
 
 use crate::output::{OutputFormat, output_results};
@@ -207,16 +207,31 @@ fn get_device_property(device: &Device, prop: &str) -> Option<String> {
         "vendor" => device.vendors.first().map(|v| v.value.to_string()),
         "vendor-id" => device.vendor_id.as_ref().map(|v| v.value.to_string()),
         "product" => device.product.as_ref().map(|p| p.value.to_string()),
-        "product-id" => device.product_id.as_ref().map(|p| p.product_id_choice.to_string()),
+        "product-id" => device
+            .product_id
+            .as_ref()
+            .map(|p| p.product_id_choice.to_string()),
         "class" => device.class.as_ref().map(|c| c.class_choice.to_string()),
-        "bus-type" => device.bus_type.as_ref().map(|b| b.bus_type_choice.to_string()),
+        "bus-type" => device
+            .bus_type
+            .as_ref()
+            .map(|b| b.bus_type_choice.to_string()),
         "id" => Some(device.id.to_string()),
         _ => None,
     }
 }
 
 fn query_device(db: &Database, args: &QueryArgs) -> anyhow::Result<()> {
-    let default_fields = vec!["vendor", "vendor-id", "product", "product-id", "name", "class", "bus-type", "id"];
+    let default_fields = vec![
+        "vendor",
+        "vendor-id",
+        "product",
+        "product-id",
+        "name",
+        "class",
+        "bus-type",
+        "id",
+    ];
     let all_fields = default_fields.clone();
 
     let fields: Vec<&str> = if args.all_fields {
@@ -340,7 +355,10 @@ fn get_install_script_property(script: &InstallScript, prop: &str) -> Option<Str
     match prop {
         "id" => Some(script.id.to_string()),
         "profile" => Some(script.profile.value.to_string()),
-        "expected-filename" => script.expected_filename.as_ref().map(|f| f.value.to_string()),
+        "expected-filename" => script
+            .expected_filename
+            .as_ref()
+            .map(|f| f.value.to_string()),
         _ => None,
     }
 }

@@ -73,8 +73,7 @@ pub enum Error {
     #[error("Failed to parse '{0}': {1}")]
     ParseError(
         &'static str,
-        #[source]
-        Box<dyn std::error::Error + Send + Sync + 'static>,
+        #[source] Box<dyn std::error::Error + Send + Sync + 'static>,
     ),
 }
 impl From<std::convert::Infallible> for Error {
@@ -181,11 +180,7 @@ pub struct ConstrainedString<
     value: String,
     _phantom: std::marker::PhantomData<P>,
 }
-impl<
-    const MIN: usize,
-    const MAX: usize,
-    P: RegexPattern,
-> ConstrainedString<MIN, MAX, P> {
+impl<const MIN: usize, const MAX: usize, P: RegexPattern> ConstrainedString<MIN, MAX, P> {
     pub const NO_MIN_CONSTRAINT: usize = 0;
     pub const NO_MAX_CONSTRAINT: usize = usize::MAX;
     pub fn try_new(value: impl Into<String>) -> Result<Self> {
@@ -212,8 +207,8 @@ impl<
             return Ok(());
         }
 
-        let registry = REGEX_REGISTRY
-            .get_or_init(|| std::sync::RwLock::new(std::collections::HashMap::new()));
+        let registry =
+            REGEX_REGISTRY.get_or_init(|| std::sync::RwLock::new(std::collections::HashMap::new()));
 
         // Try read-only access first (fast path for cached regexes)
         {
@@ -253,33 +248,38 @@ impl<
     }
 }
 impl<const MIN: usize, const MAX: usize, P: RegexPattern> std::ops::Deref
-for ConstrainedString<MIN, MAX, P> {
+    for ConstrainedString<MIN, MAX, P>
+{
     type Target = str;
     fn deref(&self) -> &Self::Target {
         &self.value
     }
 }
 impl<const MIN: usize, const MAX: usize, P: RegexPattern> std::fmt::Display
-for ConstrainedString<MIN, MAX, P> {
+    for ConstrainedString<MIN, MAX, P>
+{
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.value)
     }
 }
 impl<const MIN: usize, const MAX: usize, P: RegexPattern> AsRef<str>
-for ConstrainedString<MIN, MAX, P> {
+    for ConstrainedString<MIN, MAX, P>
+{
     fn as_ref(&self) -> &str {
         &self.value
     }
 }
 impl<const MIN: usize, const MAX: usize, P: RegexPattern> std::str::FromStr
-for ConstrainedString<MIN, MAX, P> {
+    for ConstrainedString<MIN, MAX, P>
+{
     type Err = Error;
     fn from_str(s: &str) -> Result<Self> {
         Self::try_new(s)
     }
 }
 impl<const MIN: usize, const MAX: usize, P: RegexPattern> TryFrom<&str>
-for ConstrainedString<MIN, MAX, P> {
+    for ConstrainedString<MIN, MAX, P>
+{
     type Error = Error;
     fn try_from(s: &str) -> Result<Self> {
         Self::try_new(s)
@@ -343,7 +343,7 @@ impl ToXml for AnyElement {
     where
         W: std::io::Write,
     {
-        use quick_xml::events::{Event, BytesStart, BytesEnd, BytesText};
+        use quick_xml::events::{BytesEnd, BytesStart, BytesText, Event};
         let mut start = BytesStart::new(&self.name);
         if let Some(ns) = &self.namespace {
             start.push_attribute(("xmlns", ns.as_str()));
@@ -385,11 +385,7 @@ impl AnyElementBuilder {
         self.namespace = Some(namespace.into());
         self
     }
-    pub fn attribute(
-        mut self,
-        name: impl Into<String>,
-        value: impl Into<String>,
-    ) -> Self {
+    pub fn attribute(mut self, name: impl Into<String>, value: impl Into<String>) -> Self {
         self.attributes.push((name.into(), value.into()));
         self
     }
@@ -407,7 +403,9 @@ impl AnyElementBuilder {
     }
     pub fn build(self) -> Result<AnyElement> {
         Ok(AnyElement {
-            name: self.name.ok_or(Error::BuilderMissingField("AnyElement", "name"))?,
+            name: self
+                .name
+                .ok_or(Error::BuilderMissingField("AnyElement", "name"))?,
             namespace: self.namespace,
             attributes: self.attributes,
             children: self.children,

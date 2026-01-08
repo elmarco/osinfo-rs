@@ -4,9 +4,7 @@ use std::str::FromStr;
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum Bool {
     ///Boolean data (true or false)
-    Value(
-        crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern4>,
-    ),
+    Value(crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern4>),
     Empty,
 }
 impl ToXml for Bool {
@@ -31,11 +29,8 @@ impl ToXml for Bool {
 }
 impl core::fmt::Display for Bool {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> std::fmt::Result {
-        let mut writer = quick_xml::Writer::new_with_indent(
-            std::io::Cursor::new(Vec::new()),
-            b' ',
-            2,
-        );
+        let mut writer =
+            quick_xml::Writer::new_with_indent(std::io::Cursor::new(Vec::new()), b' ', 2);
         self.to_xml(&mut writer).expect("Failed to generate XML");
         let res = writer.into_inner().into_inner();
         let str = String::from_utf8(res).expect("Failed to convert bytes to string");
@@ -53,35 +48,28 @@ impl Bool {
                 break;
             };
             match child.node_type() {
-                roxmltree::NodeType::Element => {
-                    match child.tag_name().name() {
-                        _ => {}
-                    }
-                }
+                roxmltree::NodeType::Element => match child.tag_name().name() {
+                    _ => {}
+                },
                 roxmltree::NodeType::Text => {
                     if let Some(val) = child.text() {
                         match val {
                             val if val
-                                .parse::<
-                                    crate::ConstrainedString<
+                                .parse::<crate::ConstrainedString<
+                                    0usize,
+                                    18446744073709551615usize,
+                                    crate::RegexPattern4,
+                                >>()
+                                .is_ok() =>
+                            {
+                                builder.value(
+                                    val.parse::<crate::ConstrainedString<
                                         0usize,
                                         18446744073709551615usize,
                                         crate::RegexPattern4,
-                                    >,
-                                >()
-                                .is_ok() => {
-                                builder
-                                    .value(
-                                        val
-                                            .parse::<
-                                                crate::ConstrainedString<
-                                                    0usize,
-                                                    18446744073709551615usize,
-                                                    crate::RegexPattern4,
-                                                >,
-                                            >()
-                                            .map_err(|e| Error::ParseError("value", Box::new(e)))?,
-                                    )?;
+                                    >>()
+                                    .map_err(|e| Error::ParseError("value", Box::new(e)))?,
+                                )?;
                             }
                             _ => {}
                         }
@@ -96,10 +84,7 @@ impl Bool {
         }
         builder.build()
     }
-    pub fn to_xml_attr(
-        &self,
-        xml_start: &mut quick_xml::events::BytesStart<'_>,
-    ) -> Result<()> {
+    pub fn to_xml_attr(&self, xml_start: &mut quick_xml::events::BytesStart<'_>) -> Result<()> {
         match self {
             Self::Value(value) => {
                 let elem = value;
@@ -120,27 +105,23 @@ impl FromStr for Bool {
             "" => {
                 builder.empty()?;
             }
-            val if val
-                .parse::<
-                    crate::ConstrainedString<
+            val
+                if val
+                    .parse::<crate::ConstrainedString<
                         0usize,
                         18446744073709551615usize,
                         crate::RegexPattern4,
-                    >,
-                >()
-                .is_ok() => {
-                builder
-                    .value(
-                        val
-                            .parse::<
-                                crate::ConstrainedString<
-                                    0usize,
-                                    18446744073709551615usize,
-                                    crate::RegexPattern4,
-                                >,
-                            >()
-                            .map_err(|e| Error::ParseError("value", Box::new(e)))?,
-                    )?;
+                    >>()
+                    .is_ok() =>
+            {
+                builder.value(
+                    val.parse::<crate::ConstrainedString<
+                        0usize,
+                        18446744073709551615usize,
+                        crate::RegexPattern4,
+                    >>()
+                    .map_err(|e| Error::ParseError("value", Box::new(e)))?,
+                )?;
             }
             other => {
                 dbg!(other);
@@ -152,9 +133,8 @@ impl FromStr for Bool {
 #[derive(Default, Debug, Clone, PartialEq, Eq, Hash)]
 pub struct BoolBuilder {
     ///Boolean data (true or false)
-    value: Option<
-        crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern4>,
-    >,
+    value:
+        Option<crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern4>>,
     empty: Option<()>,
 }
 impl BoolBuilder {
@@ -162,19 +142,11 @@ impl BoolBuilder {
     pub fn value<T>(&mut self, value: T) -> Result<&mut Self>
     where
         T: TryInto<
-            crate::ConstrainedString<
-                0usize,
-                18446744073709551615usize,
-                crate::RegexPattern4,
-            >,
+            crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern4>,
         >,
         Error: From<
             <T as TryInto<
-                crate::ConstrainedString<
-                    0usize,
-                    18446744073709551615usize,
-                    crate::RegexPattern4,
-                >,
+                crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern4>,
             >>::Error,
         >,
     {

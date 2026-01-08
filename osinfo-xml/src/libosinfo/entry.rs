@@ -1,11 +1,11 @@
-use crate::{Error, Result, ToXml};
-use std::str::FromStr;
 use crate::datamap::Datamap;
 use crate::deployment::Deployment;
 use crate::device::Device;
 use crate::install_script::InstallScript;
 use crate::os::Os;
 use crate::platform::Platform;
+use crate::{Error, Result, ToXml};
+use std::str::FromStr;
 ///Database entries (os, platform, device, etc.)
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum Entry {
@@ -78,11 +78,8 @@ impl ToXml for Entry {
 }
 impl core::fmt::Display for Entry {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> std::fmt::Result {
-        let mut writer = quick_xml::Writer::new_with_indent(
-            std::io::Cursor::new(Vec::new()),
-            b' ',
-            2,
-        );
+        let mut writer =
+            quick_xml::Writer::new_with_indent(std::io::Cursor::new(Vec::new()), b' ', 2);
         self.to_xml(&mut writer).expect("Failed to generate XML");
         let res = writer.into_inner().into_inner();
         let str = String::from_utf8(res).expect("Failed to convert bytes to string");
@@ -100,29 +97,27 @@ impl Entry {
                 break;
             };
             match child.node_type() {
-                roxmltree::NodeType::Element => {
-                    match child.tag_name().name() {
-                        "datamap" if Datamap::from_xml(&child).is_ok() => {
-                            builder.datamap(Datamap::from_xml(&child)?)?;
-                        }
-                        "deployment" if Deployment::from_xml(&child).is_ok() => {
-                            builder.deployment(Deployment::from_xml(&child)?)?;
-                        }
-                        "device" if Device::from_xml(&child).is_ok() => {
-                            builder.device(Device::from_xml(&child)?)?;
-                        }
-                        "install-script" if InstallScript::from_xml(&child).is_ok() => {
-                            builder.install_script(InstallScript::from_xml(&child)?)?;
-                        }
-                        "os" if Os::from_xml(&child).is_ok() => {
-                            builder.os(Os::from_xml(&child)?)?;
-                        }
-                        "platform" if Platform::from_xml(&child).is_ok() => {
-                            builder.platform(Platform::from_xml(&child)?)?;
-                        }
-                        _ => {}
+                roxmltree::NodeType::Element => match child.tag_name().name() {
+                    "datamap" if Datamap::from_xml(&child).is_ok() => {
+                        builder.datamap(Datamap::from_xml(&child)?)?;
                     }
-                }
+                    "deployment" if Deployment::from_xml(&child).is_ok() => {
+                        builder.deployment(Deployment::from_xml(&child)?)?;
+                    }
+                    "device" if Device::from_xml(&child).is_ok() => {
+                        builder.device(Device::from_xml(&child)?)?;
+                    }
+                    "install-script" if InstallScript::from_xml(&child).is_ok() => {
+                        builder.install_script(InstallScript::from_xml(&child)?)?;
+                    }
+                    "os" if Os::from_xml(&child).is_ok() => {
+                        builder.os(Os::from_xml(&child)?)?;
+                    }
+                    "platform" if Platform::from_xml(&child).is_ok() => {
+                        builder.platform(Platform::from_xml(&child)?)?;
+                    }
+                    _ => {}
+                },
                 roxmltree::NodeType::Text => {
                     if let Some(val) = child.text() {
                         match val {
@@ -139,10 +134,7 @@ impl Entry {
         }
         builder.build()
     }
-    pub fn to_xml_attr(
-        &self,
-        xml_start: &mut quick_xml::events::BytesStart<'_>,
-    ) -> Result<()> {
+    pub fn to_xml_attr(&self, xml_start: &mut quick_xml::events::BytesStart<'_>) -> Result<()> {
         match self {
             Self::Datamap(datamap) => {
                 let elem = datamap;
@@ -241,7 +233,9 @@ impl EntryBuilder {
     }
     pub fn build(&self) -> Result<Entry> {
         if self.datamap.is_some() {
-            return Ok(Entry::Datamap(Clone::clone(&self.datamap.as_ref().unwrap())));
+            return Ok(Entry::Datamap(Clone::clone(
+                &self.datamap.as_ref().unwrap(),
+            )));
         }
         if self.device.is_some() {
             return Ok(Entry::Device(Clone::clone(&self.device.as_ref().unwrap())));
@@ -250,19 +244,19 @@ impl EntryBuilder {
             return Ok(Entry::Os(Clone::clone(&self.os.as_ref().unwrap())));
         }
         if self.platform.is_some() {
-            return Ok(Entry::Platform(Clone::clone(&self.platform.as_ref().unwrap())));
+            return Ok(Entry::Platform(Clone::clone(
+                &self.platform.as_ref().unwrap(),
+            )));
         }
         if self.deployment.is_some() {
-            return Ok(
-                Entry::Deployment(Clone::clone(&self.deployment.as_ref().unwrap())),
-            );
+            return Ok(Entry::Deployment(Clone::clone(
+                &self.deployment.as_ref().unwrap(),
+            )));
         }
         if self.install_script.is_some() {
-            return Ok(
-                Entry::InstallScript(
-                    Clone::clone(&self.install_script.as_ref().unwrap()),
-                ),
-            );
+            return Ok(Entry::InstallScript(Clone::clone(
+                &self.install_script.as_ref().unwrap(),
+            )));
         }
         Err(Error::BuilderVariant("Entry"))
     }

@@ -10,9 +10,9 @@ use kernel::Kernel;
 pub mod url;
 use url::Url;
 pub mod variant;
-use variant::Variant;
 use crate::archnamesorall::Archnamesorall;
 use crate::treeinfo::Treeinfo;
+use variant::Variant;
 ///`<tree/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Tree {
@@ -37,42 +37,35 @@ impl ToXml for Tree {
     where
         W: std::io::Write,
     {
-        use quick_xml::events::{Event, BytesStart, BytesEnd, BytesText};
+        use quick_xml::events::{BytesEnd, BytesStart, BytesText, Event};
         let mut xml_start = BytesStart::new("tree");
         {
             let elem = &self.arch;
-            xml_start
-                .push_attribute((
-                    &b"arch"[..],
-                    quick_xml::escape::escape(&elem.to_string()).as_bytes(),
-                ));
+            xml_start.push_attribute((
+                &b"arch"[..],
+                quick_xml::escape::escape(&elem.to_string()).as_bytes(),
+            ));
         }
         let empty = {
-            true
-                && ({
-                    let elem = &self.variant;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.url;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.treeinfo;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.initrd;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.kernel;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.boot_iso;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
+            true && ({
+                let elem = &self.variant;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.url;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.treeinfo;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.initrd;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.kernel;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.boot_iso;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            })
         };
         if empty {
             writer.write_event(Event::Empty(xml_start))?;
@@ -158,11 +151,8 @@ impl Tree {
 }
 impl core::fmt::Display for Tree {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> std::fmt::Result {
-        let mut writer = quick_xml::Writer::new_with_indent(
-            std::io::Cursor::new(Vec::new()),
-            b' ',
-            2,
-        );
+        let mut writer =
+            quick_xml::Writer::new_with_indent(std::io::Cursor::new(Vec::new()), b' ', 2);
         self.to_xml(&mut writer).expect("Failed to generate XML");
         let res = writer.into_inner().into_inner();
         let str = String::from_utf8(res).expect("Failed to convert bytes to string");
@@ -216,7 +206,11 @@ impl TreeBuilder {
         T: TryInto<Url>,
         Error: From<<T as TryInto<Url>>::Error>,
     {
-        self.url = if let Some(url) = url { Some(url.try_into()?) } else { None };
+        self.url = if let Some(url) = url {
+            Some(url.try_into()?)
+        } else {
+            None
+        };
         Ok(self)
     }
     ///Treeinfo metadata for tree identification
@@ -272,13 +266,15 @@ impl TreeBuilder {
         Ok(self)
     }
     /**
-            Attempt to build [`Tree`].
+    Attempt to build [`Tree`].
 
-            If the element is not valid, an error is returned.
-            */
+    If the element is not valid, an error is returned.
+    */
     pub fn build(&self) -> Result<Tree> {
         let arch = Clone::clone(
-            self.arch.as_ref().ok_or(Error::BuilderMissingField("tree", "arch"))?,
+            self.arch
+                .as_ref()
+                .ok_or(Error::BuilderMissingField("tree", "arch"))?,
         );
         let variant = Clone::clone(&self.variant);
         let url = Clone::clone(&self.url);

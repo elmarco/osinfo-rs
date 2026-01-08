@@ -8,11 +8,11 @@ use kernel::Kernel;
 pub mod url;
 use url::Url;
 pub mod variant;
-use variant::Variant;
 use crate::archnamesorall::Archnamesorall;
 use crate::bool::Bool;
 use crate::installer::Installer;
 use crate::iso::Iso;
+use variant::Variant;
 ///`<media/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Media {
@@ -25,9 +25,8 @@ pub struct Media {
     ///Whether this media supports automated installation scripts
     pub installer_script: Option<Bool>,
     ///Number of reboots during installation
-    pub installer_reboots: Option<
-        crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern6>,
-    >,
+    pub installer_reboots:
+        Option<crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern6>>,
     ///Whether to eject the media after installation
     pub eject_after_install: Option<Bool>,
     ///The OS variant for this media
@@ -49,92 +48,80 @@ impl ToXml for Media {
     where
         W: std::io::Write,
     {
-        use quick_xml::events::{Event, BytesStart, BytesEnd, BytesText};
+        use quick_xml::events::{BytesEnd, BytesStart, BytesText, Event};
         let mut xml_start = BytesStart::new("media");
         {
             let elem = &self.arch;
-            xml_start
-                .push_attribute((
-                    &b"arch"[..],
-                    quick_xml::escape::escape(&elem.to_string()).as_bytes(),
-                ));
+            xml_start.push_attribute((
+                &b"arch"[..],
+                quick_xml::escape::escape(&elem.to_string()).as_bytes(),
+            ));
         }
         {
             let elem = &self.live;
             if let Some(elem) = elem {
-                xml_start
-                    .push_attribute((
-                        &b"live"[..],
-                        quick_xml::escape::escape(&elem.to_string()).as_bytes(),
-                    ));
+                xml_start.push_attribute((
+                    &b"live"[..],
+                    quick_xml::escape::escape(&elem.to_string()).as_bytes(),
+                ));
             }
         }
         {
             let elem = &self.installer_attr;
             if let Some(elem) = elem {
-                xml_start
-                    .push_attribute((
-                        &b"installer"[..],
-                        quick_xml::escape::escape(&elem.to_string()).as_bytes(),
-                    ));
+                xml_start.push_attribute((
+                    &b"installer"[..],
+                    quick_xml::escape::escape(&elem.to_string()).as_bytes(),
+                ));
             }
         }
         {
             let elem = &self.installer_script;
             if let Some(elem) = elem {
-                xml_start
-                    .push_attribute((
-                        &b"installer-script"[..],
-                        quick_xml::escape::escape(&elem.to_string()).as_bytes(),
-                    ));
+                xml_start.push_attribute((
+                    &b"installer-script"[..],
+                    quick_xml::escape::escape(&elem.to_string()).as_bytes(),
+                ));
             }
         }
         {
             let elem = &self.installer_reboots;
             if let Some(elem) = elem {
-                xml_start
-                    .push_attribute((
-                        &b"installer-reboots"[..],
-                        quick_xml::escape::escape(&elem.to_string()).as_bytes(),
-                    ));
+                xml_start.push_attribute((
+                    &b"installer-reboots"[..],
+                    quick_xml::escape::escape(&elem.to_string()).as_bytes(),
+                ));
             }
         }
         {
             let elem = &self.eject_after_install;
             if let Some(elem) = elem {
-                xml_start
-                    .push_attribute((
-                        &b"eject-after-install"[..],
-                        quick_xml::escape::escape(&elem.to_string()).as_bytes(),
-                    ));
+                xml_start.push_attribute((
+                    &b"eject-after-install"[..],
+                    quick_xml::escape::escape(&elem.to_string()).as_bytes(),
+                ));
             }
         }
         let empty = {
-            true
-                && ({
-                    let elem = &self.variant;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.url;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.iso;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.initrd;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.kernel;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.installers;
-                    elem.iter().all(|elem| false)
-                })
+            true && ({
+                let elem = &self.variant;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.url;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.iso;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.initrd;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.kernel;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.installers;
+                elem.iter().all(|elem| false)
+            })
         };
         if empty {
             writer.write_event(Event::Empty(xml_start))?;
@@ -197,23 +184,14 @@ impl Media {
             builder.installer_script(Some(Bool::from_str(val)?))?;
         }
         if let Some(val) = node.attribute("installer-reboots") {
-            builder
-                .installer_reboots(
-                    Some(
-                        val
-                            .parse::<
-                                crate::ConstrainedString<
-                                    0usize,
-                                    18446744073709551615usize,
-                                    crate::RegexPattern6,
-                                >,
-                            >()
-                            .map_err(|e| Error::ParseError(
-                                "installer_reboots",
-                                Box::new(e),
-                            ))?,
-                    ),
-                )?;
+            builder.installer_reboots(Some(
+                val.parse::<crate::ConstrainedString<
+                    0usize,
+                    18446744073709551615usize,
+                    crate::RegexPattern6,
+                >>()
+                .map_err(|e| Error::ParseError("installer_reboots", Box::new(e)))?,
+            ))?;
         }
         if let Some(val) = node.attribute("eject-after-install") {
             builder.eject_after_install(Some(Bool::from_str(val)?))?;
@@ -251,11 +229,8 @@ impl Media {
 }
 impl core::fmt::Display for Media {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> std::fmt::Result {
-        let mut writer = quick_xml::Writer::new_with_indent(
-            std::io::Cursor::new(Vec::new()),
-            b' ',
-            2,
-        );
+        let mut writer =
+            quick_xml::Writer::new_with_indent(std::io::Cursor::new(Vec::new()), b' ', 2);
         self.to_xml(&mut writer).expect("Failed to generate XML");
         let res = writer.into_inner().into_inner();
         let str = String::from_utf8(res).expect("Failed to convert bytes to string");
@@ -274,9 +249,8 @@ pub struct MediaBuilder {
     ///Whether this media supports automated installation scripts
     pub installer_script: Option<Bool>,
     ///Number of reboots during installation
-    pub installer_reboots: Option<
-        crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern6>,
-    >,
+    pub installer_reboots:
+        Option<crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern6>>,
     ///Whether to eject the media after installation
     pub eject_after_install: Option<Bool>,
     ///The OS variant for this media
@@ -308,7 +282,11 @@ impl MediaBuilder {
         T: TryInto<Bool>,
         Error: From<<T as TryInto<Bool>>::Error>,
     {
-        self.live = if let Some(live) = live { Some(live.try_into()?) } else { None };
+        self.live = if let Some(live) = live {
+            Some(live.try_into()?)
+        } else {
+            None
+        };
         Ok(self)
     }
     ///Whether this media can be used for installation
@@ -325,10 +303,7 @@ impl MediaBuilder {
         Ok(self)
     }
     ///Whether this media supports automated installation scripts
-    pub fn installer_script<T>(
-        &mut self,
-        installer_script: Option<T>,
-    ) -> Result<&mut Self>
+    pub fn installer_script<T>(&mut self, installer_script: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Bool>,
         Error: From<<T as TryInto<Bool>>::Error>,
@@ -341,25 +316,14 @@ impl MediaBuilder {
         Ok(self)
     }
     ///Number of reboots during installation
-    pub fn installer_reboots<T>(
-        &mut self,
-        installer_reboots: Option<T>,
-    ) -> Result<&mut Self>
+    pub fn installer_reboots<T>(&mut self, installer_reboots: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<
-            crate::ConstrainedString<
-                0usize,
-                18446744073709551615usize,
-                crate::RegexPattern6,
-            >,
+            crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern6>,
         >,
         Error: From<
             <T as TryInto<
-                crate::ConstrainedString<
-                    0usize,
-                    18446744073709551615usize,
-                    crate::RegexPattern6,
-                >,
+                crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern6>,
             >>::Error,
         >,
     {
@@ -371,10 +335,7 @@ impl MediaBuilder {
         Ok(self)
     }
     ///Whether to eject the media after installation
-    pub fn eject_after_install<T>(
-        &mut self,
-        eject_after_install: Option<T>,
-    ) -> Result<&mut Self>
+    pub fn eject_after_install<T>(&mut self, eject_after_install: Option<T>) -> Result<&mut Self>
     where
         T: TryInto<Bool>,
         Error: From<<T as TryInto<Bool>>::Error>,
@@ -405,7 +366,11 @@ impl MediaBuilder {
         T: TryInto<Url>,
         Error: From<<T as TryInto<Url>>::Error>,
     {
-        self.url = if let Some(url) = url { Some(url.try_into()?) } else { None };
+        self.url = if let Some(url) = url {
+            Some(url.try_into()?)
+        } else {
+            None
+        };
         Ok(self)
     }
     ///ISO image metadata for media identification
@@ -414,7 +379,11 @@ impl MediaBuilder {
         T: TryInto<Iso>,
         Error: From<<T as TryInto<Iso>>::Error>,
     {
-        self.iso = if let Some(iso) = iso { Some(iso.try_into()?) } else { None };
+        self.iso = if let Some(iso) = iso {
+            Some(iso.try_into()?)
+        } else {
+            None
+        };
         Ok(self)
     }
     ///Path to the initrd within the media
@@ -453,13 +422,15 @@ impl MediaBuilder {
         Ok(self)
     }
     /**
-            Attempt to build [`Media`].
+    Attempt to build [`Media`].
 
-            If the element is not valid, an error is returned.
-            */
+    If the element is not valid, an error is returned.
+    */
     pub fn build(&self) -> Result<Media> {
         let arch = Clone::clone(
-            self.arch.as_ref().ok_or(Error::BuilderMissingField("media", "arch"))?,
+            self.arch
+                .as_ref()
+                .ok_or(Error::BuilderMissingField("media", "arch"))?,
         );
         let live = Clone::clone(&self.live);
         let installer_attr = Clone::clone(&self.installer_attr);

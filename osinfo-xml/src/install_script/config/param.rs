@@ -7,11 +7,7 @@ pub struct Param {
     ///Parameter name
     pub name: String,
     ///Parameter policy (none, required, or optional)
-    pub policy: crate::ConstrainedString<
-        0usize,
-        18446744073709551615usize,
-        crate::RegexPattern8,
-    >,
+    pub policy: crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern8>,
     ///Reference to a datamap for value mapping
     pub value_map: Option<String>,
 }
@@ -21,32 +17,29 @@ impl ToXml for Param {
     where
         W: std::io::Write,
     {
-        use quick_xml::events::{Event, BytesStart, BytesEnd, BytesText};
+        use quick_xml::events::{BytesEnd, BytesStart, BytesText, Event};
         let mut xml_start = BytesStart::new("param");
         {
             let elem = &self.name;
-            xml_start
-                .push_attribute((
-                    &b"name"[..],
-                    quick_xml::escape::escape(&elem.to_string()).as_bytes(),
-                ));
+            xml_start.push_attribute((
+                &b"name"[..],
+                quick_xml::escape::escape(&elem.to_string()).as_bytes(),
+            ));
         }
         {
             let elem = &self.policy;
-            xml_start
-                .push_attribute((
-                    &b"policy"[..],
-                    quick_xml::escape::escape(&elem.to_string()).as_bytes(),
-                ));
+            xml_start.push_attribute((
+                &b"policy"[..],
+                quick_xml::escape::escape(&elem.to_string()).as_bytes(),
+            ));
         }
         {
             let elem = &self.value_map;
             if let Some(elem) = elem {
-                xml_start
-                    .push_attribute((
-                        &b"value-map"[..],
-                        quick_xml::escape::escape(&elem.to_string()).as_bytes(),
-                    ));
+                xml_start.push_attribute((
+                    &b"value-map"[..],
+                    quick_xml::escape::escape(&elem.to_string()).as_bytes(),
+                ));
             }
         }
         let empty = { true };
@@ -66,18 +59,14 @@ impl Param {
             builder.name(val)?;
         }
         if let Some(val) = node.attribute("policy") {
-            builder
-                .policy(
-                    val
-                        .parse::<
-                            crate::ConstrainedString<
-                                0usize,
-                                18446744073709551615usize,
-                                crate::RegexPattern8,
-                            >,
-                        >()
-                        .map_err(|e| Error::ParseError("policy", Box::new(e)))?,
-                )?;
+            builder.policy(
+                val.parse::<crate::ConstrainedString<
+                    0usize,
+                    18446744073709551615usize,
+                    crate::RegexPattern8,
+                >>()
+                .map_err(|e| Error::ParseError("policy", Box::new(e)))?,
+            )?;
         }
         if let Some(val) = node.attribute("value-map") {
             builder.value_map(Some(val))?;
@@ -97,11 +86,8 @@ impl Param {
 }
 impl core::fmt::Display for Param {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> std::fmt::Result {
-        let mut writer = quick_xml::Writer::new_with_indent(
-            std::io::Cursor::new(Vec::new()),
-            b' ',
-            2,
-        );
+        let mut writer =
+            quick_xml::Writer::new_with_indent(std::io::Cursor::new(Vec::new()), b' ', 2);
         self.to_xml(&mut writer).expect("Failed to generate XML");
         let res = writer.into_inner().into_inner();
         let str = String::from_utf8(res).expect("Failed to convert bytes to string");
@@ -114,9 +100,8 @@ pub struct ParamBuilder {
     ///Parameter name
     pub name: Option<String>,
     ///Parameter policy (none, required, or optional)
-    pub policy: Option<
-        crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern8>,
-    >,
+    pub policy:
+        Option<crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern8>>,
     ///Reference to a datamap for value mapping
     pub value_map: Option<String>,
 }
@@ -134,19 +119,11 @@ impl ParamBuilder {
     pub fn policy<T>(&mut self, policy: T) -> Result<&mut Self>
     where
         T: TryInto<
-            crate::ConstrainedString<
-                0usize,
-                18446744073709551615usize,
-                crate::RegexPattern8,
-            >,
+            crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern8>,
         >,
         Error: From<
             <T as TryInto<
-                crate::ConstrainedString<
-                    0usize,
-                    18446744073709551615usize,
-                    crate::RegexPattern8,
-                >,
+                crate::ConstrainedString<0usize, 18446744073709551615usize, crate::RegexPattern8>,
             >>::Error,
         >,
     {
@@ -167,18 +144,26 @@ impl ParamBuilder {
         Ok(self)
     }
     /**
-            Attempt to build [`Param`].
+    Attempt to build [`Param`].
 
-            If the element is not valid, an error is returned.
-            */
+    If the element is not valid, an error is returned.
+    */
     pub fn build(&self) -> Result<Param> {
         let name = Clone::clone(
-            self.name.as_ref().ok_or(Error::BuilderMissingField("param", "name"))?,
+            self.name
+                .as_ref()
+                .ok_or(Error::BuilderMissingField("param", "name"))?,
         );
         let policy = Clone::clone(
-            self.policy.as_ref().ok_or(Error::BuilderMissingField("param", "policy"))?,
+            self.policy
+                .as_ref()
+                .ok_or(Error::BuilderMissingField("param", "policy"))?,
         );
         let value_map = Clone::clone(&self.value_map);
-        Ok(Param { name, policy, value_map })
+        Ok(Param {
+            name,
+            policy,
+            value_map,
+        })
     }
 }

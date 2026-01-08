@@ -13,15 +13,14 @@ impl ToXml for Variant {
     where
         W: std::io::Write,
     {
-        use quick_xml::events::{Event, BytesStart, BytesEnd, BytesText};
+        use quick_xml::events::{BytesEnd, BytesStart, BytesText, Event};
         let mut xml_start = BytesStart::new("variant");
         {
             let elem = &self.id;
-            xml_start
-                .push_attribute((
-                    &b"id"[..],
-                    quick_xml::escape::escape(&elem.to_string()).as_bytes(),
-                ));
+            xml_start.push_attribute((
+                &b"id"[..],
+                quick_xml::escape::escape(&elem.to_string()).as_bytes(),
+            ));
         }
         let empty = { true };
         if empty {
@@ -54,11 +53,8 @@ impl Variant {
 }
 impl core::fmt::Display for Variant {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> std::fmt::Result {
-        let mut writer = quick_xml::Writer::new_with_indent(
-            std::io::Cursor::new(Vec::new()),
-            b' ',
-            2,
-        );
+        let mut writer =
+            quick_xml::Writer::new_with_indent(std::io::Cursor::new(Vec::new()), b' ', 2);
         self.to_xml(&mut writer).expect("Failed to generate XML");
         let res = writer.into_inner().into_inner();
         let str = String::from_utf8(res).expect("Failed to convert bytes to string");
@@ -82,13 +78,15 @@ impl VariantBuilder {
         Ok(self)
     }
     /**
-            Attempt to build [`Variant`].
+    Attempt to build [`Variant`].
 
-            If the element is not valid, an error is returned.
-            */
+    If the element is not valid, an error is returned.
+    */
     pub fn build(&self) -> Result<Variant> {
         let id = Clone::clone(
-            self.id.as_ref().ok_or(Error::BuilderMissingField("variant", "id"))?,
+            self.id
+                .as_ref()
+                .ok_or(Error::BuilderMissingField("variant", "id"))?,
         );
         Ok(Variant { id })
     }

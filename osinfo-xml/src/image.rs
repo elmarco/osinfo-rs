@@ -4,10 +4,10 @@ use std::str::FromStr;
 pub mod url;
 use url::Url;
 pub mod variant;
-use variant::Variant;
 use crate::archnames::Archnames;
 use crate::bool::Bool;
 use crate::imageformats::Imageformats;
+use variant::Variant;
 ///`<image/>` element
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct Image {
@@ -28,44 +28,39 @@ impl ToXml for Image {
     where
         W: std::io::Write,
     {
-        use quick_xml::events::{Event, BytesStart, BytesEnd, BytesText};
+        use quick_xml::events::{BytesEnd, BytesStart, BytesText, Event};
         let mut xml_start = BytesStart::new("image");
         {
             let elem = &self.arch;
-            xml_start
-                .push_attribute((
-                    &b"arch"[..],
-                    quick_xml::escape::escape(&elem.to_string()).as_bytes(),
-                ));
+            xml_start.push_attribute((
+                &b"arch"[..],
+                quick_xml::escape::escape(&elem.to_string()).as_bytes(),
+            ));
         }
         {
             let elem = &self.format;
-            xml_start
-                .push_attribute((
-                    &b"format"[..],
-                    quick_xml::escape::escape(&elem.to_string()).as_bytes(),
-                ));
+            xml_start.push_attribute((
+                &b"format"[..],
+                quick_xml::escape::escape(&elem.to_string()).as_bytes(),
+            ));
         }
         {
             let elem = &self.cloud_init;
             if let Some(elem) = elem {
-                xml_start
-                    .push_attribute((
-                        &b"cloud-init"[..],
-                        quick_xml::escape::escape(&elem.to_string()).as_bytes(),
-                    ));
+                xml_start.push_attribute((
+                    &b"cloud-init"[..],
+                    quick_xml::escape::escape(&elem.to_string()).as_bytes(),
+                ));
             }
         }
         let empty = {
-            true
-                && ({
-                    let elem = &self.variant;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.url;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
+            true && ({
+                let elem = &self.variant;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.url;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            })
         };
         if empty {
             writer.write_event(Event::Empty(xml_start))?;
@@ -121,11 +116,8 @@ impl Image {
 }
 impl core::fmt::Display for Image {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> std::fmt::Result {
-        let mut writer = quick_xml::Writer::new_with_indent(
-            std::io::Cursor::new(Vec::new()),
-            b' ',
-            2,
-        );
+        let mut writer =
+            quick_xml::Writer::new_with_indent(std::io::Cursor::new(Vec::new()), b' ', 2);
         self.to_xml(&mut writer).expect("Failed to generate XML");
         let res = writer.into_inner().into_inner();
         let str = String::from_utf8(res).expect("Failed to convert bytes to string");
@@ -197,20 +189,28 @@ impl ImageBuilder {
         T: TryInto<Url>,
         Error: From<<T as TryInto<Url>>::Error>,
     {
-        self.url = if let Some(url) = url { Some(url.try_into()?) } else { None };
+        self.url = if let Some(url) = url {
+            Some(url.try_into()?)
+        } else {
+            None
+        };
         Ok(self)
     }
     /**
-            Attempt to build [`Image`].
+    Attempt to build [`Image`].
 
-            If the element is not valid, an error is returned.
-            */
+    If the element is not valid, an error is returned.
+    */
     pub fn build(&self) -> Result<Image> {
         let arch = Clone::clone(
-            self.arch.as_ref().ok_or(Error::BuilderMissingField("image", "arch"))?,
+            self.arch
+                .as_ref()
+                .ok_or(Error::BuilderMissingField("image", "arch"))?,
         );
         let format = Clone::clone(
-            self.format.as_ref().ok_or(Error::BuilderMissingField("image", "format"))?,
+            self.format
+                .as_ref()
+                .ok_or(Error::BuilderMissingField("image", "format"))?,
         );
         let cloud_init = Clone::clone(&self.cloud_init);
         let variant = Clone::clone(&self.variant);

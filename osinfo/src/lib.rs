@@ -43,26 +43,27 @@ pub mod query;
 // Re-export main types at crate root
 pub use db::{Database, DatabaseStats};
 pub use error::{Error, Result};
-pub use loader::{load_default, load_path, Loader, LoaderConfig};
+pub use loader::{Loader, LoaderConfig, load_default, load_path};
 pub use query::{MediaMatch, MediaQuery, TreeMatch, TreeQuery};
 
 // Re-export entity types from osinfo-xml for convenience
 pub use osinfo_xml::{
     // Core types
-    ConstrainedString, ToXml,
+    ConstrainedString,
+    ToXml,
     // Entity types
     datamap::Datamap,
     deployment::Deployment,
     device::Device,
-    install_script::InstallScript,
-    os::Os,
-    platform::Platform,
     // Supporting types
     driver::Driver,
     firmware::Firmware,
     image::Image,
+    install_script::InstallScript,
     iso::Iso,
     media::Media,
+    os::Os,
+    platform::Platform,
     resources::Resources,
     tree::Tree,
     treeinfo::Treeinfo,

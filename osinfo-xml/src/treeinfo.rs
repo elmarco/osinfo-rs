@@ -27,26 +27,22 @@ impl ToXml for Treeinfo {
     where
         W: std::io::Write,
     {
-        use quick_xml::events::{Event, BytesStart, BytesEnd, BytesText};
+        use quick_xml::events::{BytesEnd, BytesStart, BytesText, Event};
         let mut xml_start = BytesStart::new("treeinfo");
         let empty = {
-            true
-                && ({
-                    let elem = &self.family;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.variant;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.version;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
-                && ({
-                    let elem = &self.arch;
-                    elem.as_ref().map(|elem| false).unwrap_or(true)
-                })
+            true && ({
+                let elem = &self.family;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.variant;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.version;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            }) && ({
+                let elem = &self.arch;
+                elem.as_ref().map(|elem| false).unwrap_or(true)
+            })
         };
         if empty {
             writer.write_event(Event::Empty(xml_start))?;
@@ -111,11 +107,8 @@ impl Treeinfo {
 }
 impl core::fmt::Display for Treeinfo {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> std::fmt::Result {
-        let mut writer = quick_xml::Writer::new_with_indent(
-            std::io::Cursor::new(Vec::new()),
-            b' ',
-            2,
-        );
+        let mut writer =
+            quick_xml::Writer::new_with_indent(std::io::Cursor::new(Vec::new()), b' ', 2);
         self.to_xml(&mut writer).expect("Failed to generate XML");
         let res = writer.into_inner().into_inner();
         let str = String::from_utf8(res).expect("Failed to convert bytes to string");
@@ -180,14 +173,18 @@ impl TreeinfoBuilder {
         T: TryInto<Arch>,
         Error: From<<T as TryInto<Arch>>::Error>,
     {
-        self.arch = if let Some(arch) = arch { Some(arch.try_into()?) } else { None };
+        self.arch = if let Some(arch) = arch {
+            Some(arch.try_into()?)
+        } else {
+            None
+        };
         Ok(self)
     }
     /**
-            Attempt to build [`Treeinfo`].
+    Attempt to build [`Treeinfo`].
 
-            If the element is not valid, an error is returned.
-            */
+    If the element is not valid, an error is returned.
+    */
     pub fn build(&self) -> Result<Treeinfo> {
         let family = Clone::clone(&self.family);
         let variant = Clone::clone(&self.variant);
